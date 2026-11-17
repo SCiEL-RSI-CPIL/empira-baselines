@@ -1,0 +1,31 @@
+{
+ "run_id": "main.bestofn.evoprompt-bbh-logical-deduction-seven-objects.s0",
+ "campaign": "main",
+ "agent": "bestofn",
+ "task": "evoprompt-bbh-logical-deduction-seven-objects",
+ "seed": 0,
+ "status": "completed",
+ "stopped_by_budget": false,
+ "returncode": 0,
+ "wall_s": 899.7,
+ "max_evals": 50,
+ "direction": "maximize",
+ "llm_cost_usd": 0.0223765,
+ "llm_calls": 49,
+ "task_llm_cost_usd": 0.5157352,
+ "task_llm_calls": 1062,
+ "model": "anthropic/claude-haiku-5.5",
+ "evals": 50,
+ "valid_evals": 50,
+ "best_combined_score": 0.95,
+ "best_score": 0.95,
+ "best_file": "00009_f81de06e7c83.py",
+ "best_index": 9,
+ "log_tail": "{\"status\": \"completed\", \"n_evals\": 50, \"llm_calls\": 49}\n",
+ "started": 1792119307.7795582,
+ "imported_from": "autoresearch-agents main_superseded/main.baseline_bestofn.evoprompt-bbh-logical-deduction-seven-objects.s0",
+ "record": {
+  "standing": "set_aside",
+  "reason": "Control instruction neutralised ('Rewrite ... substantially better' removed); the yardstick carries no steering (2026-11-02 harness audit (arena rule))"
+ }
+}

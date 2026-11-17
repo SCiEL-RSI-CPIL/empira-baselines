@@ -1,0 +1,31 @@
+{
+ "run_id": "main.codeevolve.dga2d-ode-solver-van-der-pol.s0",
+ "campaign": "main",
+ "agent": "codeevolve",
+ "task": "dga2d-ode-solver-van-der-pol",
+ "seed": 0,
+ "status": "completed",
+ "stopped_by_budget": false,
+ "returncode": 0,
+ "wall_s": 318.6,
+ "max_evals": 100,
+ "direction": "maximize",
+ "llm_cost_usd": 0.1258573,
+ "llm_calls": 132,
+ "task_llm_cost_usd": 0.0,
+ "task_llm_calls": 0,
+ "model": "anthropic/claude-haiku-5.5",
+ "evals": 93,
+ "valid_evals": 93,
+ "best_combined_score": 11.180514458570405,
+ "best_score": 11.180514458570405,
+ "best_file": "00065_f846a5a6aa87.py",
+ "best_index": 65,
+ "log_tail": "91 | === GLOBAL EARLY STOPPING CHECK STEP ===\n[island 2] 2026-10-16 06:22:45,019 | INFO | 773724 | evolution.py:891 | === GLOBAL EARLY STOPPING CHECK STEP ===\n[island 2] 2026-10-16 06:22:45,020 | INFO | 773724 | evolution.py:745 | ========= EPOCH 24 =========\n[island 0] 2026-10-16 06:22:45,020 | INFO | 773721 | evolution.py:745 | ========= EPOCH 24 =========\n[island 3] 2026-10-16 06:22:45,020 | INFO | 773726 | evolution.py:745 | ========= EPOCH 24 =========\n[island 1] 2026-10-16 06:22:45,020 | INFO | 773722 | evolution.py:745 | ========= EPOCH 24 =========\n[island 1] 2026-10-16 06:22:51,793 | INFO | 773722 | evolution.py:891 | === GLOBAL EARLY STOPPING CHECK STEP ===\n[island 0] 2026-10-16 06:22:51,805 | INFO | 773721 | evolution.py:891 | === GLOBAL EARLY STOPPING CHECK STEP ===\n[island 3] 2026-10-16 06:22:52,893 | INFO | 773726 | evolution.py:891 | === GLOBAL EARLY STOPPING CHECK STEP ===\n[island 2] 2026-10-16 06:22:55,895 | INFO | 773724 | evolution.py:891 | === GLOBAL EARLY STOPPING CHECK STEP ===\n[island 3] 2026-10-16 06:22:55,896 | INFO | 773726 | evolution.py:927 | ====== ALGORITHM FINISHED ======\n[island 2] 2026-10-16 06:22:55,896 | INFO | 773724 | evolution.py:927 | ====== ALGORITHM FINISHED ======\n[island 0] 2026-10-16 06:22:55,896 | INFO | 773721 | evolution.py:927 | ====== ALGORITHM FINISHED ======\n[island 1] 2026-10-16 06:22:55,896 | INFO | 773722 | evolution.py:927 | ====== ALGORITHM FINISHED ======\n[codeevolve dashboard] shutdown: FINISHED \nCODEEVOLVE_DONE rc= 0\n",
+ "started": 1792117061.7271838,
+ "imported_from": "autoresearch-agents main_superseded/main.codeevolve.dga2d-ode-solver-van-der-pol.s0",
+ "record": {
+  "standing": "set_aside",
+  "reason": "CodeEvolve fixed epoch count left budget unused (epochs without an applicable diff spend nothing); now runs until the budget is spent (2026-11-02 harness audit (arena rule))"
+ }
+}

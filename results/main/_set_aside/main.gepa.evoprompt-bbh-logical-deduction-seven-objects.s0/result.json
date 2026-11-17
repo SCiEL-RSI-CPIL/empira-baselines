@@ -1,0 +1,31 @@
+{
+ "run_id": "main.gepa.evoprompt-bbh-logical-deduction-seven-objects.s0",
+ "campaign": "main",
+ "agent": "gepa",
+ "task": "evoprompt-bbh-logical-deduction-seven-objects",
+ "seed": 0,
+ "status": "completed",
+ "stopped_by_budget": false,
+ "returncode": 0,
+ "wall_s": 1519.3,
+ "max_evals": 50,
+ "direction": "maximize",
+ "llm_cost_usd": 0.0802074,
+ "llm_calls": 110,
+ "task_llm_cost_usd": 0.285226,
+ "task_llm_calls": 666,
+ "model": "anthropic/claude-haiku-5.5",
+ "evals": 50,
+ "valid_evals": 1,
+ "best_combined_score": 0.05,
+ "best_score": 0.05,
+ "best_file": "00000_bb36fc644203.py",
+ "best_index": 0,
+ "log_tail": " 7), double-checking the counting.\n3. Then add relative-order constraints, and try every consistent arrangement of the remaining objects in the open slots, using distinct one-letter abbreviations for each object to avoid confusion.\n4. Verify the complete arrangement against every clue before evaluating the options.\n5. Evaluate each option against the verified arrangement, and select the one that is definitely true.\n\nBe concise in your reasoning, avoid unnecessary repetition, and finish with a final line of the form 'Answer: <answer>'.\nIteration 110: Accepted candidate (subsample score 1.0 -> 3.0); running full eval.\nIteration 110: Valset score for new program: 0.0 (coverage 1 / 1)\nIteration 110: Val aggregate for new program: 0.0\nIteration 110: Individual valset scores for new program: {0: 0.0}\nIteration 110: New valset pareto front scores: {0: 0.05}\nIteration 110: Valset pareto front aggregate score: 0.05\nIteration 110: Updated valset pareto front programs: {0: {0}}\nIteration 110: Best valset aggregate score so far: 0.05\nIteration 110: Best program as per aggregate score on valset: 0\nIteration 110: Best score on valset: 0.05\nIteration 110: Linear pareto front program index: 0\nIteration 110: New program candidate index: 49\n{\"gepa_prompt_stats\": {\"train_rollouts\": 381, \"val_evals\": 50}}\n{\"status\": \"completed\", \"evals\": 50, \"wall_s\": 1517.8, \"gepa_best_val_score\": 0.05, \"n_candidates\": 50, \"total_metric_calls\": 710, \"eval_server_calls\": 431, \"reflection_cost_usd_litellm\": 0.0}\n",
+ "started": 1792115706.5552163,
+ "imported_from": "autoresearch-agents main_superseded/main.gepa.evoprompt-bbh-logical-deduction-seven-objects.s0",
+ "record": {
+  "standing": "set_aside",
+  "reason": "see the rules in the campaign's redo rules"
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "run_id": "main.loongflow.alphaevolve-circle-packing-in-unit-square.s0",
+ "campaign": "main",
+ "agent": "loongflow",
+ "task": "alphaevolve-circle-packing-in-unit-square",
+ "seed": 0,
+ "status": "completed",
+ "stopped_by_budget": false,
+ "returncode": 0,
+ "wall_s": 1963.5,
+ "max_evals": 100,
+ "direction": "maximize",
+ "llm_cost_usd": 0.4899631,
+ "llm_calls": 136,
+ "task_llm_cost_usd": 0.0,
+ "task_llm_calls": 0,
+ "model": "anthropic/claude-haiku-5.5",
+ "evals": 51,
+ "valid_evals": 51,
+ "best_combined_score": 2.634292402045358,
+ "best_score": 2.634292402045358,
+ "best_file": "00034_d7a834fa2a03.py",
+ "best_index": 34,
+ "log_tail": "          else:\\n                sigma = rng.uniform(0.04, 0.07)\\n            C[idx] += rng.normal(0.0, sigma, size=(m_sel, 2))\\n            C = np.clip(C, 0.0, 1.0)\\n            r = X[2 * n:].copy()  # keep current radii\\n            X0 = np.concatenate([C[:, 0], C[:, 1], r])\\n            Xn = _pack_slsqp(X0, n, maxiter=300)\\n            out = _repair(Xn, n)\\n            if out is not None and out[0] > cur_val + 1e-10:\\n                cur_val, cur_arr = out\\n                cur_X = Xn\\n                no_improve = 0\\n            else:\\n                no_improve += 1\\n        if cur_val > best_val + 1e-10:\\n            best_val, best_arr = cur_val, cur_arr\\n\\n    if best_arr is None:\\n        return _fallback(n)\\n    return best_arr\\n# EVOLVE-BLOCK-END\\n\"\n      ],\n      \"evaluation\": [\n        \"{\\n  \\\"status\\\": \\\"success\\\",\\n  \\\"summary\\\": \\\"Valid program. Objective value (maximize) = 2.634292402045358; combined_score = 2.634292402045358; normalised evaluation score = 0.999404.\\\",\\n  \\\"score\\\": 0.999404235154308,\\n  \\\"metrics\\\": {\\n    \\\"objective_value\\\": 2.634292402045358,\\n    \\\"combined_score\\\": 2.634292402045358,\\n    \\\"eval_seconds\\\": 22.963\\n  },\\n  \\\"artifacts\\\": {}\\n}\"\n      ],\n      \"start_time\": \"2026-10-16 07:21:32\",\n      \"end_time\": \"2026-10-16 07:54:07\",\n      \"cost_time\": 1955,\n      \"last_iteration\": 8,\n      \"total_iterations\": 9,\n      \"total_cost\": 0.0,\n      \"total_tokens\": 3427758.0\n    }\n  ]\n}\n[adapter] done: {\"evals_used\": 51, \"score_mode\": \"ratio\"}\n",
+ "started": 1792120885.6052897,
+ "imported_from": "autoresearch-agents main_superseded/main.loongflow.alphaevolve-circle-packing-in-unit-square.s0",
+ "record": {
+  "standing": "set_aside",
+  "reason": "LoongFlow task text stated the published value and scored value/published; now the seed-anchored atan score (2026-11-02 harness audit (arena rule))"
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "run_id": "main.bestofn.evolcaf-hartmann-6d.s0",
+ "campaign": "main",
+ "agent": "bestofn",
+ "task": "evolcaf-hartmann-6d",
+ "seed": 0,
+ "status": "completed",
+ "stopped_by_budget": false,
+ "returncode": 0,
+ "wall_s": 153.9,
+ "max_evals": 100,
+ "direction": "minimize",
+ "llm_cost_usd": 0.0258428,
+ "llm_calls": 99,
+ "task_llm_cost_usd": 0.0,
+ "task_llm_calls": 0,
+ "model": "anthropic/claude-haiku-5.5",
+ "evals": 100,
+ "valid_evals": 100,
+ "best_combined_score": -1.0665718068560273,
+ "best_score": 1.0665718068560273,
+ "best_file": "00057_00c5bbbf86cd.py",
+ "best_index": 57,
+ "log_tail": "{\"status\": \"completed\", \"n_evals\": 100, \"llm_calls\": 99}\n",
+ "started": 1792117228.1747909,
+ "imported_from": "autoresearch-agents main_superseded/main.baseline_bestofn.evolcaf-hartmann-6d.s0",
+ "record": {
+  "standing": "set_aside",
+  "reason": "Control instruction neutralised ('Rewrite ... substantially better' removed); the yardstick carries no steering (2026-11-02 harness audit (arena rule))"
+ }
+}

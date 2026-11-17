@@ -1,0 +1,31 @@
+{
+ "run_id": "main.loongflow.science-chemistry-lennard-jones-38.s0",
+ "campaign": "main",
+ "agent": "loongflow",
+ "task": "science-chemistry-lennard-jones-38",
+ "seed": 0,
+ "status": "completed",
+ "stopped_by_budget": false,
+ "returncode": 0,
+ "wall_s": 1721.2,
+ "max_evals": 100,
+ "direction": "minimize",
+ "llm_cost_usd": 0.3912313,
+ "llm_calls": 176,
+ "task_llm_cost_usd": 0.0,
+ "task_llm_calls": 0,
+ "model": "anthropic/claude-haiku-5.5",
+ "evals": 100,
+ "valid_evals": 99,
+ "best_combined_score": 173.9284265840467,
+ "best_score": -173.9284265840467,
+ "best_file": "00099_b2db0b5e7e12.py",
+ "best_index": 99,
+ "log_tail": "ng = np.random.default_rng(s)\\n        X, E = _search(X0, rng, 300)\\n        if _valid(X) and E < best_E:\\n            best_X, best_E = X, E\\n    if best_X is None:\\n        best_X = _seed_shell()\\n        best_E = _energy(best_X)\\n    # Final low-temperature refinement of the best structure.\\n    rng = np.random.default_rng(7)\\n    X, E = _search(best_X, rng, 100, T=0.05)\\n    if _valid(X) and E < best_E:\\n        best_X, best_E = X, E\\n    # Final tight polish.\\n    P, PE = _relax(best_X)\\n    if _valid(P) and PE < best_E:\\n        best_X, best_E = P, PE\\n    out = np.asarray(best_X, dtype=float)\\n    out = out - out.mean(axis=0)\\n    if not (np.all(np.isfinite(out)) and _valid(out)):\\n        out = _seed_shell()\\n    return out\\n# EVOLVE-BLOCK-END\"\n      ],\n      \"evaluation\": [\n        \"{\\n  \\\"status\\\": \\\"success\\\",\\n  \\\"summary\\\": \\\"Valid program. Objective value (minimize) = -173.92842658233877; combined_score = 173.92842658233877; normalised evaluation score = 0.661618.\\\",\\n  \\\"score\\\": 0.661617969869968,\\n  \\\"metrics\\\": {\\n    \\\"objective_value\\\": -173.92842658233877,\\n    \\\"combined_score\\\": 173.92842658233877,\\n    \\\"eval_seconds\\\": 13.6\\n  },\\n  \\\"artifacts\\\": {}\\n}\"\n      ],\n      \"start_time\": \"2026-10-16 07:00:59\",\n      \"end_time\": \"2026-10-16 07:29:29\",\n      \"cost_time\": 1710,\n      \"last_iteration\": 12,\n      \"total_iterations\": 16,\n      \"total_cost\": 0.0,\n      \"total_tokens\": 2813485.0\n    }\n  ]\n}\n[adapter] done: {\"evals_used\": 100, \"score_mode\": \"atan\"}\n",
+ "started": 1792119650.4993193,
+ "imported_from": "autoresearch-agents main_superseded/main.loongflow.science-chemistry-lennard-jones-38.s0",
+ "record": {
+  "standing": "set_aside",
+  "reason": "weakened integration: LoongFlow's Fuse executor never used its ReAct mode (threshold 0.95 unreachable on the seed-anchored score: 0 of 99 candidates), so it ran Chat-only; threshold now just above the seed's score (2026-11-16 second audit of the five selected workflows)"
+ }
+}

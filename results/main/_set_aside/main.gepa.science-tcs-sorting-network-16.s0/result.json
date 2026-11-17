@@ -1,0 +1,31 @@
+{
+ "run_id": "main.gepa.science-tcs-sorting-network-16.s0",
+ "campaign": "main",
+ "agent": "gepa",
+ "task": "science-tcs-sorting-network-16",
+ "seed": 0,
+ "status": "completed",
+ "stopped_by_budget": false,
+ "returncode": 0,
+ "wall_s": 393.0,
+ "max_evals": 100,
+ "direction": "minimize",
+ "llm_cost_usd": 0.0435837,
+ "llm_calls": 125,
+ "task_llm_cost_usd": 0.0,
+ "task_llm_calls": 0,
+ "model": "anthropic/claude-haiku-5.5",
+ "evals": 100,
+ "valid_evals": 96,
+ "best_combined_score": -60.0,
+ "best_score": 60.0,
+ "best_file": "00006_372ba7610072.py",
+ "best_index": 6,
+ "log_tail": "Green's construction.\n    rest = [\n        (5, 10), (6, 9), (3, 12), (13, 14), (7, 11), (1, 2), (4, 8),\n        (1, 4), (7, 13), (2, 8), (11, 14), (2, 4), (5, 6), (9, 10),\n        (11, 13), (3, 8), (7, 12),\n        (6, 8), (10, 12), (3, 5), (7, 9),\n        (3, 4), (5, 6), (7, 8), (9, 10), (11, 12),\n        (6, 7), (8, 9),\n    ]\n    network.extend(rest)\n    return network\nIteration 124: New subsample score -60.0 is not better than old score -60.0, skipping\nIteration 125: Selected program 2 score: -60.0\nIteration 125: Proposed new text for current_candidate: def construct():\n    # Green's 60-comparator network for 16 inputs.\n    # Prefix: 4-cube (32 comparators, depth 4), then 28 reduction comparators.\n    network = []\n    for bit in (1, 2, 4, 8):\n        for i in range(16):\n            j = i ^ bit\n            if i < j:\n                network.append((i, j))\n    rest = [\n        (5, 10), (6, 9), (3, 12), (13, 14), (7, 11), (1, 2), (4, 8),\n        (1, 4), (7, 13), (2, 8), (11, 14), (2, 4), (5, 6), (9, 10),\n        (11, 13), (3, 8), (7, 12),\n        (6, 8), (10, 12), (3, 5), (7, 9),\n        (3, 4), (5, 6), (7, 8), (9, 10), (11, 12),\n        (6, 7), (8, 9),\n    ]\n    network.extend(rest)\n    return network\nIteration 125: New subsample score -60.0 is not better than old score -60.0, skipping\n{\"status\": \"completed\", \"evals\": 100, \"wall_s\": 389.4, \"gepa_best_val_score\": -60.0, \"n_candidates\": 3, \"total_metric_calls\": 251, \"eval_server_calls\": 100, \"reflection_cost_usd_litellm\": 0.0}\n",
+ "started": 1792117592.3836994,
+ "imported_from": "autoresearch-agents main_superseded/main.gepa.science-tcs-sorting-network-16.s0",
+ "record": {
+  "standing": "set_aside",
+  "reason": "GEPA side info forwarded the evaluator's reference=60 (best-known) to the reflection LM; reference keys dropped (2026-11-02 harness audit (arena rule))"
+ }
+}

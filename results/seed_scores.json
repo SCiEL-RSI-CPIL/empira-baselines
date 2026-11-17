@@ -1,0 +1,163 @@
+{
+ "ael-harness-non-stationary-contextual-bandit": {
+  "score": 1.8018399972973664,
+  "combined_score": 1.8018399972973664,
+  "valid": true,
+  "direction": "maximize",
+  "eval_seconds": 2.6270000000000002
+ },
+ "ael-traveling-salesman-constructive-heuristic": {
+  "score": 7.064069114641427,
+  "combined_score": -7.064069114641427,
+  "valid": true,
+  "direction": "minimize",
+  "eval_seconds": 0.9770000000000001
+ },
+ "aflow-math": {
+  "score": 0.65,
+  "combined_score": 0.65,
+  "valid": true,
+  "direction": "maximize",
+  "eval_seconds": 0.505
+ },
+ "alphaevolve-circle-packing-in-unit-square": {
+  "score": 2.1406666666666663,
+  "combined_score": 2.1406666666666663,
+  "valid": true,
+  "direction": "maximize",
+  "eval_seconds": 0.136
+ },
+ "alphaevolve-first-autocorrelation-inequality": {
+  "score": 2.0,
+  "combined_score": -2.0,
+  "valid": true,
+  "direction": "minimize",
+  "eval_seconds": 0.8206666666666667
+ },
+ "coevo-oscillation-1": {
+  "score": 0.09591592604380172,
+  "combined_score": -0.09591592604380172,
+  "valid": true,
+  "direction": "minimize",
+  "eval_seconds": 2.328666666666667
+ },
+ "coevo-stress-strain": {
+  "score": 0.37661058075734494,
+  "combined_score": -0.37661058075734494,
+  "valid": true,
+  "direction": "minimize",
+  "eval_seconds": 2.209
+ },
+ "coral-anthropic-performance-take-home": {
+  "score": 11910.0,
+  "combined_score": -11910.0,
+  "valid": true,
+  "direction": "minimize",
+  "eval_seconds": 1.538
+ },
+ "dga2d-feedback-control-pendulum-swing-up": {
+  "score": -1.3025946995029445,
+  "combined_score": -1.3025946995029445,
+  "valid": true,
+  "direction": "maximize",
+  "eval_seconds": 0.9396666666666667
+ },
+ "dga2d-ode-solver-van-der-pol": {
+  "score": 5.353009443864049,
+  "combined_score": 5.353009443864049,
+  "valid": true,
+  "direction": "maximize",
+  "eval_seconds": 4.222666666666667
+ },
+ "eoh-online-bin-packing": {
+  "score": 4.890143132486519,
+  "combined_score": -4.890143132486519,
+  "valid": true,
+  "direction": "minimize",
+  "eval_seconds": 0.527
+ },
+ "evolcaf-hartmann-6d": {
+  "score": 1.3402821374226215,
+  "combined_score": -1.3402821374226215,
+  "valid": true,
+  "direction": "minimize",
+  "eval_seconds": 4.2059999999999995
+ },
+ "evoprompt-bbh-logical-deduction-seven-objects": {
+  "score": 0.05,
+  "combined_score": 0.05,
+  "valid": true,
+  "direction": "maximize",
+  "eval_seconds": 0.435
+ },
+ "funsearch-re-implementation-cap-set": {
+  "score": 256.0,
+  "combined_score": 256.0,
+  "valid": true,
+  "direction": "maximize",
+  "eval_seconds": 1.579
+ },
+ "rankevolve-scifact": {
+  "score": 0.8783108080156337,
+  "combined_score": 0.8783108080156337,
+  "valid": true,
+  "direction": "maximize",
+  "eval_seconds": 13.598333333333334
+ },
+ "science-biology-hp-lattice-folding-2d": {
+  "score": 0.6635193432035106,
+  "combined_score": 0.6635193432035106,
+  "valid": true,
+  "direction": "maximize",
+  "eval_seconds": 2.969
+ },
+ "science-chemistry-lennard-jones-38": {
+  "score": -111.75100554963201,
+  "combined_score": 111.75100554963201,
+  "valid": true,
+  "direction": "minimize",
+  "eval_seconds": 0.8213333333333334
+ },
+ "science-climate-lorenz96-assimilation": {
+  "score": 0.9448280119233696,
+  "combined_score": -0.9448280119233696,
+  "valid": true,
+  "direction": "minimize",
+  "eval_seconds": 2.4153333333333333
+ },
+ "science-cosmology-pantheon-plus-expansion-fit": {
+  "score": 1386.4056665077806,
+  "combined_score": -1386.4056665077806,
+  "valid": true,
+  "direction": "minimize",
+  "eval_seconds": 2.4726666666666666
+ },
+ "science-economics-consumption-saving": {
+  "score": 4.166341862757241e-05,
+  "combined_score": -4.166341862757241e-05,
+  "valid": true,
+  "direction": "minimize",
+  "eval_seconds": 1.861
+ },
+ "science-quantum-qaoa-maxcut": {
+  "score": 0.8100086126216902,
+  "combined_score": 0.8100086126216902,
+  "valid": true,
+  "direction": "maximize",
+  "eval_seconds": 0.7346666666666667
+ },
+ "science-tcs-sorting-network-16": {
+  "score": 120.0,
+  "combined_score": -120.0,
+  "valid": true,
+  "direction": "minimize",
+  "eval_seconds": 0.8113333333333334
+ },
+ "text2reward-hopper-move-forward": {
+  "score": 1.237191161416758,
+  "combined_score": 1.237191161416758,
+  "valid": true,
+  "direction": "maximize",
+  "eval_seconds": 1.6326666666666667
+ }
+}

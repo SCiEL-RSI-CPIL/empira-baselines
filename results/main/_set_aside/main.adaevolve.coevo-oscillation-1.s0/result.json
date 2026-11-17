@@ -1,0 +1,31 @@
+{
+ "run_id": "main.adaevolve.coevo-oscillation-1.s0",
+ "campaign": "main",
+ "agent": "adaevolve",
+ "task": "coevo-oscillation-1",
+ "seed": 0,
+ "status": "completed",
+ "stopped_by_budget": false,
+ "returncode": 0,
+ "wall_s": 1664.6,
+ "max_evals": 100,
+ "direction": "minimize",
+ "llm_cost_usd": 0.1651494,
+ "llm_calls": 108,
+ "task_llm_cost_usd": 0.0,
+ "task_llm_calls": 0,
+ "model": "anthropic/claude-haiku-5.5",
+ "evals": 100,
+ "valid_evals": 95,
+ "best_combined_score": -7.796544697608874e-06,
+ "best_score": 7.796544697608874e-06,
+ "best_file": "00095_14c1f7732f77.py",
+ "best_index": 95,
+ "log_tail": "ration 90: Program 20a6b760 (parent: 7a237cbc) completed in 14.31s (llm: 9.80s, eval: 4.51s)\n06:59:34 [controller] New best solution found at iteration 90\n06:59:34 [runner] Checkpoint 90: best=combined_score=-0.0000, score=0.0000\n06:59:58 [controller] Iteration 91: Program 193e000f (parent: 20a6b760) completed in 17.20s (llm: 7.62s, eval: 9.58s)\n07:00:19 [controller] Iteration 92: Program 98557492 (parent: 20a6b760) completed in 20.77s (llm: 11.48s, eval: 9.29s)\n07:00:32 [controller] Iteration 93: Program df5f82ca (parent: 20a6b760) completed in 12.22s (llm: 7.70s, eval: 4.52s)\n07:00:48 [controller] Iteration 94: Program 66cb5271 (parent: 20a6b760) completed in 16.09s (llm: 6.31s, eval: 9.78s)\n07:00:48 [default_discovery_controller] Graceful shutdown requested...\n07:00:48 [default_discovery_controller] Graceful shutdown requested...\n07:00:48 [default_discovery_controller] Graceful shutdown requested...\n07:00:48 WARNING [controller] Iteration 95: All 3 attempts failed: LLM error: autoresearch harness: evaluation budget exhausted\n07:00:48 [controller] Shutdown requested\n07:00:48 [controller] AdaEvolve completed\n07:00:48 [runner] Checkpoint 198: best=combined_score=-0.0000, score=0.0000\n07:00:48 [runner] Discovery completed. Best: combined_score=-0.0000, score=0.0000\n[adapter] done: {\"search\": \"adaevolve\", \"best_score\": -7.796544697608874e-06, \"initial_score\": -0.09591592604380172, \"evals_used\": 100, \"output_dir\": \"./runs/main/main.adaevolve.coevo-oscillation-1.s0/skydiscover\"}\n",
+ "started": 1792117991.9847333,
+ "imported_from": "autoresearch-agents main_superseded/main.adaevolve.coevo-oscillation-1.s0",
+ "record": {
+  "standing": "set_aside",
+  "reason": "weakened integration: every AdaEvolve mutation prompt gave the time limit as 150 s (real limit 120 s, stop at 135 s); 3 of 100 candidates timed out; prompts now quote the real limit (2026-11-16 second audit of the five selected workflows)"
+ }
+}

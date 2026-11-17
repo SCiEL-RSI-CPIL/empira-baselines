@@ -1,0 +1,31 @@
+{
+ "run_id": "main.hillclimb.text2reward-hopper-move-forward.s0",
+ "campaign": "main",
+ "agent": "hillclimb",
+ "task": "text2reward-hopper-move-forward",
+ "seed": 0,
+ "status": "completed",
+ "stopped_by_budget": false,
+ "returncode": 0,
+ "wall_s": 1072.0,
+ "max_evals": 100,
+ "direction": "maximize",
+ "llm_cost_usd": 0.0394622,
+ "llm_calls": 99,
+ "task_llm_cost_usd": 0.0,
+ "task_llm_calls": 0,
+ "model": "anthropic/claude-haiku-5.5",
+ "evals": 100,
+ "valid_evals": 100,
+ "best_combined_score": 1.2775384569370378,
+ "best_score": 1.2775384569370378,
+ "best_file": "00022_723494d2b33f.py",
+ "best_index": 22,
+ "log_tail": "{\"status\": \"completed\", \"n_evals\": 100, \"llm_calls\": 99}\n",
+ "started": 1792117595.9016812,
+ "imported_from": "autoresearch-agents main_superseded/main.baseline_hillclimb.text2reward-hopper-move-forward.s0",
+ "record": {
+  "standing": "set_aside",
+  "reason": "Control instruction neutralised ('Make a focused, meaningful change.' removed); the yardstick carries no steering (2026-11-02 harness audit (arena rule))"
+ }
+}

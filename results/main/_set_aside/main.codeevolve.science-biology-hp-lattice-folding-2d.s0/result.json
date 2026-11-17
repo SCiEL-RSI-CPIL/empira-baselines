@@ -1,0 +1,31 @@
+{
+ "run_id": "main.codeevolve.science-biology-hp-lattice-folding-2d.s0",
+ "campaign": "main",
+ "agent": "codeevolve",
+ "task": "science-biology-hp-lattice-folding-2d",
+ "seed": 0,
+ "status": "completed",
+ "stopped_by_budget": false,
+ "returncode": 0,
+ "wall_s": 3214.1,
+ "max_evals": 100,
+ "direction": "maximize",
+ "llm_cost_usd": 0.2843649,
+ "llm_calls": 148,
+ "task_llm_cost_usd": 0.0,
+ "task_llm_calls": 0,
+ "model": "anthropic/claude-haiku-5.5",
+ "evals": 99,
+ "valid_evals": 79,
+ "best_combined_score": 0.9468099209604542,
+ "best_score": 0.9468099209604542,
+ "best_file": "00068_3151439545f3.py",
+ "best_index": 68,
+ "log_tail": " === GLOBAL EARLY STOPPING CHECK STEP ===\n[island 2] 2026-10-16 07:13:17,574 | INFO | 814432 | evolution.py:745 | ========= EPOCH 24 =========\n[island 3] 2026-10-16 07:13:17,574 | INFO | 814436 | evolution.py:745 | ========= EPOCH 24 =========\n[island 0] 2026-10-16 07:13:17,574 | INFO | 814428 | evolution.py:745 | ========= EPOCH 24 =========\n[island 1] 2026-10-16 07:13:17,574 | INFO | 814430 | evolution.py:745 | ========= EPOCH 24 =========\n[island 0] 2026-10-16 07:13:39,383 | INFO | 814428 | evolution.py:891 | === GLOBAL EARLY STOPPING CHECK STEP ===\n[island 3] 2026-10-16 07:14:15,671 | INFO | 814436 | evolution.py:572 | New best program found -> 1.851951794991992.\n[island 3] 2026-10-16 07:14:15,672 | INFO | 814436 | evolution.py:891 | === GLOBAL EARLY STOPPING CHECK STEP ===\n[island 1] 2026-10-16 07:14:56,397 | INFO | 814430 | evolution.py:891 | === GLOBAL EARLY STOPPING CHECK STEP ===\n[island 2] 2026-10-16 07:15:05,382 | INFO | 814432 | evolution.py:891 | === GLOBAL EARLY STOPPING CHECK STEP ===\n[island 1] 2026-10-16 07:15:05,383 | INFO | 814430 | evolution.py:927 | ====== ALGORITHM FINISHED ======\n[island 3] 2026-10-16 07:15:05,383 | INFO | 814436 | evolution.py:927 | ====== ALGORITHM FINISHED ======\n[island 0] 2026-10-16 07:15:05,383 | INFO | 814428 | evolution.py:927 | ====== ALGORITHM FINISHED ======\n[island 2] 2026-10-16 07:15:05,383 | INFO | 814432 | evolution.py:927 | ====== ALGORITHM FINISHED ======\n[codeevolve dashboard] shutdown: FINISHED \nCODEEVOLVE_DONE rc= 0\n",
+ "started": 1792117297.2840004,
+ "imported_from": "autoresearch-agents main_superseded/main.codeevolve.science-biology-hp-lattice-folding-2d.s0",
+ "record": {
+  "standing": "set_aside",
+  "reason": "CodeEvolve fixed epoch count left budget unused (epochs without an applicable diff spend nothing); now runs until the budget is spent (2026-11-02 harness audit (arena rule))"
+ }
+}

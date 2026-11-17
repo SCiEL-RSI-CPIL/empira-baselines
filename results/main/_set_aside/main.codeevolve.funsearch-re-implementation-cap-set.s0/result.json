@@ -1,0 +1,31 @@
+{
+ "run_id": "main.codeevolve.funsearch-re-implementation-cap-set.s0",
+ "campaign": "main",
+ "agent": "codeevolve",
+ "task": "funsearch-re-implementation-cap-set",
+ "seed": 0,
+ "status": "completed",
+ "stopped_by_budget": false,
+ "returncode": 0,
+ "wall_s": 169.1,
+ "max_evals": 100,
+ "direction": "maximize",
+ "llm_cost_usd": 0.0828467,
+ "llm_calls": 132,
+ "task_llm_cost_usd": 0.0,
+ "task_llm_calls": 0,
+ "model": "anthropic/claude-haiku-5.5",
+ "evals": 100,
+ "valid_evals": 100,
+ "best_combined_score": 355.0,
+ "best_score": 355.0,
+ "best_file": "00080_78a2721b261d.py",
+ "best_index": 80,
+ "log_tail": "91 | === GLOBAL EARLY STOPPING CHECK STEP ===\n[island 3] 2026-10-16 06:17:34,416 | INFO | 729281 | evolution.py:891 | === GLOBAL EARLY STOPPING CHECK STEP ===\n[island 1] 2026-10-16 06:17:34,417 | INFO | 729278 | evolution.py:745 | ========= EPOCH 24 =========\n[island 0] 2026-10-16 06:17:34,417 | INFO | 729276 | evolution.py:745 | ========= EPOCH 24 =========\n[island 3] 2026-10-16 06:17:34,417 | INFO | 729281 | evolution.py:745 | ========= EPOCH 24 =========\n[island 2] 2026-10-16 06:17:34,417 | INFO | 729279 | evolution.py:745 | ========= EPOCH 24 =========\n[island 1] 2026-10-16 06:17:37,795 | INFO | 729278 | evolution.py:891 | === GLOBAL EARLY STOPPING CHECK STEP ===\n[island 0] 2026-10-16 06:17:38,180 | INFO | 729276 | evolution.py:891 | === GLOBAL EARLY STOPPING CHECK STEP ===\n[island 2] 2026-10-16 06:17:38,903 | INFO | 729279 | evolution.py:891 | === GLOBAL EARLY STOPPING CHECK STEP ===\n[island 3] 2026-10-16 06:17:39,574 | INFO | 729281 | evolution.py:891 | === GLOBAL EARLY STOPPING CHECK STEP ===\n[island 3] 2026-10-16 06:17:39,575 | INFO | 729281 | evolution.py:927 | ====== ALGORITHM FINISHED ======\n[island 1] 2026-10-16 06:17:39,575 | INFO | 729278 | evolution.py:927 | ====== ALGORITHM FINISHED ======\n[island 2] 2026-10-16 06:17:39,575 | INFO | 729279 | evolution.py:927 | ====== ALGORITHM FINISHED ======\n[island 0] 2026-10-16 06:17:39,575 | INFO | 729276 | evolution.py:927 | ====== ALGORITHM FINISHED ======\n[codeevolve dashboard] shutdown: FINISHED \nCODEEVOLVE_DONE rc= 0\n",
+ "started": 1792116892.6814978,
+ "imported_from": "autoresearch-agents main_superseded/main.codeevolve.funsearch-re-implementation-cap-set.s0",
+ "record": {
+  "standing": "set_aside",
+  "reason": "weakened integration: CodeEvolve ran without inspiration crossover (0 inspirations in 96 of 96 epochs: the MAP-Elites grid over evaluation time kept one program per island), without migration (interval 25 > 24 epochs) and without exploration after the initial population (one seed for all islands); population, schedule and seed fixed (2026-11-16 second audit of the five selected workflows)"
+ }
+}

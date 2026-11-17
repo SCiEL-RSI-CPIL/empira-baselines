@@ -1,0 +1,31 @@
+{
+ "run_id": "main.hillclimb.science-tcs-sorting-network-16.s0",
+ "campaign": "main",
+ "agent": "hillclimb",
+ "task": "science-tcs-sorting-network-16",
+ "seed": 0,
+ "status": "completed",
+ "stopped_by_budget": false,
+ "returncode": 0,
+ "wall_s": 452.7,
+ "max_evals": 100,
+ "direction": "minimize",
+ "llm_cost_usd": 0.0523556,
+ "llm_calls": 99,
+ "task_llm_cost_usd": 0.0,
+ "task_llm_calls": 0,
+ "model": "anthropic/claude-haiku-5.5",
+ "evals": 100,
+ "valid_evals": 94,
+ "best_combined_score": -60.0,
+ "best_score": 60.0,
+ "best_file": "00010_335e9da901b0.py",
+ "best_index": 10,
+ "log_tail": "{\"status\": \"completed\", \"n_evals\": 100, \"llm_calls\": 99}\n",
+ "started": 1792115706.365111,
+ "imported_from": "autoresearch-agents main_superseded/main.baseline_hillclimb.science-tcs-sorting-network-16.s0",
+ "record": {
+  "standing": "set_aside",
+  "reason": "Control instruction neutralised ('Make a focused, meaningful change.' removed); the yardstick carries no steering (2026-11-02 harness audit (arena rule))"
+ }
+}

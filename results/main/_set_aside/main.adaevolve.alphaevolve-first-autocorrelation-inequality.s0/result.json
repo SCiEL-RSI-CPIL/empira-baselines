@@ -1,0 +1,31 @@
+{
+ "run_id": "main.adaevolve.alphaevolve-first-autocorrelation-inequality.s0",
+ "campaign": "main",
+ "agent": "adaevolve",
+ "task": "alphaevolve-first-autocorrelation-inequality",
+ "seed": 0,
+ "status": "completed",
+ "stopped_by_budget": false,
+ "returncode": 0,
+ "wall_s": 17953.5,
+ "max_evals": 100,
+ "direction": "minimize",
+ "llm_cost_usd": 0.1234233,
+ "llm_calls": 62,
+ "task_llm_cost_usd": 0.0,
+ "task_llm_calls": 0,
+ "model": "anthropic/claude-haiku-5.5",
+ "evals": 58,
+ "valid_evals": 53,
+ "best_combined_score": -1.5173244735365428,
+ "best_score": 1.5173244735365428,
+ "best_file": "00044_4169b4877059.py",
+ "best_index": 44,
+ "log_tail": "rror attempt 2/4: Error code: 402 - {'error': {'message': 'run budget exhausted', 'type': 'insufficient_quota', 'code': 'insufficient_quota'}}, retrying...\n12:04:35 WARNING [llm] Error attempt 3/4: Error code: 402 - {'error': {'message': 'run budget exhausted', 'type': 'insufficient_quota', 'code': 'insufficient_quota'}}, retrying...\n12:04:40 WARNING [llm] Error attempt 1/4: Error code: 402 - {'error': {'message': 'run budget exhausted', 'type': 'insufficient_quota', 'code': 'insufficient_quota'}}, retrying...\n12:04:45 WARNING [llm] Error attempt 2/4: Error code: 402 - {'error': {'message': 'run budget exhausted', 'type': 'insufficient_quota', 'code': 'insufficient_quota'}}, retrying...\n12:04:50 WARNING [llm] Error attempt 3/4: Error code: 402 - {'error': {'message': 'run budget exhausted', 'type': 'insufficient_quota', 'code': 'insufficient_quota'}}, retrying...\n12:04:55 WARNING [controller] Iteration 198: All 3 attempts failed: LLM error: Error code: 402 - {'error': {'message': 'run budget exhausted', 'type': 'insufficient_quota', 'code': 'insufficient_quota'}}\n12:04:55 [controller] AdaEvolve completed\n12:04:55 [runner] Checkpoint 198: best=combined_score=-1.5173, score=1.5173\n12:04:55 [runner] Discovery completed. Best: combined_score=-1.5173, score=1.5173\n[adapter] done: {\"search\": \"adaevolve\", \"best_score\": -1.5173244735365428, \"initial_score\": -2.0, \"evals_used\": 58, \"output_dir\": \"./runs/main/main.adaevolve.alphaevolve-first-autocorrelation-inequality.s0/skydiscover\"}\n",
+ "started": 1792119947.9825385,
+ "imported_from": "autoresearch-agents main_superseded/main.adaevolve.alphaevolve-first-autocorrelation-inequality.s0",
+ "record": {
+  "standing": "set_aside",
+  "reason": "AdaEvolve tactic prompts showed the evaluator's published best value; reference values removed from the evaluator code shown (2026-11-02 harness audit (arena rule))"
+ }
+}

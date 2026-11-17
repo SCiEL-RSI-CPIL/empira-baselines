@@ -1,0 +1,207 @@
+"""Initial program for the suite task; SCiEL evolves the EVOLVE-BLOCK."""
+N = 26
+
+# EVOLVE-BLOCK-START
+import time
+import numpy as np
+from scipy.optimize import minimize, linprog
+
+
+def _lp_radii(centers):
+    """Given fixed centers, solve LP for max sum of radii (safe, feasible)."""
+    n = centers.shape[0]
+    x = centers[:, 0]
+    y = centers[:, 1]
+    c = -np.ones(n)
+    iu, ju = np.triu_indices(n, 1)
+    m = len(iu)
+    A_pair = np.zeros((m, n))
+    A_pair[np.arange(m), iu] = 1.0
+    A_pair[np.arange(m), ju] = 1.0
+    b_pair = np.hypot(x[iu] - x[ju], y[iu] - y[ju])
+    ar = np.arange(n)
+    A_bnd = np.zeros((4 * n, n))
+    A_bnd[ar, ar] = 1.0
+    A_bnd[n + ar, ar] = 1.0
+    A_bnd[2 * n + ar, ar] = 1.0
+    A_bnd[3 * n + ar, ar] = 1.0
+    b_bnd = np.maximum(np.concatenate([x, 1 - x, y, 1 - y]), 0.0)
+    A = np.vstack([A_pair, A_bnd])
+    b = np.concatenate([b_pair, b_bnd])
+    res = linprog(c, A_ub=A, b_ub=b, bounds=[(0, None)] * n, method="highs")
+    if not res.success:
+        return None
+    return np.maximum(res.x - 1e-12, 0.0)
+
+
+def _pack_slsqp(X0, n, maxiter=500):
+    iu, ju = np.triu_indices(n, 1)
+    m = len(iu)
+
+    def f(X):
+        return -np.sum(X[2 * n:])
+
+    def grad_f(X):
+        g = np.zeros_like(X)
+        g[2 * n:] = -1.0
+        return g
+
+    def pair_con(X):
+        x = X[:n]
+        y = X[n:2 * n]
+        r = X[2 * n:]
+        dx = x[iu] - x[ju]
+        dy = y[iu] - y[ju]
+        rs = r[iu] + r[ju]
+        return dx * dx + dy * dy - rs * rs
+
+    def pair_jac(X):
+        x = X[:n]
+        y = X[n:2 * n]
+        r = X[2 * n:]
+        J = np.zeros((m, 3 * n))
+        dx = x[iu] - x[ju]
+        dy = y[iu] - y[ju]
+        rs = r[iu] + r[ju]
+        idx = np.arange(m)
+        J[idx, iu] = 2 * dx
+        J[idx, ju] = -2 * dx
+        J[idx, n + iu] = 2 * dy
+        J[idx, n + ju] = -2 * dy
+        J[idx, 2 * n + iu] = -2 * rs
+        J[idx, 2 * n + ju] = -2 * rs
+        return J
+
+    def bound_con(X):
+        x = X[:n]
+        y = X[n:2 * n]
+        r = X[2 * n:]
+        return np.concatenate([x - r, 1 - x - r, y - r, 1 - y - r])
+
+    def bound_jac(X):
+        J = np.zeros((4 * n, 3 * n))
+        ar = np.arange(n)
+        J[ar, ar] = 1.0
+        J[ar, 2 * n + ar] = -1.0
+        J[n + ar, ar] = -1.0
+        J[n + ar, 2 * n + ar] = -1.0
+        J[2 * n + ar, n + ar] = 1.0
+        J[2 * n + ar, 2 * n + ar] = -1.0
+        J[3 * n + ar, n + ar] = -1.0
+        J[3 * n + ar, 2 * n + ar] = -1.0
+        return J
+
+    bounds = [(0, 1)] * (2 * n) + [(0, 0.5)] * n
+    cons = [
+        {"type": "ineq", "fun": pair_con, "jac": pair_jac},
+        {"type": "ineq", "fun": bound_con, "jac": bound_jac},
+    ]
+    try:
+        res = minimize(f, X0, method="SLSQP", jac=grad_f, constraints=cons,
+                       bounds=bounds, options={"maxiter": maxiter, "ftol": 1e-12})
+        return res.x
+    except Exception:
+        return None
+
+
+def _grid_seed(n, rng, jitter):
+    cols = 6
+    rows_n = int(np.ceil(n / cols))
+    pts = []
+    for k in range(n):
+        i, j = k % cols, k // cols
+        pts.append(((i + 0.5) / cols, (j + 0.5) / rows_n))
+    pts = np.array(pts) + jitter * rng.standard_normal((n, 2))
+    return np.clip(pts, 0.05, 0.95)
+
+
+def _valid(centers, r):
+    n = len(r)
+    if np.any(r < -1e-12):
+        return False
+    for i in range(n):
+        x, y = centers[i]
+        if x - r[i] < -1e-9 or x + r[i] > 1 + 1e-9:
+            return False
+        if y - r[i] < -1e-9 or y + r[i] > 1 + 1e-9:
+            return False
+        for j in range(i + 1, n):
+            d = np.hypot(x - centers[j, 0], y - centers[j, 1])
+            if d < r[i] + r[j] - 1e-9:
+                return False
+    return True
+
+
+def _repair(X, n):
+    """Safety valve: take SLSQP centers, re-solve radii via LP, verify."""
+    if X is None:
+        return None
+    centers = np.clip(np.stack([X[:n], X[n:2 * n]], axis=1), 0.0, 1.0)
+    r = _lp_radii(centers)
+    if r is None or not _valid(centers, r):
+        return None
+    return float(np.sum(r)), np.column_stack([centers, r])
+
+
+def _fallback(n):
+    side = 5
+    cells = [((i + 0.5) / side, (j + 0.5) / side, 0.5 / side - 1e-3)
+             for i in range(side) for j in range(side)]
+    cells.append((0.5, 0.5, 0.01))
+    return np.array(cells[:n])
+
+
+def construct():
+    n = N
+    t0 = time.time()
+    best_val = -1.0
+    best_arr = None
+    best_X = None
+
+    # Stage A: multi-start SLSQP + LP repair
+    for seed in range(30):
+        rng = np.random.default_rng(seed)
+        if seed % 2 == 0:
+            C0 = rng.uniform(0.1, 0.9, size=(n, 2))
+        else:
+            C0 = _grid_seed(n, rng, 0.02)
+        r0 = np.full(n, 0.05)
+        X0 = np.concatenate([C0[:, 0], C0[:, 1], r0])
+        X = _pack_slsqp(X0, n)
+        out = _repair(X, n)
+        if out is None:
+            continue
+        val, arr = out
+        if val > best_val:
+            best_val, best_arr, best_X = val, arr, X
+
+    # Stage B: basin-hopping from best configuration
+    # (Devised from Plan: perturb a few circles, re-optimize, accept if valid improvement)
+    if best_X is not None:
+        no_improve = 0
+        k = 0
+        cur_X = best_X.copy()
+        while k < 200 and no_improve < 60 and time.time() - t0 < 80.0:
+            k += 1
+            rng = np.random.default_rng(1000 + k)
+            X = cur_X.copy()
+            C = np.stack([X[:n], X[n:2 * n]], axis=1)
+            idx = rng.choice(n, size=3, replace=False)
+            C[idx] += rng.normal(0.0, 0.05, size=(3, 2))
+            C = np.clip(C, 0.0, 1.0)
+            r = X[2 * n:].copy()
+            r[idx] = 0.03
+            X0 = np.concatenate([C[:, 0], C[:, 1], r])
+            Xn = _pack_slsqp(X0, n, maxiter=300)
+            out = _repair(Xn, n)
+            if out is not None and out[0] > best_val + 1e-10:
+                best_val, best_arr = out
+                cur_X = Xn
+                no_improve = 0
+            else:
+                no_improve += 1
+
+    if best_arr is None:
+        return _fallback(n)
+    return best_arr
+# EVOLVE-BLOCK-END

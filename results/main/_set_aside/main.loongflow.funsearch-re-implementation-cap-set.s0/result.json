@@ -1,0 +1,31 @@
+{
+ "run_id": "main.loongflow.funsearch-re-implementation-cap-set.s0",
+ "campaign": "main",
+ "agent": "loongflow",
+ "task": "funsearch-re-implementation-cap-set",
+ "seed": 0,
+ "status": "completed",
+ "stopped_by_budget": false,
+ "returncode": 0,
+ "wall_s": 2188.1,
+ "max_evals": 100,
+ "direction": "maximize",
+ "llm_cost_usd": 0.3744881,
+ "llm_calls": 192,
+ "task_llm_cost_usd": 0.0,
+ "task_llm_calls": 0,
+ "model": "anthropic/claude-haiku-5.5",
+ "evals": 100,
+ "valid_evals": 96,
+ "best_combined_score": 400.0,
+ "best_score": 400.0,
+ "best_file": "00035_dc1f8fa3ca12.py",
+ "best_index": 35,
+ "log_tail": "= _k3\\nexcept Exception:\\n    K3 = _FALLBACK_K3\\n\\nK4 = None\\ntry:\\n    _k4 = _select_k4()\\n    if _k4 is not None and len(_k4) == 20 and _is_cap_add(_k4):\\n        K4 = _k4\\nexcept Exception:\\n    K4 = None\\n\\n\\ndef priority(vector, n):\\n    try:\\n        if K4 is not None:\\n            g = 0\\n            for b in range(0, n - 3, 4):\\n                if tuple(vector[b:b + 4]) in K4:\\n                    g += 1\\n        else:\\n            g = 0\\n            for b in range(0, n - 2, 3):\\n                if (vector[b], vector[b + 1], vector[b + 2]) in K3:\\n                    g += 1\\n        L = sum(x * (3 ** (n - 1 - i)) for i, x in enumerate(vector)) / (3.0 ** n)\\n        p = float(g) + 1e-3 * L\\n        return p if math.isfinite(p) else 0.0\\n    except Exception:\\n        return 0.0\\n# EVOLVE-BLOCK-END\"\n      ],\n      \"evaluation\": [\n        \"{\\n  \\\"status\\\": \\\"success\\\",\\n  \\\"summary\\\": \\\"Valid program. Objective value (maximize) = 400.0; combined_score = 400.0; normalised evaluation score = 0.663099.\\\",\\n  \\\"score\\\": 0.6630986307932849,\\n  \\\"metrics\\\": {\\n    \\\"objective_value\\\": 400.0,\\n    \\\"combined_score\\\": 400.0,\\n    \\\"eval_seconds\\\": 88.8\\n  },\\n  \\\"artifacts\\\": {}\\n}\"\n      ],\n      \"start_time\": \"2026-10-16 06:33:21\",\n      \"end_time\": \"2026-10-16 07:09:31\",\n      \"cost_time\": 2170,\n      \"last_iteration\": 6,\n      \"total_iterations\": 19,\n      \"total_cost\": 0.0,\n      \"total_tokens\": 2720308.0\n    }\n  ]\n}\n[adapter] done: {\"evals_used\": 100, \"score_mode\": \"atan\"}\n",
+ "started": 1792117986.792549,
+ "imported_from": "autoresearch-agents main_superseded/main.loongflow.funsearch-re-implementation-cap-set.s0",
+ "record": {
+  "standing": "set_aside",
+  "reason": "weakened integration: LoongFlow's Fuse executor never used its ReAct mode (threshold 0.95 unreachable on the seed-anchored score: 0 of 100 candidates), so it ran Chat-only; threshold now just above the seed's score (2026-11-16 second audit of the five selected workflows)"
+ }
+}

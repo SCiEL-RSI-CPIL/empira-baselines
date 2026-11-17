@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!--PAGE-->
+<title>Autoresearch Baselines</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Five autoresearch agents and two controls on the same tasks under one protocol: what is running, and what came out.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: a lab bench. One column of working surfaces (cards) on a cool paper ground; numbers in mono;
+   colour is spent only on the agents (one fixed hue each) and on run states. */
+:root {
+  --bg: #f4f6f8; --surface: #ffffff; --sunk: #eceff3;
+  --ink: #12161c; --ink-2: #49525f; --ink-3: #7d8592;
+  --rule: rgba(18,22,28,0.10); --rule-strong: rgba(18,22,28,0.22);
+  --focus: #1c5cab;
+  /* the agents: fixed hue per agent, never reassigned */
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --c1: #6f7783; --c2: #a3a9b3;
+  /* gain scale: one hue, more is darker */
+  --q0: #eceff3; --q1: #cde2fb; --q2: #9ec5f4; --q3: #5598e7; --q4: #256abf; --q5: #104281;
+  --q0t: #49525f; --q1t: #12161c; --q2t: #12161c; --q3t: #ffffff; --q4t: #ffffff; --q5t: #ffffff;
+  /* run states */
+  --good: #0a7a0a; --good-wash: rgba(12,163,12,0.11); --run: #1c5cab; --run-wash: rgba(42,120,214,0.12);
+  --bad: #b82e2e; --bad-wash: rgba(208,59,59,0.11); --wait-wash: rgba(18,22,28,0.06);
+  --code-kw: #1c5cab; --code-str: #8a4b00; --code-com: #7d8592; --code-num: #7a2e8f;
+  --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0e1116; --surface: #171b22; --sunk: #1f242d;
+    --ink: #eef0f3; --ink-2: #b9c0ca; --ink-3: #868e9b;
+    --rule: rgba(255,255,255,0.10); --rule-strong: rgba(255,255,255,0.24);
+    --focus: #86b6ef;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --c1: #9aa1ad; --c2: #646b77;
+    --q0: #1f242d; --q1: #0d366b; --q2: #184f95; --q3: #256abf; --q4: #3987e5; --q5: #86b6ef;
+    --q0t: #b9c0ca; --q1t: #ffffff; --q2t: #ffffff; --q3t: #ffffff; --q4t: #ffffff; --q5t: #0e1116;
+    --good: #3fc23f; --good-wash: rgba(12,163,12,0.18); --run: #86b6ef; --run-wash: rgba(57,135,229,0.20);
+    --bad: #f08a8a; --bad-wash: rgba(208,59,59,0.22); --wait-wash: rgba(255,255,255,0.07);
+    --code-kw: #86b6ef; --code-str: #e2b06a; --code-com: #868e9b; --code-num: #d6a3e3;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1116; --surface: #171b22; --sunk: #1f242d;
+  --ink: #eef0f3; --ink-2: #b9c0ca; --ink-3: #868e9b;
+  --rule: rgba(255,255,255,0.10); --rule-strong: rgba(255,255,255,0.24);
+  --focus: #86b6ef;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --c1: #9aa1ad; --c2: #646b77;
+  --q0: #1f242d; --q1: #0d366b; --q2: #184f95; --q3: #256abf; --q4: #3987e5; --q5: #86b6ef;
+  --q0t: #b9c0ca; --q1t: #ffffff; --q2t: #ffffff; --q3t: #ffffff; --q4t: #ffffff; --q5t: #0e1116;
+  --good: #3fc23f; --good-wash: rgba(12,163,12,0.18); --run: #86b6ef; --run-wash: rgba(57,135,229,0.20);
+  --bad: #f08a8a; --bad-wash: rgba(208,59,59,0.22); --wait-wash: rgba(255,255,255,0.07);
+  --code-kw: #86b6ef; --code-str: #e2b06a; --code-com: #868e9b; --code-num: #d6a3e3;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans); }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-3); }
+
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--bg); border-bottom: 1px solid var(--rule); }
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; flex-wrap: wrap; padding-block: 8px; }
+.brand { font-family: var(--display); font-weight: 600; letter-spacing: -0.01em; text-decoration: none; }
+.brand span { color: var(--ink-3); font-weight: 500; }
+.nav { display: flex; gap: 16px; align-items: center; font-size: 13.5px; flex-wrap: wrap; }
+.nav a { text-decoration: none; color: var(--ink-2); }
+.nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.live { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); }
+.pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); flex: none; }
+.pulse.on { background: var(--run); animation: beat 1.8s ease-in-out infinite; }
+@keyframes beat { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .pulse.on { animation: none; } }
+
+main { padding-block: 28px 56px; display: flex; flex-direction: column; gap: 28px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.14; letter-spacing: -0.02em; margin: 0 0 12px; max-width: 24ch; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: -0.01em; margin: 0 0 4px; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 15px; margin: 0 0 8px; }
+.lede { color: var(--ink-2); max-width: 70ch; margin: 0; font-size: 16px; }
+.sub { color: var(--ink-2); margin: 0 0 14px; max-width: 78ch; font-size: 14px; }
+section { display: flex; flex-direction: column; min-width: 0; }
+
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { font-size: 13px; border: 1px solid var(--rule-strong); background: var(--surface); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chip .n { color: var(--ink-3); margin-left: 5px; font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] .n { color: inherit; opacity: .7; }
+
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+.tile .k { font-size: 12.5px; color: var(--ink-2); }
+.tile .v { font-family: var(--display); font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.tile .s { font-size: 12.5px; color: var(--ink-3); overflow-wrap: anywhere; }
+@media (max-width: 760px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; min-width: 0; }
+.cols { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+.scroll { overflow-x: auto; }
+
+/* agent identity: a swatch beside the name, never coloured text */
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; vertical-align: baseline; flex: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; white-space: nowrap; }
+.legend .ln { display: inline-block; width: 16px; height: 0; border-top: 2px solid var(--ink); margin-right: 7px; }
+.legend .dash { display: inline-block; width: 16px; height: 0; border-top: 2px dashed var(--ink-3); margin-right: 7px; }
+
+/* meter list: one row per agent */
+.meters { display: grid; grid-template-columns: max-content minmax(80px, 1fr) max-content max-content max-content; gap: 9px 16px; align-items: center; font-size: 13.5px; }
+.meters .h { font-size: 12px; color: var(--ink-3); }
+.meters .r { text-align: right; }
+.track { height: 8px; border-radius: 4px; background: var(--sunk); overflow: hidden; }
+.track i { display: block; height: 100%; border-radius: 4px; }
+@media (max-width: 640px) { .meters { grid-template-columns: max-content minmax(60px, 1fr) max-content; } .meters .opt { display: none; } }
+
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th { text-align: left; font-weight: 500; color: var(--ink-3); font-size: 12px; padding: 6px 10px; border-bottom: 1px solid var(--rule-strong); white-space: nowrap; }
+td { padding: 7px 10px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+td.r, th.r { text-align: right; }
+tr.click { cursor: pointer; }
+tr.click:hover td, tr.sel td { background: var(--sunk); }
+
+/* tasks x agents matrix */
+.matrix td, .matrix th { padding: 5px 6px; }
+.matrix th.a { text-align: center; white-space: normal; min-width: 92px; vertical-align: bottom; }
+.matrix td.t { min-width: 200px; max-width: 320px; }
+.matrix td.t a { text-decoration: none; font-weight: 500; }
+.matrix td.t .m { display: block; font-size: 12px; color: var(--ink-3); }
+.cell { display: block; text-align: center; text-decoration: none; border-radius: 6px; padding: 6px 4px; font-family: var(--mono); font-size: 12.5px; font-variant-numeric: tabular-nums; min-height: 32px; line-height: 20px; border: 1px solid transparent; }
+a.cell:hover { border-color: var(--ink); }
+.cell.q0 { background: var(--q0); color: var(--q0t); } .cell.q1 { background: var(--q1); color: var(--q1t); }
+.cell.q2 { background: var(--q2); color: var(--q2t); } .cell.q3 { background: var(--q3); color: var(--q3t); }
+.cell.q4 { background: var(--q4); color: var(--q4t); } .cell.q5 { background: var(--q5); color: var(--q5t); }
+.cell.plain { background: var(--surface); color: var(--ink); border-color: var(--rule); }
+.cell.wait { color: var(--ink-3); background: transparent; }
+.cell.running { background: var(--run-wash); color: var(--run); }
+.cell.failed { background: var(--bad-wash); color: var(--bad); }
+.cell.na { color: var(--ink-3); background: transparent; font-family: var(--sans); font-size: 12px; }
+.scale { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-3); flex-wrap: wrap; }
+.scale i { width: 22px; height: 10px; border-radius: 2px; display: inline-block; }
+
+/* state pills: a glyph and a word, colour only supports them */
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+.pill.finished { background: var(--good-wash); color: var(--good); } .pill.running { background: var(--run-wash); color: var(--run); }
+.pill.failed, .pill.interrupted { background: var(--bad-wash); color: var(--bad); } .pill.queued { background: var(--wait-wash); color: var(--ink-2); }
+.tag { display: inline-block; font-size: 11.5px; border: 1px solid var(--rule-strong); border-radius: 4px; padding: 0 6px; color: var(--ink-2); white-space: nowrap; }
+
+/* task panels */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; min-width: 0; }
+.panel:hover { border-color: var(--rule-strong); }
+.panel .top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.panel .name { font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.panel .fam { font-size: 12.5px; color: var(--ink-3); }
+.panel svg { width: 100%; height: 44px; display: block; }
+.vals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.vals .k { font-size: 11.5px; color: var(--ink-3); }
+.vals .v { font-family: var(--mono); font-size: 13px; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.panel .foot { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-2); gap: 8px; }
+
+/* detail pages */
+.back { font-size: 13.5px; color: var(--ink-2); text-decoration: none; }
+.dhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+.dhead h1 { margin-bottom: 6px; max-width: 30ch; }
+.dsub { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13.5px; color: var(--ink-2); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.kpi { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 14px; min-width: 0; }
+.kpi .k { font-size: 12px; color: var(--ink-2); } .kpi .v { font-size: 18px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kpi .v.mono { font-family: var(--mono); font-weight: 500; font-size: 16px; } .kpi .s { font-size: 12px; color: var(--ink-3); overflow-wrap: anywhere; }
+.charthead { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 8px; }
+.seg { display: inline-flex; border: 1px solid var(--rule-strong); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: var(--surface); padding: 4px 11px; font-size: 12.5px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.chartwrap svg { width: 100%; height: auto; display: block; touch-action: pan-y; }
+.hint { font-size: 12.5px; color: var(--ink-3); margin-top: 6px; }
+.callout { border-left: 3px solid var(--rule-strong); background: var(--sunk); padding: 9px 12px; border-radius: 0 8px 8px 0; font-size: 13.5px; color: var(--ink-2); }
+.callout.bad { border-left-color: var(--bad); }
+dl.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 16px; margin: 0; font-size: 13.5px; }
+dl.facts dt { color: var(--ink-3); } dl.facts dd { margin: 0; overflow-wrap: anywhere; }
+.prose { color: var(--ink-2); font-size: 14px; max-width: 78ch; white-space: pre-wrap; overflow-wrap: anywhere; }
+.contract { font-family: var(--mono); font-size: 12.5px; background: var(--sunk); border-radius: 8px; padding: 9px 11px; margin-top: 10px; overflow-wrap: anywhere; }
+.ihead { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; margin: 14px 0 8px; }
+.navbtns { display: inline-flex; gap: 6px; }
+.navbtns button { border: 1px solid var(--rule-strong); background: var(--surface); border-radius: 7px; padding: 3px 10px; font-size: 12.5px; cursor: pointer; }
+.navbtns button:disabled { opacity: .4; cursor: default; }
+pre.code { margin: 0; background: var(--sunk); border-radius: 8px; padding: 12px 14px; overflow: auto; max-height: 460px; font: 12.5px/1.55 var(--mono); tab-size: 4; }
+pre.code .kw { color: var(--code-kw); } pre.code .st { color: var(--code-str); } pre.code .co { color: var(--code-com); } pre.code .nu { color: var(--code-num); }
+.err { font-family: var(--mono); font-size: 12.5px; color: var(--bad); background: var(--bad-wash); border-radius: 8px; padding: 8px 11px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.agents { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.agent .meta { font-size: 12.5px; color: var(--ink-3); margin-top: 8px; display: flex; gap: 6px 12px; flex-wrap: wrap; }
+.empty { color: var(--ink-3); padding: 18px 0; font-size: 14px; }
+.tip { position: fixed; z-index: 30; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 12.5px; line-height: 1.45; padding: 7px 10px; border-radius: 8px; max-width: 300px; transform: translate(-50%, calc(-100% - 12px)); box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.tip .sw { margin-right: 6px; } .tip .row { display: flex; justify-content: space-between; gap: 14px; white-space: nowrap; } .tip .row b { font-family: var(--mono); font-weight: 500; }
+footer { border-top: 1px solid var(--rule); padding-block: 18px 30px; font-size: 12.5px; color: var(--ink-3); }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <a class="brand" href="#overview">Autoresearch baselines <span>/ results</span></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#overview" id="nav-overview">Overview</a>
+    <a href="#agents" id="nav-agents">Agents and protocol</a>
+    <span class="live" role="status"><span class="pulse" id="pulse"></span><span id="liveText">Loading</span></span>
+  </nav>
+</div></div>
+<main class="wrap" id="app"><div class="empty">Loading results</div></main>
+<footer><div class="wrap"><span>Five agents, two controls, one harness. Built by <span class="num">./bench site</span>.</span><span id="gen"></span></div></footer>
+<div class="tip" id="tip" hidden></div>
+<!--EMBEDDED-DATA-->
+<script>
+(function () {
+  "use strict";
+  const $ = (s, r) => (r || document).querySelector(s);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const EMB = (() => { const el = document.getElementById("embedded"); if (!el) return null; try { return JSON.parse(el.textContent); } catch (e) { return null; } })();
+  let DATA = null, EXP = null, FILTER = "all", ROUTE = { view: "overview" }, ZOOM = "focus", CH = null;
+  const RUNCACHE = {}, CODECACHE = {};
+  const SERIES = ["--s1", "--s2", "--s3", "--s4", "--s5"], CONTROLS = ["--c1", "--c2"];
+  const GLYPH = { finished: "✓", running: "●", queued: "○", failed: "!", interrupted: "!" };
+  const STATE_WORD = { finished: "Finished", running: "Running", queued: "Not started", failed: "Failed", interrupted: "Interrupted" };
+
+  /* ---------- formatting ---------- */
+  function fmt(v, digits) {
+    if (v == null || Number.isNaN(v)) return "—";
+    if (typeof v !== "number") return String(v);
+    const a = Math.abs(v);
+    if (a !== 0 && (a < 1e-4 || a >= 1e9)) return v.toExponential(Math.max(1, (digits || 6) - 3));
+    if (Number.isInteger(v)) return v.toLocaleString("en-US");
+    return String(Number(v.toPrecision(digits || 6)));
+  }
+  const money = x => x == null ? "—" : "$" + (x >= 0.995 || x === 0 ? x.toFixed(2) : x.toFixed(3));
+  function dur(s) { if (s == null) return "—"; if (s < 90) return Math.round(s) + " s"; if (s < 5400) return Math.round(s / 60) + " min"; return (s / 3600).toFixed(1) + " h"; }
+  function ago(t) { const s = Math.max(0, Date.now() / 1000 - t); if (s < 90) return "just now"; if (s < 5400) return Math.round(s / 60) + " min ago"; if (s < 172800) return Math.round(s / 3600) + " h ago"; return Math.round(s / 86400) + " days ago"; }
+  const when = t => t ? new Date(t * 1000).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "—";
+  const pretty = s => String(s || "").replace(/_/g, " ");
+  const slug = id => id.split(".").join("--"), unslug = s => s.split("--").join(".");
+
+  /* ---------- data ---------- */
+  async function getJSON(url) { const r = await fetch(url + "?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw new Error(url); return r.json(); }
+  async function loadData() { DATA = EMB ? EMB.index : await getJSON("data/index.json"); index(); }
+  async function loadRun(id, force) {
+    if (EMB) return EMB.runs[id] || { rows: [] };
+    const c = RUNCACHE[id];
+    if (c && !force && Date.now() - c.at < 45000) return c.d;
+    const d = await getJSON("data/runs/" + encodeURIComponent(id) + ".json");
+    RUNCACHE[id] = { d, at: Date.now() };
+    return d;
+  }
+  async function code(sha) {
+    if (EMB) return EMB.code[sha] != null ? EMB.code[sha] : null;
+    if (!(sha in CODECACHE)) { const r = await fetch("data/code/" + sha + ".py"); CODECACHE[sha] = r.ok ? await r.text() : null; }
+    return CODECACHE[sha];
+  }
+  let AG = {}, EXPS = {};
+  function index() {
+    AG = {}; let s = 0, c = 0;
+    DATA.agents.forEach(a => { AG[a.id] = a; a.color = "var(" + (a.role === "control" ? CONTROLS[c++ % 2] : SERIES[s++ % 5]) + ")"; });
+    EXPS = {}; DATA.experiments.forEach(e => { EXPS[e.name] = e; });
+    if (!EXP || !EXPS[EXP]) {
+      let saved = null; try { saved = localStorage.getItem("experiment"); } catch (e) { /* storage may be blocked */ }
+      const withRuns = DATA.experiments.filter(e => e.counts.finished + e.counts.running > 0);
+      EXP = (saved && EXPS[saved]) ? saved : (withRuns[0] || DATA.experiments[0] || {}).name;
+    }
+  }
+  const runsOf = exp => DATA.runs.filter(r => r.experiment === exp);
+  const agentsOf = exp => DATA.agents.filter(a => runsOf(exp).some(r => r.agent === a.id));
+  const tasksOf = exp => [...new Set(runsOf(exp).map(r => r.task))];
+  const sign = t => (DATA.tasks[t] && DATA.tasks[t].direction === "minimize") ? -1 : 1;
+  const swatch = a => '<i class="sw" style="background:' + a.color + '"></i>';
+  const pill = st => '<span class="pill ' + st + '"><span aria-hidden="true">' + GLYPH[st] + '</span>' + STATE_WORD[st] + '</span>';
+  /* per task: the best counted value, and whether at least two agents finished it (only then a comparison means something) */
+  function taskSummary(exp, t) {
+    const rs = runsOf(exp).filter(r => r.task === t), done = rs.filter(r => r.state === "finished" && r.best != null), sg = sign(t);
+    let top = null; done.forEach(r => { if (!top || sg * r.best > sg * top.best) top = r; });
+    return { rs, done, top, comparable: new Set(done.map(r => r.agent)).size >= 2 };
+  }
+
+  /* ---------- routing: plain #names only ---------- */
+  function parseRoute() {
+    const h = decodeURIComponent(location.hash.replace(/^#/, ""));
+    if (h.startsWith("run-")) ROUTE = { view: "run", id: unslug(h.slice(4)) };
+    else if (h.startsWith("task-")) { const p = h.slice(5).split("--"); ROUTE = { view: "task", exp: p[0], task: p.slice(1).join("--") }; }
+    else if (h === "agents") ROUTE = { view: "agents" };
+    else ROUTE = { view: "overview" };
+  }
+  window.addEventListener("hashchange", () => { parseRoute(); window.scrollTo(0, 0); route(); });
+  function route() {
+    renderTopbar(); CH = null; $("#tip").hidden = true;
+    $("#nav-overview").toggleAttribute("aria-current", ROUTE.view !== "agents");
+    $("#nav-agents").toggleAttribute("aria-current", ROUTE.view === "agents");
+    if (ROUTE.view !== "agents") $("#nav-overview").setAttribute("aria-current", "page"); else $("#nav-agents").setAttribute("aria-current", "page");
+    if (ROUTE.view === "run") return renderRun();
+    if (ROUTE.view === "task") return renderTask();
+    if (ROUTE.view === "agents") return renderAgents();
+    return renderOverview();
+  }
+  function renderTopbar() {
+    const running = DATA.runs.filter(r => r.state === "running").length;
+    $("#pulse").className = "pulse" + (running ? " on" : "");
+    $("#liveText").textContent = (running ? running + " running" : "nothing running") + " · data " + ago(DATA.generated_at);
+    $("#gen").textContent = "Data written " + new Date(DATA.generated_at * 1000).toUTCString().replace(" GMT", " UTC");
+  }
+
+  /* ---------- overview ---------- */
+  function sparkSVG(rs, t) {
+    const w = 300, h = 44, sg = sign(t), task = DATA.tasks[t] || {};
+    const lines = rs.filter(r => r.spark && r.spark.length && r.state !== "queued");
+    if (!lines.length) return '<svg viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true"><line x1="0" x2="' + w + '" y1="' + (h - 6) + '" y2="' + (h - 6) + '" stroke="var(--rule)" /></svg>';
+    const xmax = Math.max(1, ...lines.map(r => r.max_evals || r.evals || 1));
+    let vals = []; lines.forEach(r => r.spark.forEach(p => vals.push(sg * p[1])));
+    vals.sort((a, b) => a - b);
+    const hi = vals[vals.length - 1], lo0 = vals[Math.floor(vals.length * 0.2)], lo = hi === lo0 ? vals[0] : lo0, span = (hi - lo) || 1;
+    const X = x => 3 + x / xmax * (w - 10), Y = v => 5 + (1 - Math.max(0, Math.min(1, (sg * v - lo) / span))) * (h - 12);
+    let g = "";
+    lines.slice().sort((a, b) => (AG[a.agent].role === "control" ? -1 : 1) - (AG[b.agent].role === "control" ? -1 : 1)).forEach(r => {
+      let d = ""; r.spark.forEach((p, i) => { d += i ? " H" + X(p[0]).toFixed(1) + " V" + Y(p[1]).toFixed(1) : "M" + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1); });
+      d += " H" + X(Math.max(r.evals || 0, r.spark[r.spark.length - 1][0])).toFixed(1);
+      g += '<path d="' + d + '" fill="none" stroke="' + AG[r.agent].color + '" stroke-width="' + (AG[r.agent].role === "control" ? 1.5 : 2) + '" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>';
+    });
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" role="img" aria-label="Best value so far of each agent on ' + esc(task.name || t) + '">' + g + '</svg>';
+  }
+  function panel(exp, t) {
+    const task = DATA.tasks[t] || { name: t }, s = taskSummary(exp, t);
+    const running = s.rs.filter(r => r.state === "running").length, failed = s.rs.filter(r => r.state === "failed" || r.state === "interrupted").length;
+    const st = running ? "running" : s.done.length === s.rs.length ? "finished" : failed ? "failed" : s.done.length ? "finished" : "queued";
+    const word = running ? running + " running" : s.done.length + " of " + s.rs.length + " finished";
+    return '<a class="panel" href="#task-' + exp + "--" + t + '"><div class="top"><div><div class="name">' + esc(task.name) + '</div><div class="fam">' + esc(pretty(task.area)) + " · " + (sign(t) < 0 ? "lower is better" : "higher is better") + '</div></div>' +
+      '<span class="pill ' + st + '"><span aria-hidden="true">' + GLYPH[st] + "</span>" + word + "</span></div>" + sparkSVG(s.rs, t) +
+      '<div class="vals"><div><div class="k">Start</div><div class="v">' + esc(fmt(task.seed, 6)) + '</div></div><div><div class="k">Best' + (s.top ? " · " + esc(AG[s.top.agent].name) : "") + '</div><div class="v">' + esc(fmt(s.top ? s.top.best : null, 7)) +
+      '</div></div><div><div class="k">Published</div><div class="v">' + esc(fmt(task.reference, 7)) + "</div></div></div>" +
+      '<div class="foot"><span>' + esc(t) + "</span><span>Open</span></div></a>";
+  }
+  function standing(exp) {
+    const ags = agentsOf(exp), tasks = tasksOf(exp), sums = {}; tasks.forEach(t => { sums[t] = taskSummary(exp, t); });
+    const cmp = tasks.filter(t => sums[t].comparable);
+    let rows = '<div class="h">Agent</div><div class="h">Mean gain on compared tasks</div><div class="h r"></div><div class="h r opt">Best or tied</div><div class="h r opt">Runs · cost a run</div>';
+    ags.forEach(a => {
+      const mine = runsOf(exp).filter(r => r.agent === a.id), done = mine.filter(r => r.state === "finished");
+      const g = done.filter(r => cmp.includes(r.task) && r.gain != null).map(r => r.gain), mean = g.length ? g.reduce((x, y) => x + y, 0) / g.length : null;
+      const wins = cmp.filter(t => { const mineRun = sums[t].done.find(r => r.agent === a.id); return mineRun && mineRun.best === sums[t].top.best; }).length;
+      const cost = done.length ? done.reduce((x, r) => x + (r.cost || 0), 0) / done.length : null;
+      rows += "<div>" + swatch(a) + esc(a.name) + (a.role === "control" ? ' <span class="tag">control</span>' : "") + '</div><div class="track" title="' + (mean == null ? "no compared task yet" : Math.round(mean * 100) + "% of the way from the start to the best value found") + '"><i style="width:' + (mean == null ? 0 : Math.max(1, mean * 100)) + "%;background:" + a.color + '"></i></div>' +
+        '<div class="num r">' + (mean == null ? "—" : Math.round(mean * 100) + "%") + '</div><div class="num r opt">' + (g.length ? wins + " of " + g.length : "—") + '</div><div class="num r opt">' + done.length + " of " + mine.length + " · " + money(cost) + "</div>";
+    });
+    const note = cmp.length ? "Compared on the " + cmp.length + " task(s) that at least two agents have finished. Gain is the share of the distance from the starting program to the best value any of these agents reached, so it is relative to this group." :
+      "No task has finished runs of two agents yet, so there is nothing to compare. The counts on the right show what is done.";
+    return '<div class="card"><div class="meters">' + rows + '</div><p class="hint">' + note + "</p></div>";
+  }
+  function qclass(g) { return g == null ? "plain" : "q" + (g >= 0.999 ? 5 : g >= 0.75 ? 4 : g >= 0.5 ? 3 : g >= 0.25 ? 2 : g > 0 ? 1 : 0); }
+  function matrix(exp) {
+    const ags = agentsOf(exp), tasks = tasksOf(exp), rs = runsOf(exp), by = {}; rs.forEach(r => { if (r.seed === Math.min(...rs.map(x => x.seed))) by[r.task + "|" + r.agent] = r; });
+    let h = '<table class="matrix"><thead><tr><th>Task</th>' + ags.map(a => '<th class="a">' + swatch(a) + esc(a.name) + "</th>").join("") + "</tr></thead><tbody>";
+    tasks.forEach(t => {
+      const task = DATA.tasks[t] || { name: t }, s = taskSummary(exp, t);
+      h += '<tr><td class="t"><a href="#task-' + exp + "--" + t + '">' + esc(task.name) + '</a><span class="m">' + esc(pretty(task.area)) + " · " + (sign(t) < 0 ? "↓ lower is better" : "↑ higher is better") + "</span></td>";
+      ags.forEach(a => {
+        const r = by[t + "|" + a.id];
+        if (!r) { h += '<td><span class="cell na" title="' + esc(a.name) + ' does not run on this kind of task">n/a</span></td>'; return; }
+        const href = ' href="#run-' + slug(r.run_id) + '"', label = esc(a.name) + " on " + esc(task.name) + ": ";
+        if (r.state === "finished") h += '<td><a class="cell ' + (s.comparable ? qclass(r.gain) : "plain") + '"' + href + ' title="' + label + "best " + esc(fmt(r.best, 10)) + (s.comparable && r.gain != null ? ", gain " + Math.round(r.gain * 100) + "%" : "") + '">' + esc(fmt(r.best, 5)) + (s.comparable && s.top && r.best === s.top.best ? " ★" : "") + "</a></td>";
+        else if (r.state === "running") h += '<td><a class="cell running"' + href + ' title="' + label + 'running">' + r.evals + "/" + r.max_evals + "</a></td>";
+        else if (r.state === "queued") h += '<td><a class="cell wait"' + href + ' title="' + label + (r.earlier ? "an earlier run was set aside (best " + esc(fmt(r.earlier.best_score, 6)) + "); to be run again" : "not started") + '">' + (r.earlier ? "redo" : "·") + "</a></td>";
+        else h += '<td><a class="cell failed"' + href + ' title="' + label + esc(r.note) + '">! ' + r.evals + "/" + r.max_evals + "</a></td>";
+      });
+      h += "</tr>";
+    });
+    return h + "</tbody></table>";
+  }
+  function renderOverview() {
+    document.title = "Autoresearch Baselines";
+    const e = EXPS[EXP];
+    if (!e) { $("#app").innerHTML = '<div class="empty">No experiment in the data yet. Define one in experiments/ and run it: ./bench run smoke --mock</div>'; return; }
+    const rs = runsOf(EXP), c = e.counts, tasks = tasksOf(EXP), ags = agentsOf(EXP), total = rs.length;
+    const tasksDone = tasks.filter(t => taskSummary(EXP, t).done.length).length;
+    const stOf = t => { const s = taskSummary(EXP, t); return s.rs.some(r => r.state === "running") ? "running" : s.done.length ? "finished" : "queued"; };
+    const counts = { all: tasks.length, running: tasks.filter(t => stOf(t) === "running").length, finished: tasks.filter(t => stOf(t) === "finished").length, queued: tasks.filter(t => stOf(t) === "queued").length };
+    const names = { all: "All tasks", running: "Running", finished: "With results", queued: "Not started" };
+    const shown = tasks.filter(t => FILTER === "all" || stOf(t) === FILTER);
+    const interim = c.finished < total;
+    $("#app").innerHTML =
+      '<header><p class="eyebrow">' + esc(DATA.model) + " · " + e.evals + " evaluations a run · " + DATA.eval_timeout_s + ' s an evaluation</p>' +
+      "<h1>Five autoresearch agents on the same tasks, under one protocol.</h1>" +
+      '<p class="lede">ShinkaEvolve, GEPA, CodeEvolve, LoongFlow and AdaEvolve each run their own search loop; the harness gives all of them the same task text, the same model, the same evaluation budget and the same scorer. Two controls show what the model does without a search method. Every cell and panel below opens a run.</p></header>' +
+      (DATA.experiments.length > 1 ? '<div class="chips" role="group" aria-label="Experiment">' + DATA.experiments.map(x => '<button class="chip" data-exp="' + esc(x.name) + '" aria-pressed="' + (x.name === EXP) + '">' + esc(x.name) + '<span class="n">' + x.counts.finished + "/" + runsOf(x.name).length + "</span></button>").join("") + "</div>" : "") +
+      '<div><h2>' + esc(e.title || e.name) + (e.mock ? ' <span class="tag">mock model: plumbing only</span>' : "") + '</h2><p class="sub">' + esc(e.description || "") + "</p>" +
+      '<div class="tiles">' + [
+        ["Runs finished", c.finished, "of " + total + " planned" + (c.failed + c.interrupted ? " · " + (c.failed + c.interrupted) + " to start again" : "")],
+        ["Running now", c.running, e.scheduler ? "scheduler on " + e.scheduler.host + ", " + e.scheduler.parallel + " at a time" : (c.queued ? c.queued + " not started · scheduler not running" : "scheduler not running")],
+        ["Tasks with a result", tasksDone, "of " + tasks.length + " tasks, " + ags.length + " agents"],
+        ["Spent on the model", money(e.spent), "all runs of this experiment"],
+      ].map(s => '<div class="tile"><div class="k">' + s[0] + '</div><div class="v">' + s[1] + '</div><div class="s">' + esc(s[2]) + "</div></div>").join("") + "</div></div>" +
+      '<section><h2>How the agents stand' + (interim ? ' <span class="tag">interim</span>' : "") + '</h2><p class="sub">One row per agent. The bar is read against the other agents of this experiment, not against the literature.</p>' + standing(EXP) + "</section>" +
+      '<section><h2>Task by agent</h2><p class="sub">The best value each agent reached. Where at least two agents finished a task, the shade is the gain (darker is closer to the best value found) and ★ marks the best. Running cells show evaluations used.</p>' +
+      '<div class="card"><div class="scroll">' + matrix(EXP) + '</div><div class="scale" style="margin-top:10px"><span>gain</span><i style="background:var(--q0)"></i><span>0</span><i style="background:var(--q1)"></i><i style="background:var(--q2)"></i><i style="background:var(--q3)"></i><i style="background:var(--q4)"></i><i style="background:var(--q5)"></i><span>best found</span><span style="margin-left:10px">· not started</span><span style="margin-left:10px">redo: an earlier run was set aside</span><span style="margin-left:10px">n/a: the agent does not run on this kind of task</span></div></div></section>' +
+      '<section><h2>Tasks</h2><p class="sub">Each line is one agent’s best value so far over its evaluations. The three figures are the value of the starting program, the best any agent reached, and the best published value where the task records one.</p>' +
+      '<div class="legend" style="margin-bottom:12px">' + ags.map(a => "<span>" + swatch(a) + esc(a.name) + "</span>").join("") + "</div>" +
+      '<div class="chips" role="group" aria-label="Filter tasks" style="margin-bottom:12px">' + Object.keys(names).map(k => '<button class="chip" data-f="' + k + '" aria-pressed="' + (FILTER === k) + '">' + names[k] + '<span class="n">' + counts[k] + "</span></button>").join("") + "</div>" +
+      '<div class="grid">' + (shown.map(t => panel(EXP, t)).join("") || '<div class="empty">No task in this view.</div>') + "</div></section>";
+  }
+
+  /* ---------- agents and protocol ---------- */
+  function renderAgents() {
+    document.title = "Agents and protocol · Autoresearch Baselines";
+    $("#app").innerHTML = '<header><p class="eyebrow">What runs, and under which rules</p><h1>The agents and the protocol.</h1>' +
+      '<p class="lede">Each framework is the authors’ own code at a pinned commit, run through a thin adapter: the framework’s search loop is untouched, and the adapter connects it to the task, the evaluation budget and the model.</p></header>' +
+      '<section><h2>Agents</h2><p class="sub">Five selected systems and two controls.</p><div class="agents">' + DATA.agents.map(a =>
+        '<div class="card agent"><h3>' + swatch(a) + esc(a.name) + (a.role === "control" ? ' <span class="tag">control</span>' : "") + '</h3><div style="color:var(--ink-2);font-size:14px">' + esc(a.summary || "") + "</div>" +
+        '<div class="meta">' + (a.paper_url ? '<a href="' + esc(a.paper_url) + '" target="_blank" rel="noopener">Paper</a><span>' + esc(a.venue || "") + "</span>" : "") +
+        (a.repo ? '<a href="' + esc(a.repo) + "/tree/" + esc(a.commit) + '" target="_blank" rel="noopener">Code at ' + esc((a.commit || "").slice(0, 10)) + "</a><span>" + esc(a.license || "") + "</span>" : "<span>written against the harness: agents/" + esc(a.id) + "/run.py</span>") +
+        "<span>runs on " + (a.tasks || []).join(" and ") + " tasks</span><span>at most " + money(a.run_cap_usd) + " a run</span></div></div>").join("") + "</div></section>" +
+      '<section><h2>Protocol</h2><p class="sub">The same for every agent.</p><div class="card"><dl class="facts">' + [
+        ["Model", DATA.model + ", reasoning off. A gateway forces it whatever a framework asks for, and meters every call."],
+        ["Budget", "A fixed number of evaluations per run (100 on a program task, 50 on a language task in the main experiment). The harness counts them and refuses any beyond."],
+        ["Evaluation", "The task’s own evaluator, in a fresh process, at most " + DATA.eval_timeout_s + " s. Every candidate is logged; the score of a run is the best valid one."],
+        ["What an agent sees", "The task statement, the starting program, and the evaluator’s result for its own candidates. Never a published value, a bound or a hint."],
+        ["Task model", DATA.task_model + " inside the evaluators of language tasks, fixed."],
+        ["A run that ends short", "Evaluations left unused through failed model calls or an exhausted money cap make the run an error, and it is started again. It is never recorded as a result."],
+      ].map(x => "<dt>" + x[0] + "</dt><dd>" + esc(x[1]) + "</dd>").join("") + "</dl></div></section>";
+  }
+
+  /* ---------- charts ---------- */
+  function niceTicks(lo, hi, count) {
+    const span = hi - lo; if (!(span > 0)) return [lo];
+    const step0 = span / count, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+    const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= step0) || 10 * mag, out = [];
+    for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-9; v += step) out.push(Number(v.toPrecision(12)));
+    return out;
+  }
+  /* y range: "focus" keeps the better three quarters of values in view, "full" everything */
+  function yRange(vals, extra, sg) {
+    let all = vals.concat(extra.filter(v => v != null));
+    if (!all.length) return [0, 1];
+    if (ZOOM === "focus" && vals.length > 4) {
+      const s = vals.map(v => sg * v).sort((a, b) => a - b), cut = s[Math.floor(s.length * 0.25)];
+      const top = Math.max(s[s.length - 1], ...extra.filter(v => v != null).map(v => sg * v));
+      const span = (top - cut) || Math.abs(top) * 1e-3 || 1, a = cut - span * 0.06, b = top + span * 0.1;
+      return sg > 0 ? [a, b] : [-b, -a];
+    }
+    let lo = Math.min(...all), hi = Math.max(...all); if (hi === lo) { hi += Math.abs(hi) * 0.01 || 1; lo -= Math.abs(lo) * 0.01 || 1; }
+    const pad = (hi - lo) * 0.06; return [lo - pad, hi + pad];
+  }
+  function frame(wrap, xmax, lo, hi, xlabel, withFail) {
+    const W = Math.max(320, Math.round(wrap.clientWidth || 900)), H = W < 560 ? 280 : 360;
+    const pad = { l: W < 560 ? 58 : 78, r: 16, t: 14, b: withFail ? 58 : 42 }, plotB = H - pad.b;
+    const X = v => pad.l + (v / xmax) * (W - pad.l - pad.r), Yraw = v => pad.t + (1 - (v - lo) / (hi - lo)) * (plotB - pad.t), Y = v => Math.max(pad.t, Math.min(plotB, Yraw(v)));
+    let g = "";
+    niceTicks(lo, hi, 5).forEach(tv => { const y = Yraw(tv); if (y < pad.t - 1 || y > plotB + 1) return;
+      g += '<line x1="' + pad.l + '" x2="' + (W - pad.r) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="var(--rule)" stroke-width="1"/><text x="' + (pad.l - 8) + '" y="' + (y + 4).toFixed(1) + '" font-size="11" fill="var(--ink-3)" text-anchor="end" font-family="var(--mono)">' + esc(fmt(tv, 6)) + "</text>"; });
+    niceTicks(0, xmax, W < 560 ? 4 : 8).forEach(tv => { if (tv >= 0 && tv <= xmax) g += '<text x="' + X(tv).toFixed(1) + '" y="' + (plotB + 16) + '" font-size="11" fill="var(--ink-3)" text-anchor="middle" font-family="var(--mono)">' + tv + "</text>"; });
+    g += '<line x1="' + pad.l + '" x2="' + (W - pad.r) + '" y1="' + plotB + '" y2="' + plotB + '" stroke="var(--rule-strong)" stroke-width="1"/><text x="' + (pad.l + (W - pad.l - pad.r) / 2) + '" y="' + (plotB + 32) + '" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">' + xlabel + "</text>";
+    return { W, H, pad, plotB, X, Y, Yraw, g };
+  }
+  function refLine(f, ref, label) {
+    if (ref == null) return "";
+    const y = f.Yraw(ref); if (y < f.pad.t - 1 || y > f.plotB + 1) return "";
+    return '<line x1="' + f.pad.l + '" x2="' + (f.W - f.pad.r) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="var(--ink-3)" stroke-width="1.2" stroke-dasharray="5 4"/><text x="' + (f.W - f.pad.r) + '" y="' + (y - 6).toFixed(1) + '" font-size="11" fill="var(--ink-2)" text-anchor="end">' + label + " " + esc(fmt(ref, 8)) + "</text>";
+  }
+  function showTip(html, x, y) { const tip = $("#tip"); tip.innerHTML = html; tip.style.left = Math.max(150, Math.min(window.innerWidth - 150, x)) + "px"; tip.style.top = Math.max(70, y) + "px"; tip.hidden = false; }
+
+  /* ---------- task page: every agent's best so far ---------- */
+  function valueAt(spark, i) { let v = null; for (const p of spark) { if (p[0] <= i) v = p[1]; else break; } return v; }
+  function drawTaskChart(exp, t) {
+    const wrap = $("#chartwrap"); if (!wrap) return;
+    const task = DATA.tasks[t] || {}, sg = sign(t), rs = runsOf(exp).filter(r => r.task === t && r.spark && r.spark.length && r.state !== "queued");
+    if (!rs.length) { wrap.innerHTML = '<div class="empty">No run of this task has an evaluation yet.</div>'; return; }
+    const xmax = Math.max(1, ...rs.map(r => r.max_evals || r.evals || 1));
+    const vals = []; rs.forEach(r => r.spark.forEach(p => vals.push(p[1])));
+    const [lo, hi] = yRange(vals, [task.reference], sg);
+    const f = frame(wrap, xmax, lo, hi, "evaluation", false);
+    let g = f.g + refLine(f, task.reference, "published");
+    const ends = [];
+    rs.slice().sort((a, b) => (AG[a.agent].role === "control" ? -1 : 1) - (AG[b.agent].role === "control" ? -1 : 1)).forEach(r => {
+      const a = AG[r.agent], last = Math.max(r.evals ? r.evals - 1 : 0, r.spark[r.spark.length - 1][0]);
+      let d = ""; r.spark.forEach((p, i) => { d += i ? " H" + f.X(p[0]).toFixed(1) + " V" + f.Y(p[1]).toFixed(1) : "M" + f.X(p[0]).toFixed(1) + " " + f.Y(p[1]).toFixed(1); });
+      d += " H" + f.X(last).toFixed(1);
+      const ey = f.Y(r.spark[r.spark.length - 1][1]);
+      g += '<path d="' + d + '" fill="none" stroke="' + a.color + '" stroke-width="' + (a.role === "control" ? 1.6 : 2) + '" stroke-linejoin="round" stroke-linecap="round"/>' +
+        '<circle cx="' + f.X(last).toFixed(1) + '" cy="' + ey.toFixed(1) + '" r="4" fill="' + a.color + '" stroke="var(--surface)" stroke-width="2"/>';
+      ends.push({ a, x: f.X(last), y: ey });
+    });
+    g += '<line id="cross" x1="0" x2="0" y1="' + f.pad.t + '" y2="' + f.plotB + '" stroke="var(--rule-strong)" visibility="hidden"/>';
+    wrap.innerHTML = '<svg viewBox="0 0 ' + f.W + " " + f.H + '" role="img" aria-label="Best value so far of each agent on ' + esc(task.name || t) + ', by evaluation">' + g + "</svg>";
+    const svg = $("svg", wrap), cross = $("#cross", wrap);
+    svg.addEventListener("pointermove", ev => {
+      const box = svg.getBoundingClientRect(), s = f.W / box.width, px = (ev.clientX - box.left) * s;
+      if (px < f.pad.l || px > f.W - f.pad.r) { $("#tip").hidden = true; cross.setAttribute("visibility", "hidden"); return; }
+      const i = Math.round((px - f.pad.l) / (f.W - f.pad.l - f.pad.r) * xmax);
+      const rowsHtml = rs.map(r => ({ r, v: valueAt(r.spark, i) })).filter(x => x.v != null && i <= Math.max(x.r.evals || 0, x.r.spark[x.r.spark.length - 1][0]))
+        .sort((x, y) => sg * (y.v - x.v)).map(x => '<div class="row"><span>' + swatch(AG[x.r.agent]) + esc(AG[x.r.agent].name) + "</span><b>" + esc(fmt(x.v, 8)) + "</b></div>").join("");
+      showTip("evaluation <b>" + i + "</b>" + (rowsHtml || '<div class="row"><span>no valid program yet</span></div>'), ev.clientX, box.top + f.pad.t + 20);
+      cross.setAttribute("x1", f.X(i)); cross.setAttribute("x2", f.X(i)); cross.setAttribute("visibility", "visible");
+    });
+    svg.addEventListener("pointerleave", () => { $("#tip").hidden = true; cross.setAttribute("visibility", "hidden"); });
+  }
+  function renderTask() {
+    const exp = ROUTE.exp, t = ROUTE.task, task = DATA.tasks[t], back = '<a class="back" href="#overview">← All tasks</a>';
+    if (!task || !EXPS[exp]) { $("#app").innerHTML = back + '<p class="empty">This task is not in the current data.</p>'; return; }
+    EXP = exp; document.title = task.name + " · Autoresearch Baselines";
+    const s = taskSummary(exp, t), sg = sign(t), ags = agentsOf(exp).filter(a => s.rs.some(r => r.agent === a.id));
+    const rows = s.rs.slice().sort((a, b) => (a.state === "finished" ? 0 : 1) - (b.state === "finished" ? 0 : 1) || (a.best == null ? 1 : b.best == null ? -1 : sg * (b.best - a.best)));
+    const earlier = s.rs.filter(r => r.earlier);
+    $("#app").innerHTML = back + '<div class="dhead"><div><h1>' + esc(task.name) + '</h1><div class="dsub"><span>' + esc(pretty(task.area)) + "</span><span>·</span><span>" + (sg < 0 ? "lower is better" : "higher is better") + "</span><span>·</span><span>" + esc(task.kind) + ' task</span><span>·</span><span class="num">' + esc(t) + "</span>" +
+      (task.collection === "open" ? '<span class="tag">instance-level open problem</span>' : "") + (task.important ? '<span class="tag">important to science: evidence on record</span>' : "") + "</div></div></div>" +
+      '<div class="kpis">' + [["Starting program", fmt(task.seed, 8), "the value every agent starts from"], ["Best so far", fmt(s.top ? s.top.best : null, 10), s.top ? "by " + AG[s.top.agent].name : "no finished run yet"],
+        ["Best published", fmt(task.reference, 10), task.reference == null ? "the task records none" : "never shown to an agent"], ["Runs", s.done.length + " of " + s.rs.length, "finished"]]
+        .map(k => '<div class="kpi"><div class="k">' + k[0] + '</div><div class="v mono">' + esc(k[1]) + '</div><div class="s">' + esc(k[2]) + "</div></div>").join("") + "</div>" +
+      '<div class="card"><div class="charthead"><div><h3 style="margin:0 0 6px">Best value so far, by evaluation</h3><div class="legend">' + ags.map(a => "<span>" + swatch(a) + esc(a.name) + "</span>").join("") + (task.reference != null ? '<span><i class="dash"></i>Published</span>' : "") + "</div></div>" +
+      '<div class="seg" role="group" aria-label="Vertical range"><button data-zoom="focus" aria-pressed="' + (ZOOM === "focus") + '">Best region</button><button data-zoom="full" aria-pressed="' + (ZOOM === "full") + '">Full range</button></div></div>' +
+      '<div class="chartwrap" id="chartwrap"></div><div class="hint">A line steps when its agent finds a better valid program. Hover for the values at one evaluation.</div></div>' +
+      '<div class="card"><h3>Runs</h3><div class="scroll"><table><thead><tr><th>Agent</th><th>State</th><th class="r">Evaluations</th><th class="r">Valid</th><th class="r">Best value</th><th class="r">Gain</th><th class="r">Cost</th><th class="r">Time</th></tr></thead><tbody>' +
+      rows.map(r => '<tr class="click" data-run="' + esc(r.run_id) + '"><td style="white-space:nowrap">' + swatch(AG[r.agent]) + '<a href="#run-' + slug(r.run_id) + '">' + esc(AG[r.agent].name) + "</a></td><td>" + pill(r.state) + (r.earlier ? ' <span class="tag">earlier run set aside</span>' : "") + '</td><td class="r num">' + r.evals + "/" + (r.max_evals || "—") + '</td><td class="r num">' + (r.evals ? r.valid_evals : "—") +
+        '</td><td class="r num">' + esc(fmt(r.best, 10)) + (s.comparable && s.top && r.state === "finished" && r.best === s.top.best ? " ★" : "") + '</td><td class="r num">' + (r.gain != null && s.comparable ? Math.round(r.gain * 100) + "%" : "—") + '</td><td class="r num">' + money(r.cost) + '</td><td class="r num">' + dur(r.wall_s) + "</td></tr>").join("") + "</tbody></table></div>" +
+      (earlier.length ? '<p class="hint">Earlier runs set aside, kept as history and not counted: ' + earlier.map(r => esc(AG[r.agent].name) + " reached " + esc(fmt(r.earlier.best_score, 8)) + " in " + r.earlier.evals + " evaluations (" + esc(r.earlier.reason) + ")").join("; ") + ".</p>" : "") + "</div>" +
+      '<div class="card"><h3>The task</h3><div class="prose">' + esc(task.description || "") + "</div>" + (task.contract ? '<div class="contract">' + esc(task.contract) + "</div>" : "") + "</div>";
+    drawTaskChart(exp, t);
+  }
+
+  /* ---------- run page ---------- */
+  function drawRunChart(card, run) {
+    const wrap = $("#chartwrap"); if (!wrap) return;
+    const rows = run.rows || [], ok = rows.filter(r => r.ok && r.v != null), task = DATA.tasks[card.task] || {}, sg = sign(card.task), color = AG[card.agent].color;
+    if (!rows.length) { wrap.innerHTML = '<div class="empty">No evaluation yet.</div>'; CH = null; return; }
+    const xmax = Math.max(card.max_evals || 1, rows[rows.length - 1].i + 1);
+    const [lo, hi] = yRange(ok.map(r => r.v), [task.reference], sg);
+    const f = frame(wrap, xmax, lo, hi, "evaluation", true), failY = f.H - 14;
+    let g = f.g + '<text x="' + (f.pad.l - 8) + '" y="' + (failY + 4) + '" font-size="10.5" fill="var(--ink-3)" text-anchor="end">failed</text>' + refLine(f, task.reference, "published");
+    const pts = []; let best = null, d = "";
+    rows.forEach(r => {
+      const x = f.X(r.i + 0.5);
+      if (r.ok && r.v != null) {
+        const better = best == null || sg * r.v > sg * best, yv = f.Yraw(r.v), clipped = yv < f.pad.t || yv > f.plotB, y = f.Y(r.v);
+        if (better) { d += (d ? " H" + x.toFixed(1) + " V" : "M" + x.toFixed(1) + " ") + y.toFixed(1); best = r.v; }
+        pts.push({ r, x, y, better });
+        g += clipped ? '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.5" fill="var(--surface)" stroke="' + color + '" stroke-width="1.3" opacity="0.7"/>'
+          : '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (better ? 4.5 : 3.2) + '" fill="' + color + '" opacity="' + (better ? 1 : 0.42) + '" stroke="var(--surface)" stroke-width="' + (better ? 2 : 1) + '"/>';
+      } else {
+        pts.push({ r, x, y: failY });
+        g += '<path d="M' + (x - 3).toFixed(1) + " " + (failY - 3) + 'l6 6m0 -6l-6 6" stroke="var(--ink-3)" stroke-width="1.3" stroke-linecap="round" fill="none"/>';
+      }
+    });
+    if (d) g += '<path d="' + d + " H" + f.X(rows[rows.length - 1].i + 1).toFixed(1) + '" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    g += '<g id="selmark"></g><line id="cross" x1="0" x2="0" y1="' + f.pad.t + '" y2="' + f.plotB + '" stroke="var(--rule-strong)" visibility="hidden"/>';
+    wrap.innerHTML = '<svg viewBox="0 0 ' + f.W + " " + f.H + '" role="img" aria-label="Value of every evaluation of this run">' + g + "</svg>";
+    CH = { card, run, pts, W: f.W, sel: CH && CH.card.run_id === card.run_id ? CH.sel : null };
+    const svg = $("svg", wrap), cross = $("#cross", wrap);
+    const nearest = ev => { const box = svg.getBoundingClientRect(), s = f.W / box.width, px = (ev.clientX - box.left) * s, py = (ev.clientY - box.top) * s;
+      let bp = null, bd = Infinity; for (const p of pts) { const dd = (p.x - px) ** 2 + 0.3 * (p.y - py) ** 2; if (dd < bd) { bd = dd; bp = p; } }
+      return bd < (30 * s) ** 2 ? { p: bp, box, s } : null; };
+    let lastHit = null;
+    svg.addEventListener("pointermove", ev => { const hit = lastHit = nearest(ev);
+      if (!hit) { $("#tip").hidden = true; cross.setAttribute("visibility", "hidden"); svg.style.cursor = "default"; return; }
+      const r = hit.p.r;
+      showTip("evaluation <b>" + r.i + "</b><br>" + (r.ok ? "value <b>" + esc(fmt(r.v, 10)) + "</b>" + (hit.p.better ? " · new best" : "") : "failed"), hit.box.left + hit.p.x / hit.s, hit.box.top + hit.p.y / hit.s);
+      cross.setAttribute("x1", hit.p.x); cross.setAttribute("x2", hit.p.x); cross.setAttribute("visibility", "visible"); svg.style.cursor = "pointer"; });
+    svg.addEventListener("pointerleave", () => { lastHit = null; $("#tip").hidden = true; cross.setAttribute("visibility", "hidden"); });
+    svg.addEventListener("click", ev => { const hit = lastHit || nearest(ev); if (hit) select(hit.p.r.i); });
+    markSelected();
+  }
+  function markSelected() { const g = $("#selmark"); if (!g || !CH) return; const p = CH.pts.find(q => q.r.i === CH.sel);
+    g.innerHTML = p ? '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="8.5" fill="none" stroke="var(--ink)" stroke-width="2"/>' : ""; }
+  function select(i) { if (!CH) return; CH.sel = i; markSelected(); document.querySelectorAll("#imps tr[data-i]").forEach(tr => tr.classList.toggle("sel", +tr.dataset.i === i)); renderInspector(); }
+  function highlight(src) {
+    const kw = /^(False|None|True|and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield)$/;
+    const re = /("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(#[^\n]*)|\b(\d+\.?\d*(?:[eE][+-]?\d+)?)\b|\b([A-Za-z_]\w*)\b/g;
+    let out = "", last = 0, m;
+    while ((m = re.exec(src))) { out += esc(src.slice(last, m.index));
+      if (m[1]) out += '<span class="st">' + esc(m[1]) + "</span>"; else if (m[2]) out += '<span class="co">' + esc(m[2]) + "</span>"; else if (m[3]) out += '<span class="nu">' + esc(m[3]) + "</span>";
+      else out += kw.test(m[4]) ? '<span class="kw">' + m[4] + "</span>" : m[4];
+      last = re.lastIndex; }
+    return out + esc(src.slice(last));
+  }
+  async function renderInspector() {
+    const box = $("#inspector"); if (!box || !CH) return;
+    const rows = CH.run.rows || [], k = rows.findIndex(r => r.i === CH.sel), r = rows[k];
+    if (!r) { box.innerHTML = '<p class="hint">Click a marker, or a row of the table below, to look at that evaluation.</p>'; return; }
+    const isBest = CH.card.best_index === r.i;
+    box.innerHTML = '<div class="ihead"><div><b>Evaluation <span class="num">' + r.i + "</span></b>" + (isBest ? ' <span class="tag">best of the run</span>' : "") + ' <span class="muted">· ' + (r.ok ? "valid, value " + '<span class="num">' + esc(fmt(r.v, 12)) + "</span>" : "failed") + (r.sec != null ? " · evaluated in " + r.sec + " s" : "") + (r.src ? " · source: " + esc(r.src) : "") + '</span></div>' +
+      '<div class="navbtns"><button data-nav="-1"' + (k <= 0 ? " disabled" : "") + '>← Previous</button><button data-nav="1"' + (k >= rows.length - 1 ? " disabled" : "") + ">Next →</button></div></div>" +
+      (r.err ? '<div class="err">' + esc(r.err) + "</div>" : "") +
+      (r.code ? '<pre class="code" tabindex="0"><code id="codeview">Loading the program</code></pre>' : '<p class="hint">The program of this evaluation is not in the page data. The page keeps the first program, every improvement and the best; the rest are in runs/ on the machine that ran it (./bench site --all-code includes them).</p>');
+    box.querySelectorAll("[data-nav]").forEach(b => b.addEventListener("click", () => { const n = rows[k + +b.dataset.nav]; if (n) select(n.i); }));
+    if (r.code) { const text = await code(r.sha), el = $("#codeview"); if (!el || !CH || CH.sel !== r.i) return; el.innerHTML = text == null ? "The program could not be loaded." : highlight(text); }
+  }
+  async function renderRun() {
+    const card = DATA.runs.find(r => r.run_id === ROUTE.id);
+    if (!card) { $("#app").innerHTML = '<a class="back" href="#overview">← Overview</a><p class="empty">This run is not in the current data.</p>'; return; }
+    EXP = card.experiment;
+    const a = AG[card.agent], task = DATA.tasks[card.task] || { name: card.task }, sg = sign(card.task);
+    const back = '<a class="back" href="#task-' + card.experiment + "--" + card.task + '">← ' + esc(task.name) + ", all agents</a>";
+    document.title = a.name + " on " + task.name + " · Autoresearch Baselines";
+    let run; try { run = await loadRun(card.run_id, card.state === "running"); } catch (e) { run = { rows: [] }; }
+    if (ROUTE.view !== "run" || ROUTE.id !== card.run_id) return;
+    const rows = run.rows || [], imps = []; let best = null;
+    rows.forEach(r => { if (r.ok && r.v != null && (best == null || sg * r.v > sg * best)) { best = r.v; imps.push(r); } });
+    const delta = card.best != null && task.seed != null ? card.best - task.seed : null;
+    $("#app").innerHTML = back + '<div class="dhead"><div><h1>' + swatch(a) + esc(a.name) + " on " + esc(task.name) + '</h1><div class="dsub">' + pill(card.state) + "<span>" + (sg < 0 ? "lower is better" : "higher is better") + '</span><span>·</span><span class="num">' + esc(card.run_id) + "</span></div></div></div>" +
+      (card.note ? '<div class="callout' + (card.state === "failed" || card.state === "interrupted" ? " bad" : "") + '">' + esc(card.note) + "</div>" : "") +
+      (card.earlier ? '<div class="callout">An earlier run of this job was set aside and is not counted: it reached ' + esc(fmt(card.earlier.best_score, 8)) + " in " + card.earlier.evals + " evaluations. Reason: " + esc(card.earlier.reason) + "</div>" : "") +
+      '<div class="kpis">' + [["Evaluations", card.evals + " / " + (card.max_evals || "—"), card.evals ? card.valid_evals + " valid (" + Math.round(100 * card.valid_evals / card.evals) + "%)" : "none yet", false],
+        ["Best value", fmt(card.best, 10), card.best_index != null ? "at evaluation " + card.best_index : "no valid program yet", true], ["Starting program", fmt(task.seed, 8), delta != null ? (delta >= 0 ? "+" : "") + fmt(delta, 4) + " since the start" : "", true],
+        ["Best published", fmt(task.reference, 10), task.reference == null ? "the task records none" : "never shown to the agent", true], ["Cost", money(card.cost), card.calls != null ? card.calls + " model calls" : "", false],
+        [card.state === "running" ? "Running for" : "Time", dur(card.wall_s), "started " + when(card.started), false]]
+        .map(k => '<div class="kpi"><div class="k">' + k[0] + '</div><div class="v' + (k[3] ? " mono" : "") + '">' + esc(k[1]) + '</div><div class="s">' + esc(k[2]) + "</div></div>").join("") + "</div>" +
+      '<div class="card"><div class="charthead"><div><h3 style="margin:0 0 6px">Value of every evaluation</h3><div class="legend"><span>' + swatch(a) + 'A valid program (a new best is drawn larger)</span><span><i class="ln"></i>Best so far</span>' + (task.reference != null ? '<span><i class="dash"></i>Published</span>' : "") + "<span>× Failed</span></div></div>" +
+      '<div class="seg" role="group" aria-label="Vertical range"><button data-zoom="focus" aria-pressed="' + (ZOOM === "focus") + '">Best region</button><button data-zoom="full" aria-pressed="' + (ZOOM === "full") + '">Full range</button></div></div>' +
+      '<div class="chartwrap" id="chartwrap"></div><div class="hint">Each marker is one evaluated program. Hover to read it, click to open it below.' + (card.state === "running" ? " The chart follows the run." : "") + '</div><div id="inspector"></div></div>' +
+      '<div class="cols"><div class="card"><h3>Improvements</h3><div class="scroll"><table><thead><tr><th class="r">Evaluation</th><th class="r">Value</th><th class="r">Step</th><th>Program</th></tr></thead><tbody id="imps">' +
+      (imps.slice().reverse().map((r, j, arr) => { const prev = arr[j + 1]; return '<tr class="click" data-i="' + r.i + '"><td class="r num">' + r.i + '</td><td class="r num">' + esc(fmt(r.v, 10)) + '</td><td class="r num">' + (prev ? (r.v - prev.v >= 0 ? "+" : "") + esc(fmt(r.v - prev.v, 3)) : "start") + "</td><td>" + (r.code ? "in the page" : '<span class="muted">not kept</span>') + "</td></tr>"; }).join("") || '<tr><td colspan="4" class="empty">No valid program yet.</td></tr>') + "</tbody></table></div></div>" +
+      '<div class="card"><h3>This run</h3><dl class="facts"><dt>Agent</dt><dd>' + esc(a.name) + " · " + esc(a.summary || "") + "</dd><dt>Task</dt><dd>" + esc(task.name) + ' <span class="num muted">' + esc(card.task) + "</span></dd><dt>Experiment</dt><dd>" + esc(card.experiment) + ", seed " + card.seed + "</dd><dt>Model</dt><dd>" + esc(DATA.model) + "</dd><dt>Budget</dt><dd>" + (card.max_evals || "—") + " evaluations, at most " + money(a.run_cap_usd) + "</dd><dt>Started</dt><dd>" + when(card.started) + "</dd></dl>" +
+      (run.log_tail && card.state !== "finished" ? '<h3 style="margin-top:14px">Last output of the framework</h3><pre class="code">' + esc(run.log_tail) + "</pre>" : "") + "</div></div>";
+    drawRunChart(card, run);
+    if (CH) { if (CH.sel == null) CH.sel = card.best_index != null ? card.best_index : (rows.length ? rows[rows.length - 1].i : null); markSelected(); document.querySelectorAll("#imps tr[data-i]").forEach(tr => tr.classList.toggle("sel", +tr.dataset.i === CH.sel)); renderInspector(); }
+  }
+
+  /* ---------- events and live refresh ---------- */
+  document.addEventListener("click", ev => {
+    const chip = ev.target.closest(".chip");
+    if (chip && chip.dataset.f) { FILTER = chip.dataset.f; renderOverview(); return; }
+    if (chip && chip.dataset.exp) { EXP = chip.dataset.exp; FILTER = "all"; try { localStorage.setItem("experiment", EXP); } catch (e) { /* optional */ } renderOverview(); return; }
+    const z = ev.target.closest("[data-zoom]");
+    if (z) { ZOOM = z.dataset.zoom; document.querySelectorAll("[data-zoom]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.zoom === ZOOM)));
+      if (ROUTE.view === "run" && CH) drawRunChart(CH.card, CH.run); else if (ROUTE.view === "task") drawTaskChart(ROUTE.exp, ROUTE.task); return; }
+    const imp = ev.target.closest("#imps tr[data-i]");
+    if (imp && CH) { select(+imp.dataset.i); return; }
+    const tr = ev.target.closest("tr[data-run]");
+    if (tr && !ev.target.closest("a")) location.hash = "run-" + slug(tr.dataset.run);
+  });
+  let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (ROUTE.view === "run" && CH) drawRunChart(CH.card, CH.run); else if (ROUTE.view === "task") drawTaskChart(ROUTE.exp, ROUTE.task); }, 150); });
+  async function refresh() {
+    if (EMB) return;
+    try { await loadData(); renderTopbar();
+      if (ROUTE.view === "overview") renderOverview(); else if (ROUTE.view === "task") renderTask();
+      else if (ROUTE.view === "run") { const card = DATA.runs.find(r => r.run_id === ROUTE.id); if (card && card.state === "running") renderRun(); }
+    } catch (e) { $("#liveText").textContent = "could not refresh"; }
+  }
+  window.addEventListener("error", ev => { const app = $("#app"); if (app && !app.dataset.err) { app.dataset.err = "1"; app.insertAdjacentHTML("afterbegin", '<div class="callout bad">The page hit an error: ' + esc(ev.message) + "</div>"); } });
+  (async function init() {
+    parseRoute();
+    try { await loadData(); } catch (e) {
+      $("#app").innerHTML = '<div class="empty">The data of this page could not be loaded. Build it with <span class="num">./bench site</span> and open the page through a web server (<span class="num">./bench serve</span>), or write one self-contained file with <span class="num">./bench site --single results.html</span>.</div>';
+      $("#liveText").textContent = "no data"; return; }
+    route();
+    setInterval(refresh, 60000); setInterval(() => DATA && renderTopbar(), 30000);
+  })();
+})();
+</script>
+<!--/PAGE-->
+</body>
+</html>

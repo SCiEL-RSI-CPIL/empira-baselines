@@ -1,0 +1,31 @@
+{
+ "run_id": "main.adaevolve.science-chemistry-lennard-jones-38.s0",
+ "campaign": "main",
+ "agent": "adaevolve",
+ "task": "science-chemistry-lennard-jones-38",
+ "seed": 0,
+ "status": "completed",
+ "stopped_by_budget": false,
+ "returncode": 0,
+ "wall_s": 3432.2,
+ "max_evals": 100,
+ "direction": "minimize",
+ "llm_cost_usd": 0.3347664,
+ "llm_calls": 112,
+ "task_llm_cost_usd": 0.0,
+ "task_llm_calls": 0,
+ "model": "anthropic/claude-haiku-5.5",
+ "evals": 100,
+ "valid_evals": 93,
+ "best_combined_score": 173.92842659062876,
+ "best_score": -173.92842659062876,
+ "best_file": "00057_10f17ac0519f.py",
+ "best_index": 57,
+ "log_tail": "al: 25.45s)\n07:24:49 [controller] Iteration 88: Program bc9c22f7 (parent: 336cbbbd) completed in 32.51s (llm: 5.63s, eval: 26.87s)\n07:26:19 [controller] Iteration 89: Program 3a20ae18 (parent: 336cbbbd) completed in 89.67s (llm: 8.82s, eval: 80.85s)\n07:26:42 [controller] Iteration 90: Program 3148d7f9 (parent: 336cbbbd) completed in 12.89s (llm: 11.54s, eval: 1.35s)\n07:26:42 [runner] Checkpoint 90: best=combined_score=173.9284, score=-173.9284\n07:29:37 [controller] Iteration 91: Program c4aeb470 (parent: 336cbbbd) completed in 18.69s (llm: 7.07s, eval: 11.62s)\n07:30:16 [controller] Iteration 92: Program 2fcb5e25 (parent: 336cbbbd) completed in 37.73s (llm: 8.41s, eval: 29.31s)\n07:30:16 [default_discovery_controller] Graceful shutdown requested...\n07:30:16 [default_discovery_controller] Graceful shutdown requested...\n07:30:16 [default_discovery_controller] Graceful shutdown requested...\n07:30:16 WARNING [controller] Iteration 93: All 3 attempts failed: LLM error: autoresearch harness: evaluation budget exhausted\n07:30:16 [controller] Shutdown requested\n07:30:16 [controller] AdaEvolve completed\n07:30:16 [runner] Checkpoint 198: best=combined_score=173.9284, score=-173.9284\n07:30:16 [runner] Discovery completed. Best: combined_score=173.9284, score=-173.9284\n[adapter] done: {\"search\": \"adaevolve\", \"best_score\": 173.92842659062876, \"initial_score\": 111.75100554963201, \"evals_used\": 100, \"output_dir\": \"./runs/main/main.adaevolve.science-chemistry-lennard-jones-38.s0/skydiscover\"}\n",
+ "started": 1792117989.8874307,
+ "imported_from": "autoresearch-agents main_superseded/main.adaevolve.science-chemistry-lennard-jones-38.s0",
+ "record": {
+  "standing": "set_aside",
+  "reason": "AdaEvolve evaluator code shown to the LLM now omits the published value (prompt text changed) (2026-11-02 harness audit (arena rule))"
+ }
+}
