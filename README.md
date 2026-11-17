@@ -1,8 +1,8 @@
-# Autoresearch baselines
+# Empira baselines
 
 Imran Turganov · 2026-11-17
 
-Five published autoresearch agents and two controls, run under one harness on the tasks of
+The baselines of the Empira arena: five published autoresearch agents and two controls, run under one harness on the tasks of
 [autoresearch-tasks](../autoresearch-tasks). Each agent is the authors' own code at a pinned commit; the harness
 gives every agent the same task text, the same model, the same number of evaluations and the same scorer. One
 command runs an experiment, and a results page shows what is running and what came out.

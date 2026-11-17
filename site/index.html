@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!--PAGE-->
-<title>Autoresearch Baselines</title>
+<title>Empira Baselines</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Five autoresearch agents and two controls on the same tasks under one protocol: what is running, and what came out.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -208,7 +208,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 </head>
 <body>
 <div class="topbar"><div class="wrap">
-  <a class="brand" href="#overview">Autoresearch baselines <span>/ results</span></a>
+  <a class="brand" href="#overview">Empira baselines <span>/ results</span></a>
   <nav class="nav" aria-label="Sections">
     <a href="#overview" id="nav-overview">Overview</a>
     <a href="#agents" id="nav-agents">Agents and protocol</a>
@@ -379,7 +379,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     return h + "</tbody></table>";
   }
   function renderOverview() {
-    document.title = "Autoresearch Baselines";
+    document.title = "Empira Baselines";
     const e = EXPS[EXP];
     if (!e) { $("#app").innerHTML = '<div class="empty">No experiment in the data yet. Define one in experiments/ and run it: ./bench run smoke --mock</div>'; return; }
     const rs = runsOf(EXP), c = e.counts, tasks = tasksOf(EXP), ags = agentsOf(EXP), total = rs.length;
@@ -412,7 +412,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 
   /* ---------- agents and protocol ---------- */
   function renderAgents() {
-    document.title = "Agents and protocol · Autoresearch Baselines";
+    document.title = "Agents and protocol · Empira Baselines";
     $("#app").innerHTML = '<header><p class="eyebrow">What runs, and under which rules</p><h1>The agents and the protocol.</h1>' +
       '<p class="lede">Each framework is the authors’ own code at a pinned commit, run through a thin adapter: the framework’s search loop is untouched, and the adapter connects it to the task, the evaluation budget and the model.</p></header>' +
       '<section><h2>Agents</h2><p class="sub">Five selected systems and two controls.</p><div class="agents">' + DATA.agents.map(a =>
@@ -507,7 +507,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   function renderTask() {
     const exp = ROUTE.exp, t = ROUTE.task, task = DATA.tasks[t], back = '<a class="back" href="#overview">← All tasks</a>';
     if (!task || !EXPS[exp]) { $("#app").innerHTML = back + '<p class="empty">This task is not in the current data.</p>'; return; }
-    EXP = exp; document.title = task.name + " · Autoresearch Baselines";
+    EXP = exp; document.title = task.name + " · Empira Baselines";
     const s = taskSummary(exp, t), sg = sign(t), ags = agentsOf(exp).filter(a => s.rs.some(r => r.agent === a.id));
     const rows = s.rs.slice().sort((a, b) => (a.state === "finished" ? 0 : 1) - (b.state === "finished" ? 0 : 1) || (a.best == null ? 1 : b.best == null ? -1 : sg * (b.best - a.best)));
     const earlier = s.rs.filter(r => r.earlier);
@@ -599,7 +599,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     EXP = card.experiment;
     const a = AG[card.agent], task = DATA.tasks[card.task] || { name: card.task }, sg = sign(card.task);
     const back = '<a class="back" href="#task-' + card.experiment + "--" + card.task + '">← ' + esc(task.name) + ", all agents</a>";
-    document.title = a.name + " on " + task.name + " · Autoresearch Baselines";
+    document.title = a.name + " on " + task.name + " · Empira Baselines";
     let run; try { run = await loadRun(card.run_id, card.state === "running"); } catch (e) { run = { rows: [] }; }
     if (ROUTE.view !== "run" || ROUTE.id !== card.run_id) return;
     const rows = run.rows || [], imps = []; let best = null;
