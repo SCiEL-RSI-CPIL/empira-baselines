@@ -44,6 +44,52 @@ baseline (`docs/community_evidence.json` in autoresearch-agents, read 2026-10-16
 | LoongFlow | [arXiv 2512.24077](https://arxiv.org/abs/2512.24077), Baidu. Preprint. | "outperforms leading baselines (e.g., OpenEvolve, ShinkaEvolve) by up to 60% in evolutionary efficiency while discovering superior solutions" on the AlphaEvolve benchmark and Kaggle competitions; second autocorrelation inequality 0.9027 against AlphaEvolve's 0.8962. | 3 comparison sources. |
 | AdaEvolve | [arXiv 2602.20133](https://arxiv.org/abs/2602.20133), UC Berkeley. Preprint. | "consistently outperforms the open-sourced baselines across 185 different open-ended optimization problems" (baselines re-run: GEPA, ShinkaEvolve, OpenEvolve); reaches or matches the best known human or AI solution on 4 of 6 mathematical tasks and is human-competitive or better on 6 of 7 systems benchmarks. | 1 comparison source so far. |
 
+### The case for each
+
+**ShinkaEvolve: the reference program evolver.** Its paper's claim is sample efficiency, a new best circle packing
+"using only 150 samples", which is the regime of this comparison (100 evaluations a run). It is the system the newer
+papers measure themselves against: CodeEvolve, LoongFlow and AdaEvolve all re-run it, and it is a baseline in 16 of
+149 comparison sources. ICLR 2026, official code under Apache-2.0. Each of the three newer papers reports beating it,
+and that is the reason to include it: it is the yardstick those claims are stated against.
+
+**GEPA: the reference text optimiser.** ICLR 2026 (oral). Its paper reports beating reinforcement-learning
+fine-tuning (GRPO) by 6% on average with up to 35 times fewer rollouts, and the leading prompt optimiser (MIPROv2) by
+over 10%. It is the most used of the five (565 citations, 7,007 stars, 16 comparison sources) and the only one that
+covers language tasks as well as programs; AdaEvolve re-runs it as a program-evolution baseline. Its weak point here:
+on code, its own paper claims only "promising results".
+
+**CodeEvolve: the open challenger on AlphaEvolve's own problems.** EMNLP 2026 Findings. It reports matching or
+passing AlphaEvolve on 5 of 9 problems, beating OpenEvolve and ShinkaEvolve on 6 of 9 under matched conditions, and
+passing AlphaEvolve's circle packings with an open-weight model at roughly a tenth of the cost of a frontier
+closed-source ensemble. Its two benchmark
+families, the AlphaEvolve mathematical problems and the EoH heuristic tasks, are both in our main experiment (six
+tasks). Weak point: little uptake so far (44 citations, 3 comparison sources).
+
+**LoongFlow: the agentic one.** A Baidu preprint of December 2025. It reports up to 60% better evolutionary
+efficiency than OpenEvolve and ShinkaEvolve on the AlphaEvolve benchmark and on Kaggle competitions. It is the only
+one of the five whose search step is an agent that plans, executes with tools and summarises, so it puts a different
+kind of method into the comparison. Weak points: not peer reviewed, 3 comparison sources, and in our harness its
+tool-using mode had never run before the fix of 2026-11-16, so it has no valid measurement here yet.
+
+**AdaEvolve: the newest, with the broadest evaluation.** A UC Berkeley preprint of February 2026. It re-runs GEPA,
+ShinkaEvolve and OpenEvolve and reports beating them consistently across 185 problems; it reaches or matches the best
+known solution on 4 of 6 mathematical tasks. Its experiments use 100 iterations, the budget of this comparison, and
+it tunes itself (it asks only for a model and an iteration count), which suits a fixed protocol. Weak points: a
+preprint, one comparison source, no graded arena result yet.
+
+![Timeline of the five papers with venue and headline claim](figures/J4_paper_claims_timeline.png)
+
+![Which systems each paper compares itself with](figures/J1_who_compares_with_whom.png)
+
+![How many comparison sources use each workflow as a baseline](figures/J2_baseline_use.png)
+
+![Benchmark families of the five papers against the tasks of our main experiment](figures/J3_benchmark_coverage.png)
+
+**What the set leaves out.** The most used baselines that are not among the five are EoH (27 comparison sources) and
+ReEvo (20), which evolve a single heuristic function and date from 2024; ADAS (16), which designs agents and runs on
+language tasks only; and OpenEvolve (16, counted with AlphaEvolve), discussed below. All four are evaluated in the
+campaign and rank 10th, 16th, 19th and 11th.
+
 What this adds up to:
 
 - **Two references and three challengers.** ShinkaEvolve and GEPA are the systems later papers measure themselves
