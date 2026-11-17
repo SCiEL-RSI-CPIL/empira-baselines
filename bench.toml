@@ -1,0 +1,35 @@
+# Settings shared by every experiment of this repository. Experiments themselves are in experiments/*.toml.
+
+[model]
+# The one model every agent searches with. The gateway forces it, whatever name a framework asks for.
+name = "anthropic/claude-haiku-5.5"
+reasoning = false            # extended reasoning off, the same for every agent
+max_tokens = 16384           # upper limit on one reply
+# USD per million tokens. Used only to reserve money before a call; the charge is what the provider reports.
+prompt_price = 0.12
+completion_price = 0.6
+
+[task_model]
+# The fixed model inside the evaluators of language tasks (the candidate's prompt is run on it).
+name = "google/gemini-2.5-flash-lite"
+prompt_price = 0.12
+completion_price = 0.5
+samples = 20                 # benchmark items per evaluation
+budget_per_evaluation_usd = 0.10
+
+[evaluation]
+timeout_s = 120              # one evaluation of a program task; language tasks keep the task's own limit
+
+[gateway]
+port = 8790
+mock_port = 8799
+
+[slurm]
+# Defaults for `./bench slurm`: the values of the mbz-ciai cluster and the `faculty` account, whose QOS asks for
+# one GPU per job even for CPU work. Change them for another cluster.
+partition = "long"
+qos = "gpu-12"
+gres = "gpu:1"
+cpus = 32
+mem = "64G"
+time = "24:00:00"

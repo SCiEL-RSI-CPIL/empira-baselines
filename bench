@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# One entry point: ./bench (no arguments) lists the commands. Standard library only; needs Python 3.11 or newer.
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+cd "$ROOT" || exit 1
+PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}" exec "${BENCH_PYTHON:-python3}" -m pipeline "$@"

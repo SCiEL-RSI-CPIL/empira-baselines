@@ -1,0 +1,22 @@
+# The 21 program tasks of the comparison: mathematics, optimisation, control, science (one id per line).
+alphaevolve-circle-packing-in-unit-square
+alphaevolve-first-autocorrelation-inequality
+funsearch-re-implementation-cap-set
+eoh-online-bin-packing
+ael-traveling-salesman-constructive-heuristic
+evolcaf-hartmann-6d
+ael-harness-non-stationary-contextual-bandit
+coral-anthropic-performance-take-home
+dga2d-feedback-control-pendulum-swing-up
+text2reward-hopper-move-forward
+dga2d-ode-solver-van-der-pol
+science-tcs-sorting-network-16
+science-chemistry-lennard-jones-38
+coevo-oscillation-1
+coevo-stress-strain
+science-biology-hp-lattice-folding-2d
+science-quantum-qaoa-maxcut
+science-cosmology-pantheon-plus-expansion-fit
+science-climate-lorenz96-assimilation
+science-economics-consumption-saving
+rankevolve-scifact

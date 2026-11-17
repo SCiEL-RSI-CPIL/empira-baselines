@@ -1,0 +1,12 @@
+title = "The five selected agents and two controls on 23 tasks"
+description = "The comparison under the protocol of docs/PROTOCOL.md: one model, 100 evaluations per run on a program task (50 on a language task), 120 s per evaluation."
+agents = ["selected", "controls"]
+task_sets = ["main", "language"]      # experiments/tasks/main.txt (21 program tasks) and language.txt (2)
+seeds = [0]
+evals = 100
+language_evals = 50
+parallel = 6
+timeout_min = 300
+
+[run_cap_usd]                          # money one run may spend on the model; the default is in agents/<id>/agent.json
+loongflow = 2.0                        # its tool-using mode costs about $0.01 per evaluation

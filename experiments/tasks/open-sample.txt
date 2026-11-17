@@ -1,0 +1,12 @@
+# Ten instance-level open problems (collection "open": autoresearch-tasks/new-open-problems), two of each family
+# that needs no data download. Each has a public record and an exact verifier. No search has been run on them yet.
+sphere-d3-n25
+sphere-d4-n30
+thomson-n44
+thomson-n100
+dnacode-gc-n10-d5
+dnacode-gc-n10-d6
+sorting-network-19
+sorting-network-20
+snake-in-the-box-10
+snake-in-the-box-11

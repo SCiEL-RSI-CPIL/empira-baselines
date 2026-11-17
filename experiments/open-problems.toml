@@ -1,0 +1,8 @@
+title = "First look at ten instance-level open problems"
+description = "ShinkaEvolve and the two controls on ten tasks of new-open-problems (spherical codes, Thomson, DNA codes, sorting networks, snake-in-the-box), each with a public record. Nothing has been run on these tasks before."
+agents = ["shinka", "controls"]
+task_sets = ["open-sample"]
+seeds = [0]
+evals = 100
+parallel = 6
+timeout_min = 300

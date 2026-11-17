@@ -1,0 +1,3 @@
+# Language tasks: the candidate is a prompt program, scored by running it on a fixed task model. Evaluations cost money.
+aflow-math
+evoprompt-bbh-logical-deduction-seven-objects

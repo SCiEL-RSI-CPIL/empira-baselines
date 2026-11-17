@@ -1,0 +1,8 @@
+title = "Smoke test: every agent on two fast tasks"
+description = "Checks the plumbing of every agent end to end. Free with --mock; a few cents with the real model."
+agents = ["selected", "controls"]
+tasks = ["eoh-online-bin-packing", "alphaevolve-circle-packing-in-unit-square"]
+seeds = [0]
+evals = 8
+parallel = 7
+timeout_min = 30
