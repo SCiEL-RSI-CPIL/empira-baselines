@@ -224,6 +224,7 @@ def main(argv=None) -> int:
     p = sub.add_parser("site", help="rebuild the data of the results page")
     p.add_argument("--with-mock", action="store_true"), p.add_argument("--all-code", action="store_true", help="every evaluated program, not only improvements")
     p.add_argument("--single", metavar="FILE", help="also write one self-contained HTML file")
+    p.add_argument("--fragment", action="store_true", help="with --single: page content only, for hosts that wrap pages themselves")
     p = sub.add_parser("serve", help="serve the results page locally")
     p.add_argument("--port", type=int, default=8000)
     p = sub.add_parser("export", help="copy finished runs into results/ (the versioned record)")
@@ -267,7 +268,7 @@ def main(argv=None) -> int:
         return report.show(a.run_id)
     if a.cmd == "site":
         from . import site
-        site.build(with_mock=a.with_mock, all_code=a.all_code, single=a.single)
+        site.build(with_mock=a.with_mock, all_code=a.all_code, single=a.single, fragment=a.fragment)
         return 0
     if a.cmd == "serve":
         return cmd_serve(a)

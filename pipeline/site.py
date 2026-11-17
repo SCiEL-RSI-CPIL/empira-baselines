@@ -81,7 +81,7 @@ def _code_sources(exp_name: str, rid: str, rows: list, all_code: bool, aside: bo
     return out
 
 
-def build(with_mock: bool = False, all_code: bool = False, quiet: bool = False, single=None) -> dict:
+def build(with_mock: bool = False, all_code: bool = False, quiet: bool = False, single=None, fragment: bool = False) -> dict:
     catalog = T.load()
     seeds = P.read_json(P.RESULTS / "seed_scores.json", {}) or {}
     declared = P.agents()
@@ -167,7 +167,7 @@ def build(with_mock: bool = False, all_code: bool = False, quiet: bool = False, 
     else:
         tmp.rename(DATA)
     if single:
-        _single(index, single)
+        _single(index, single, fragment)
     if not quiet:
         n = sum(1 for _ in (DATA / "code").iterdir())
         ui.ok(f"page data written to {DATA.relative_to(P.ROOT)}: {len(exp_out)} experiment(s), {len(cards)} run(s), {n} program(s)")
@@ -178,8 +178,11 @@ def build(with_mock: bool = False, all_code: bool = False, quiet: bool = False, 
     return index
 
 
-def _single(index: dict, dest) -> None:
-    """One HTML file with the data inside, for sending or attaching: no server and no other file needed."""
+def _single(index: dict, dest, fragment: bool = False) -> None:
+    """One HTML file with the data inside, for sending or attaching: no server and no other file needed.
+
+    With `fragment`, only the page content is written (title, styles, markup, script; no <html>, <head> or <body>
+    tags), for hosts that wrap a page in their own document."""
     runs = {f.stem: json.loads(f.read_text()) for f in sorted((DATA / "runs").glob("*.json"))}
     code = {f.stem: f.read_text() for f in sorted((DATA / "code").glob("*.py"))}
     blob = json.dumps({"index": index, "runs": runs, "code": code}).replace("</", "<\\/")
@@ -187,4 +190,8 @@ def _single(index: dict, dest) -> None:
     marker = "<!--EMBEDDED-DATA-->"
     assert marker in page, "site/index.html lost its data marker"
     from pathlib import Path
-    Path(dest).write_text(page.replace(marker, f'<script id="embedded" type="application/json">{blob}</script>'))
+    page = page.replace(marker, f'<script id="embedded" type="application/json">{blob}</script>')
+    if fragment:
+        page = page.split("<!--PAGE-->", 1)[1].split("<!--/PAGE-->", 1)[0].replace("</head>\n<body>\n", "", 1)
+        assert "<body" not in page and "</head>" not in page, "the page wrapper was not removed"
+    Path(dest).write_text(page)

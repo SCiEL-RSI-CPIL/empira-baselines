@@ -72,7 +72,7 @@ experiment runs, the scheduler rewrites the page's data once a minute and the pa
 ```bash
 ./bench site                      # rebuild site/data from runs/ and results/
 ./bench serve                     # http://127.0.0.1:8000 ; over ssh: ssh -L 8000:127.0.0.1:8000 <host>
-./bench site --single page.html   # one self-contained file to send or attach
+./bench site --single page.html   # one self-contained file to send or attach (--fragment: page content only)
 ```
 
 `site/` with its data is versioned, so the page of the last recorded state can be read from a clone or published
