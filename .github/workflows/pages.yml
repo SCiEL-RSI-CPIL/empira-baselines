@@ -1,0 +1,27 @@
+# Publishes site/ (the results page and its data) with GitHub Pages.
+# It runs only when someone starts it by hand (Actions tab, "Run workflow"), and only works once Pages is
+# switched on for the repository with "GitHub Actions" as the source. A Pages site is public even when the
+# repository is private, so starting this is a decision to publish the results.
+name: Publish the results page
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
