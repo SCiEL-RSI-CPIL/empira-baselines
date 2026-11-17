@@ -1,0 +1,10 @@
+# Small harness environment: enough for the tasks whose evaluators need only the scientific Python stack
+# (most of the mathematics and optimisation tasks). Tasks that need more say so: ./bench tasks shows "needs".
+numpy==2.5.4
+scipy==1.18.1
+sympy==1.14.0
+networkx==3.7
+pandas==3.0.6
+scikit-learn==1.9.1
+highspy==1.15.1
+pyyaml==6.0.3

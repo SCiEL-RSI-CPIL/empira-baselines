@@ -1,0 +1,10 @@
+# local state: raw runs, gateway ledger and logs, environments
+runs/
+.venv/
+frameworks/*/.venv/
+__pycache__/
+*.pyc
+.env
+*.log
+# records of mock runs are plumbing checks, not results
+results/*-mock/

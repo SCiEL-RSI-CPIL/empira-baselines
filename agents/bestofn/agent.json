@@ -1,0 +1,17 @@
+{
+ "bestofn": {
+  "python": ".venv/bin/python",
+  "entry": "agents/bestofn/run.py",
+  "about": {
+   "name": "Best of N",
+   "role": "control",
+   "order": 7,
+   "tasks": [
+    "program",
+    "language"
+   ],
+   "summary": "Control: N independent rewrites of the starting program. No search and no feedback.",
+   "run_cap_usd": 1.0
+  }
+ }
+}

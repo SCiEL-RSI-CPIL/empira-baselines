@@ -1,0 +1,15 @@
+[submodule "frameworks/shinka/src"]
+	path = frameworks/shinka/src
+	url = https://github.com/SakanaAI/ShinkaEvolve
+[submodule "frameworks/gepa/src"]
+	path = frameworks/gepa/src
+	url = https://github.com/gepa-ai/gepa
+[submodule "frameworks/codeevolve/src"]
+	path = frameworks/codeevolve/src
+	url = https://github.com/inter-co/science-codeevolve
+[submodule "frameworks/loongflow/src"]
+	path = frameworks/loongflow/src
+	url = https://github.com/baidu-baige/LoongFlow
+[submodule "frameworks/adaevolve/src"]
+	path = frameworks/adaevolve/src
+	url = https://github.com/skydiscover-ai/skydiscover

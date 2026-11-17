@@ -1,0 +1,24 @@
+{
+ "gepa": {
+  "python": "frameworks/gepa/.venv/bin/python",
+  "entry": "agents/gepa/run.py",
+  "timeout_min": 300,
+  "about": {
+   "name": "GEPA",
+   "role": "selected",
+   "order": 2,
+   "tasks": [
+    "program",
+    "language"
+   ],
+   "summary": "Rewrites a text (a prompt or a program) from execution feedback, choosing parents from a Pareto front over instances.",
+   "paper": "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning",
+   "paper_url": "https://arxiv.org/abs/2507.19457",
+   "venue": "ICLR 2026",
+   "repo": "https://github.com/gepa-ai/gepa",
+   "commit": "15ee314f9c7d34ec153b809d401f42f55c4dcd76",
+   "license": "MIT",
+   "run_cap_usd": 1.0
+  }
+ }
+}

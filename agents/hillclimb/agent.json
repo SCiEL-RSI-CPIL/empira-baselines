@@ -1,0 +1,17 @@
+{
+ "hillclimb": {
+  "python": ".venv/bin/python",
+  "entry": "agents/hillclimb/run.py",
+  "about": {
+   "name": "Hill climbing",
+   "role": "control",
+   "order": 6,
+   "tasks": [
+    "program",
+    "language"
+   ],
+   "summary": "Control: greedy (1+1) hill climbing. Mutate the incumbent, keep the child if it is strictly better.",
+   "run_cap_usd": 1.0
+  }
+ }
+}

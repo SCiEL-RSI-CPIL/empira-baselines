@@ -1,0 +1,23 @@
+{
+ "adaevolve": {
+  "python": "frameworks/adaevolve/.venv/bin/python",
+  "entry": "agents/adaevolve/run.py",
+  "timeout_min": 150,
+  "about": {
+   "name": "AdaEvolve",
+   "role": "selected",
+   "order": 5,
+   "tasks": [
+    "program"
+   ],
+   "summary": "Program evolution that adapts itself: exploration per island, a bandit over islands, new tactics when progress stalls.",
+   "paper": "AdaEvolve: Adaptive LLM Driven Zeroth-Order Optimization",
+   "paper_url": "https://arxiv.org/abs/2602.20133",
+   "venue": "arXiv preprint",
+   "repo": "https://github.com/skydiscover-ai/skydiscover",
+   "commit": "0d932b690670a7e544388ad362e9876c8bd256a0",
+   "license": "Apache-2.0",
+   "run_cap_usd": 1.0
+  }
+ }
+}

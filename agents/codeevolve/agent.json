@@ -1,0 +1,26 @@
+{
+ "codeevolve": {
+  "python": "frameworks/codeevolve/.venv/bin/python",
+  "entry": "agents/codeevolve/run.py",
+  "timeout_min": 150,
+  "about": {
+   "name": "CodeEvolve",
+   "role": "selected",
+   "order": 3,
+   "tasks": [
+    "program"
+   ],
+   "summary": "Island genetic algorithm over programs and over the prompts that produce them, with inspiration programs as crossover.",
+   "paper": "CodeEvolve: an open-source evolutionary framework for algorithmic discovery and optimization",
+   "paper_url": "https://arxiv.org/abs/2510.14150",
+   "venue": "EMNLP 2026 Findings",
+   "repo": "https://github.com/inter-co/science-codeevolve",
+   "commit": "c077959e1ab24b060aaa6d4c563bca2e9cbe8617",
+   "license": "Apache-2.0",
+   "run_cap_usd": 1.0
+  },
+  "mock_env": {
+   "AR_MODEL": "MOCK"
+  }
+ }
+}
