@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Empira · Baseline runs</title>
+<style>
+:root{--ink:#172234;--dim:#52617a;--line:#dde2e9;--muted:#edf1f5;--blue:#234fc2;--mint:#06715c;--red:#a54524;--paper:#fff;--bg:#f5f7fa;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.5 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#101c30;color:white}main,header>div,footer{max-width:1480px;margin:auto;padding:0 clamp(14px,4vw,70px)}
+header>div,.row,nav,.actions,.spaced{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header>div{min-height:66px;gap:28px}header b{font-size:19px;letter-spacing:-1px}header span{color:#c0cce3}header svg{vertical-align:middle;margin-right:8px}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:7px;background:var(--paper);padding:8px 12px;max-width:100%}button,select{cursor:pointer}button:hover,button.active{border-color:var(--blue);color:var(--blue)}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #f89b42}
+nav button{background:none;color:#c9d4e7;border-color:transparent;font-weight:550}nav button.active,nav button:hover{background:#283955;border-color:transparent;color:white}
+#stamp{margin-left:auto;font:12px var(--mono);padding:8px 0}#stamp.warn{color:#ffc490}
+.spaced{justify-content:space-between}main{padding-top:30px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,38px);letter-spacing:-1.4px;line-height:1.18}h2{font-size:18px;letter-spacing:-.4px}h3{font-size:15px}p,small,.hint,footer{color:var(--dim)}small{font-size:12px;display:block}.eyebrow{font:600 11px var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);margin-bottom:7px}
+.panel,.stats{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:18px 0;box-shadow:0 2px 3px #101c3004}
+.pad{padding:20px}.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.stats>div{padding:18px 20px;border-right:1px solid var(--line)}.stats b{font-size:26px;letter-spacing:-1px;display:block;margin:3px 0}
+.bar{height:6px;border-radius:4px;overflow:hidden;background:var(--muted);display:flex}.bar i{background:var(--blue)}.scroll{overflow:auto}table{border-collapse:separate;border-spacing:0;min-width:100%;text-align:right;white-space:nowrap;font-size:13px}td,th{padding:12px;border-top:1px solid var(--line)}th{color:var(--dim);font-size:12px;font-weight:600;background:#f8fafd}tr:hover td{background:#f7faff}td:first-child,th:first-child{text-align:left}th:first-child,td:first-child{padding-left:20px}tr>*:last-child{padding-right:20px}.matrix td:first-child,.matrix th:first-child{position:sticky;left:0;background:var(--paper);box-shadow:1px 0 var(--line);max-width:255px;white-space:normal}
+.matrix td{padding:6px}.matrix td:first-child{padding:10px 18px}.matrix button{min-width:103px;display:block;width:100%;font:12px var(--mono);background:#f3f6fa;border-color:transparent;color:var(--dim);padding:9px 5px}.matrix button:hover{border-color:var(--blue)}.matrix .win{background:#def6ec;color:var(--mint)}.matrix .live{background:#e1ebff;color:var(--blue)}
+.link{border:0;color:var(--blue);padding:0;text-align:left;background:none;font-weight:600}.link:hover{text-decoration:underline}.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--dim);background:var(--muted);border-radius:30px;padding:4px 10px;text-transform:capitalize}.pill:before{content:"";width:6px;height:6px;background:currentColor;border-radius:50%}.running{color:var(--blue);background:#e4edff}.finished{color:var(--mint);background:#def6ec}.interrupted,.failed,.bad{color:var(--red);background:#fff0e9}
+code{font:12px var(--mono);overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:12px;margin:15px 0}.card{background:var(--paper);border:1px solid var(--line);padding:16px;border-radius:10px}.card .bar{margin:13px 0 6px}.card p{margin-top:5px}.highlight{color:var(--blue);font-weight:650}.hint{font-size:13px;line-height:1.6}.tags{margin:12px 0;gap:6px}.tags button{background:transparent;border-color:transparent;color:var(--dim);font-weight:550}.tags .active{background:#e1eaff;color:var(--blue)}.tags span{margin-left:8px;font:12px var(--mono)}
+a{color:var(--blue)}footer{padding-top:16px;padding-bottom:38px;font-size:12px}dialog{width:min(820px,96vw);border:0;border-radius:14px;box-shadow:0 24px 120px #101c3033;padding:24px;color:var(--ink)}dialog::backdrop{background:#101c3066}dialog .grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}dialog .card{padding:12px}dialog b{font-size:17px}dialog svg{width:100%;display:block;background:#f6f9ff;margin:14px 0;border-radius:8px}.chart-label{font:12px var(--mono);fill:#53627b}
+@media(max-width:950px){header>div{gap:4px;padding-block:10px}nav{order:3;width:100%;gap:0}nav button{padding:7px 10px}.stats{grid-template-columns:repeat(3,1fr)}.stats>div{border-bottom:1px solid var(--line);padding:12px}.stats b{font-size:21px}.matrix td:first-child,.matrix th:first-child{position:static;min-width:157px}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.stats>div:last-child{grid-column:span 2}#stamp{font-size:11px;margin:0;width:100%}.pad{padding:14px}nav button{font-size:13px;padding:6px 8px}.tags button{padding:6px 7px}.actions{width:100%}.actions input{width:100%}dialog{padding:15px}main{padding-top:20px}}
+</style></head>
+<body>
+<header><div><b><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path fill="#8ba8ff" d="M0 22 7 4h5L5 22zm8 0 7-18h5l-7 18z"/><path fill="#64e8c2" d="M16 22 21 9h5l-5 13z"/></svg>EMPIRA</b><span>Baseline lab</span><nav id="nav"></nav><span id="stamp" role="status"></span></div></header>
+<main>
+<div class="spaced"><div><div class="eyebrow">SCiEL · Research operations</div><h1 id="title">Baseline comparison</h1></div><div class="actions"><button id="refresh">↻ Refresh</button><button id="csv">↓ Export CSV</button></div></div>
+<div class="panel pad" id="campaign"></div><div class="row tags" id="stages"></div><p id="info"></p><div id="stats" class="stats"></div>
+<div class="actions" id="filters"><input id="query" type="search" placeholder="Search tasks or agents" aria-label="Search"><select id="agent" aria-label="Framework"></select><select id="status" aria-label="Status"></select><select id="seed" aria-label="Repeat"></select><button id="reset">Reset</button></div>
+<div id="body" aria-live="polite">Loading measurements…</div>
+</main>
+<footer class="spaced"><span>Imran Turganov · SCiEL-RSI-CPIL / Empira Baselines</span><span id="footer"></span></footer>
+<dialog id="detail"><div class="spaced"><h2 id="runTitle"></h2><button id="close">Close ×</button></div><div id="trace"></div></dialog>
+<!--SNAPSHOT-->
+<script>
+const $=id=>document.getElementById(id), safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D,stage='g35-main',tab='Overview',page=0,selected=null;
+const states=['running','failed','interrupted','finished','planned'],tabs=['Overview','Runs','Results','Protocol'];
+const n=x=>x==null?'—':Number(x).toLocaleString('en-US',{maximumSignificantDigits:7}), money=x=>x==null?'—':'$'+x.toFixed(4);
+const sum=(rs,k)=>rs.reduce((s,r)=>s+(r[k]||0),0),uniq=x=>[...new Set(x)],time=t=>t?new Date(t*1000).toISOString().slice(0,19).replace('T',' ')+' UTC':'—';
+const dur=t=>t==null?'—':t>3600?(t/3600).toFixed(1)+' h':t>60?Math.round(t/60)+' min':Math.round(t)+' s';
+const pill=s=>'<span class="pill '+s+'">'+s+'</span>', bar=(a,b)=>'<div class="bar"><i style="width:'+Math.min(100,100*a/(b||1))+'%"></i></div>';
+const name=r=>D.agents[r.agent].name, task=r=>D.tasks[r.task], done=r=>r.state==='finished'&&r.best!=null;
+const table=(heads,rows,cls='')=>'<div class="scroll"><table class="'+cls+'"><thead><tr>'+heads.map(x=>'<th>'+safe(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+function sample(rs){
+ const vs=rs.filter(done).map(r=>r.best),count=vs.length;
+ if(!count)return null;
+ const mean=vs.reduce((a,b)=>a+b,0)/count,sd=count>1?Math.sqrt(vs.reduce((s,x)=>s+(x-mean)**2,0)/(count-1)):null;
+ return {mean,sd,count,best:(task(rs[0]).direction==='minimize'?Math.min:Math.max)(...vs)};
+}
+function stageRuns(){return D.runs.filter(r=>r.stage===stage)}
+function filtered(){
+ const q=$('query').value.toLowerCase().trim();
+ return stageRuns().filter(r=>(!q||[name(r),task(r).name,r.id,task(r).area].join(' ').toLowerCase().includes(q))
+ &&(!$('agent').value||r.agent===$('agent').value)&&(!$('status').value||r.state===$('status').value||($('status').value==='issues'&&['failed','interrupted'].includes(r.state)))&&(!$('seed').value||String(r.seed)===$('seed').value));
+}
+function options(id,label,values){
+ const old=$(id).value;$(id).innerHTML='<option value="">'+label+'</option>'+values.map(([v,l])=>'<option value="'+safe(v)+'">'+safe(l)+'</option>').join('');
+ if(values.some(x=>String(x[0])===old))$(id).value=old;
+}
+function link(r,txt){return '<button class="link" data-id="'+safe(r.id)+'">'+safe(txt)+'</button>'}
+function runs(rs){
+ const sorted=rs.slice().sort((a,b)=>states.indexOf(a.state)-states.indexOf(b.state)||(b.start||0)-(a.start||0));
+ page=Math.min(page,Math.max(0,Math.ceil(rs.length/25)-1));
+ return '<section class="panel"><div class="spaced pad"><h2>Run ledger · '+rs.length+'</h2><span class="hint">Select a run to see every evaluation</span></div>'+
+ table(['Task','Framework','Repeat','State','Evaluated','Valid','Unique children','Best','Calls','Tokens in / out','Time','Cost'], sorted.slice(page*25,page*25+25).map(r=>[
+ link(r,task(r).name),safe(name(r)),r.seed,pill(r.state),r.evaluated+' / '+r.limit,r.valid,n(r.unique),n(r.best),n(r.calls),n(r.inputs)+' / '+n(r.outputs),dur(r.seconds),money(r.cost)]))+
+ '<div class="spaced pad"><button id="prev" '+(!page?'disabled':'')+'>← Previous</button><span>Page '+(page+1)+' of '+Math.max(1,Math.ceil(rs.length/25))+'</span><button id="next" '+((page+1)*25>=rs.length?'disabled':'')+'>Next →</button></div></section>';
+}
+function matrix(rs){
+ const agents=Object.keys(D.agents).filter(a=>rs.some(r=>r.agent===a));
+ const rows=uniq(rs.map(r=>r.task)).map(id=>{
+ const t=D.tasks[id],cells=agents.map(a=>rs.filter(r=>r.task===id&&r.agent===a)),stats=cells.map(sample);
+ const eligible=cells.every((c,i)=>stats[i]&&c.length===stats[i].count&&c.length===3)&&agents.length===7;
+ const best=eligible?(t.direction==='minimize'?Math.min:Math.max)(...stats.map(x=>x.mean)):null;
+ return [safe(t.name)+'<small>'+(t.direction==='minimize'?'↓ Min':'↑ Max')+' · Start '+n(t.seed)+' · Ref '+n(t.reference)+'</small>',...cells.map((c,i)=>{
+ if(!c.length)return '—';
+ const v=stats[i],active=c.filter(r=>r.state==='running'),fail=c.filter(r=>['failed','interrupted'].includes(r.state));
+ const text=v?n(v.mean)+'<small>'+(v.sd==null?'':'± '+n(v.sd)+' · ')+v.count+'/'+c.length+'</small>':active.length?'Running':fail.length?'Check run':'Planned';
+ return '<button class="'+(v&&v.mean===best?'win':active.length?'live':'')+'" data-group="'+safe(id+'|'+agents[i])+'">'+text+'</button>';
+ })]});
+ return '<section class="panel"><div class="pad"><h2>Results by task</h2><p class="hint">Mean of each completed run’s best score ± sample SD. Green marks the best mean after all seven systems finish three repeats. Select a cell for individual runs.</p></div>'+table(['Task',...agents.map(a=>D.agents[a].name)],rows,'matrix')+'</section>';
+}
+function overview(rs){
+ const live=rs.filter(r=>r.state==='running'),issues=rs.filter(r=>['failed','interrupted'].includes(r.state));
+ const labels=Object.keys(D.agents).filter(a=>rs.some(r=>r.agent===a));
+ const cards=labels.map(a=>{
+ const all=rs.filter(r=>r.agent===a),f=all.filter(done),better=f.filter(r=>task(r).seed!=null&&(r.best-task(r).seed)*(task(r).direction==='minimize'?-1:1)>0);
+ return '<div class="card"><div class="spaced"><h3>'+safe(D.agents[a].name)+'</h3>'+pill(all.some(r=>r.state==='running')?'running':all.every(done)?'finished':all.some(r=>['failed','interrupted'].includes(r.state))?'interrupted':'planned')+'</div>'+bar(f.length,all.length)+'<small>'+f.length+' / '+all.length+' complete · '+sum(all,'valid')+' valid evaluations</small><p>'+better.length+' improved on start · '+money(sum(all,'cost'))+'</p></div>'}).join('');
+ const active=live.length?table(['Current task','Framework','Repeat','Progress','Best','Latest activity'],live.map(r=>[link(r,task(r).name),safe(name(r)),r.seed,r.evaluated+' / '+r.limit,n(r.best),time(r.last||r.start)])):'<p class="pad">'+(stage==='history'?'Historical measurements are separate from the Gemini comparison.':D.schedulers.includes(stage)?'Scheduler active. No candidates in flight at the last update.':'No scheduler activity recorded for this stage at the last update.')+'</p>';
+ return '<section class="panel"><div class="spaced pad"><h2>In flight · '+live.length+'</h2><button data-tab="Runs">View ledger →</button></div>'+active+'</section>'+
+ (issues.length?'<button class="bad" id="issues">Review '+issues.length+' failed or interrupted runs →</button>':'')+'<h2>Framework progress</h2><div class="grid">'+cards+'</div>'+matrix(rs);
+}
+function protocol(){
+ return '<div class="panel pad"><h2>Matched evaluation protocol</h2><p>Each program task has three independent attempts per system, labeled 0, 1 and 2. The common limit is 100 scored submissions per attempt. Seed evaluations, repeated programs and invalid submissions each consume a slot. A child is a submitted program whose source differs from the starter. Unique children count distinct source hashes.</p><br><p>The main comparison uses Gemini 3.5 Flash-Lite, temperature 0.7, medium reasoning and up to 16,384 reply tokens per search call. Each program evaluation has up to 120 seconds, subject to the task’s own timeout. Each full search has six hours. Frameworks keep their own proposal and selection rules. We report model calls and tokens separately because equal evaluation counts can require different amounts of inference.</p><br><p>The pilot allows eight evaluations and 30 minutes per run. The 2.5 and 3.8 model checks repeat those two tasks at the full evaluation allowance. The GEPA language diagnostic uses 50 evaluations with 20 items each. Earlier Claude results are displayed separately. Scores from incomplete runs are excluded from means. Missing measurements appear as a dash.</p></div>'+
+ '<div class="panel">'+table(['Framework','Role','Source revision'],Object.values(D.agents).map(a=>[safe(a.name),safe(a.role),'<code>'+safe(a.commit)+'</code>']))+'</div>';
+}
+function render(){
+ const all=stageRuns(),rs=filtered(),f=all.filter(done),live=all.filter(r=>r.state==='running'),ev=sum(all,'evaluated');
+ const campaign=D.runs.filter(r=>r.stage!=='history'),active=campaign.filter(r=>r.state==='running');
+ const activeStages=uniq([...D.schedulers,...active.map(r=>r.stage)]).map(k=>D.stages[k]);
+ const event=D.submission?'Last launch check · '+time(D.submission.at)+' · '+D.submission.message:'No submission record available.';
+ $('campaign').innerHTML='<div class="spaced"><strong>Gemini campaign · '+campaign.filter(done).length+' of '+campaign.length+' finished</strong><span>'+active.length+' running · '+money(sum(campaign,'cost'))+' across displayed attempts</span></div><p class="hint">'+safe(activeStages.length?'Active stages · '+activeStages.join(', '):event)+'</p>';
+ $('nav').innerHTML=tabs.map(x=>'<button data-tab="'+x+'" class="'+(tab===x?'active':'')+'">'+x+'</button>').join('');
+ $('stages').innerHTML=Object.entries(D.stages).map(([k,v])=>'<button data-stage="'+k+'" class="'+(k===stage?'active':'')+'">'+safe(v)+(D.schedulers.includes(k)?' · active':'')+' <span>'+D.runs.filter(r=>r.stage===k&&done(r)).length+'/'+D.runs.filter(r=>r.stage===k).length+'</span></button>').join('');
+ $('title').textContent=tab==='Overview'?'Baseline comparison':tab;
+ $('info').textContent=D.models[stage]+'   ·   '+uniq(all.map(r=>r.task)).length+' tasks   ·   '+uniq(all.map(r=>r.agent)).length+' systems   ·   '+uniq(all.map(r=>r.seed)).length+' repeat(s)   ·   '+all[0].limit+' evaluations per run';
+ $('stats').innerHTML=[['Finished',f.length+' / '+all.length,'Full stage'],['Running',live.length,all.filter(r=>r.state==='planned').length+' planned'],['Evaluations',n(ev),'of '+n(sum(all,'limit'))+' slots'],['Valid scores',ev?(100*sum(all,'valid')/ev).toFixed(1)+'%':'—',n(sum(all,'valid'))+' valid'],['Model spend',money(sum(all,'cost')),n(sum(all,'calls'))+' recorded calls']].map(([k,v,note])=>'<div><small>'+k+'</small><b>'+v+'</b><small>'+note+'</small></div>').join('');
+ $('filters').style.display=tab==='Protocol'?'none':'flex';
+ $('body').innerHTML=tab==='Protocol'?protocol():!rs.length?'<div class="panel pad">No runs match these filters.</div>':tab==='Runs'?runs(rs):tab==='Results'?matrix(rs):overview(rs);
+ const stale=Date.now()/1000-D.generated>600;
+ $('stamp').className=stale?'warn':'';
+ $('stamp').textContent=(stale?'Older snapshot · ':$('snapshot')?'Saved · ':'Updated · ')+time(D.generated);
+ $('footer').textContent=$('snapshot')?'Offline snapshot':'Checks for published updates every minute';
+}
+function plot(r){
+ if(!r.points.length)return '<p class="pad">No valid evaluations yet.</p>';
+ const values=r.points.map(p=>p[1]),lo=Math.min(...values),hi=Math.max(...values),min=task(r).direction==='minimize';
+ const x=i=>80+600*(i-1)/Math.max(1,r.limit-1),y=v=>hi===lo?95:166-142*(v-lo)/(hi-lo);
+ let best=values[0],line='',dots='';
+ for(const [i,v] of r.points){best=(min?Math.min:Math.max)(best,v);line+=(line?' H'+x(i)+' V':'M'+x(i)+' ')+y(best);dots+='<circle r="3" cx="'+x(i)+'" cy="'+y(v)+'" fill="#7298dd"><title>Evaluation '+i+' · '+v+'</title></circle>'}
+ return '<svg role="img" aria-label="Candidate scores and best so far" viewBox="0 0 710 200"><path d="M80 18V168H682" stroke="#c2ccde" fill="none"/><text class="chart-label" x="8" y="25">'+n(hi)+'</text><text class="chart-label" x="8" y="166">'+n(lo)+'</text>'+dots+'<path d="'+line+'" stroke="#244ec2" stroke-width="2.5" fill="none"/><text x="80" y="189" class="chart-label">1</text><text x="325" y="189" class="chart-label">Evaluation</text><text x="665" y="189" class="chart-label">'+r.limit+'</text></svg>';
+}
+function openRun(id){
+ const r=D.runs.find(x=>x.id===id);if(!r)return;
+ selected=id;$('runTitle').textContent=name(r)+' · Repeat '+r.seed;
+ $('trace').innerHTML='<h3>'+safe(task(r).name)+'</h3><code>'+safe(r.id)+'</code> '+pill(r.state)+
+ '<div class="grid">'+[['Best score',n(r.best)],['Starting score',n(task(r).seed)],['Reference',n(task(r).reference)],['Valid / evaluated',r.valid+' / '+r.evaluated],['Children / unique',n(r.children)+' / '+n(r.unique)],['Elapsed',dur(r.seconds)],['Calls',n(r.calls)],['Cost',money(r.cost)],['Input tokens',n(r.inputs)],['Output tokens',n(r.outputs)],['Reasoning tokens',n(r.reasoning)],['Goal',task(r).direction]].map(([k,v])=>'<div class="card"><small>'+k+'</small><b>'+safe(v)+'</b></div>').join('')+'</div><p>Started '+time(r.start)+' · Last activity '+time(r.last)+'</p><h3>Candidate scores and best so far</h3>'+plot(r)+
+ '<h3>Repeats</h3>'+repeatTable(stageRuns().filter(v=>v.task===r.task&&v.agent===r.agent));
+ if(!$('detail').open)$('detail').showModal();
+}
+function repeatTable(rs){return table(['Run','State','Evaluations','Best score','Elapsed','Cost'],rs.map(r=>[link(r,'Repeat '+r.seed),pill(r.state),r.evaluated+'/'+r.limit,n(r.best),dur(r.seconds),money(r.cost)]))}
+function fill(){
+ const rs=stageRuns();options('agent','All frameworks',uniq(rs.map(r=>r.agent)).map(a=>[a,D.agents[a].name]));
+ options('status','All states',[['issues','Failed or interrupted'],...states.map(s=>[s,s])]);options('seed','All repeats',uniq(rs.map(r=>r.seed)).map(s=>[s,'Repeat '+s]));
+ render();
+}
+function reset(){for(const id of ['query','agent','status','seed'])$(id).value='';page=0;fill()}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||!D)return;const d=b.dataset;
+ if(d.tab){tab=d.tab;page=0;render()}
+ if(d.stage){stage=d.stage;reset()}
+ if(d.id)openRun(d.id);
+ if(d.group){const [t,a]=d.group.split('|'),rs=filtered().filter(r=>r.task===t&&r.agent===a);openRun((rs.find(r=>r.state==='running')||rs.find(done)||rs[0]).id)}
+ if(b.id==='close')$('detail').close();
+ if(b.id==='issues'){tab='Runs';$('status').value='issues';page=0;render()}
+ if(b.id==='reset')reset();
+ if(b.id==='prev'||b.id==='next'){page+=b.id==='prev'?-1:1;render()}
+ if(b.id==='csv'){
+ const keys=Object.keys(D.runs[0]).filter(k=>k!=='points'),out=[keys.join(','),...filtered().map(r=>keys.map(k=>r[k]??'').join(','))];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.join('\n')],{type:'text/csv'}));a.download=stage+'-runs.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ }
+});
+for(const id of ['query','agent','status','seed'])$(id).oninput=()=>{page=0;render()};
+async function load(){
+ try{
+ const embedded=$('snapshot');if(embedded)$('refresh').hidden=true;
+ const data=embedded?JSON.parse(embedded.textContent):await fetch('board.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json());
+ if(!D)stage=data.runs.find(r=>r.state==='running')?.stage||data.schedulers[0]||stage;
+ D=data;if(!D.stages[stage])stage=Object.keys(D.stages)[0];fill();if($('detail').open)openRun(selected);
+ }catch(e){$('stamp').textContent='Refresh failed · '+e.message;if(!D)$('body').textContent='Open the standalone report or serve this folder with ./bench serve.'}
+}
+$('refresh').onclick=load;load();if(!$('snapshot'))setInterval(load,60000);
+</script></body></html>
