@@ -55,7 +55,7 @@ function sample(rs){
  const mean=vs.reduce((a,b)=>a+b,0)/count,sd=count>1?Math.sqrt(vs.reduce((s,x)=>s+(x-mean)**2,0)/(count-1)):null;
  return {mean,sd,count,best:(task(rs[0]).direction==='minimize'?Math.min:Math.max)(...vs)};
 }
-function focusRuns(){return D.runs.filter(r=>r.stage==='g35-main'&&D.focus?.includes(r.task))}
+function focusRuns(){return D.runs.filter(r=>r.stage==='g35-main'&&r.agent!=='sciel'&&D.focus?.includes(r.task))}
 function inFocus(){return focused&&stage==='g35-main'&&focusRuns().length>0}
 function stageRuns(){return inFocus()?focusRuns():D.runs.filter(r=>r.stage===stage)}
 function filtered(){
@@ -80,7 +80,7 @@ function matrix(rs){
  const agents=Object.keys(D.agents).filter(a=>rs.some(r=>r.agent===a));
  const rows=uniq(rs.map(r=>r.task)).map(id=>{
  const t=D.tasks[id],cells=agents.map(a=>rs.filter(r=>r.task===id&&r.agent===a)),stats=cells.map(sample);
- const eligible=cells.every((c,i)=>stats[i]&&c.length===stats[i].count&&c.length===3)&&agents.length===7;
+ const eligible=cells.every((c,i)=>stats[i]&&c.length===stats[i].count&&c.length===3)&&agents.length===(inFocus()?6:7);
  const best=eligible?(t.direction==='minimize'?Math.min:Math.max)(...stats.map(x=>x.mean)):null;
  return [safe(t.name)+'<small>'+(t.direction==='minimize'?'↓ Min':'↑ Max')+' · Start '+n(t.seed)+' · Task ref '+n(t.reference)+'</small>',...cells.map((c,i)=>{
  if(!c.length)return '—';
@@ -88,7 +88,7 @@ function matrix(rs){
  const text=v?n(v.mean)+'<small>'+(v.sd==null?'':'± '+n(v.sd)+' · ')+v.count+'/'+c.length+'</small>':active.length?'Running':fail.length?'Check run':'Planned';
  return '<button class="'+(v&&v.mean===best?'win':active.length?'live':'')+'" data-group="'+safe(id+'|'+agents[i])+'">'+text+(cited(agents[i],id).length?'<small class="highlight">Papers ↗</small>':related(agents[i],id).length?'<small>Related studies</small>':'')+'</button>';
  })]});
- return '<section class="panel"><div class="pad"><h2>Results by task</h2><p class="hint">Mean of each completed run’s best score ± sample SD. Green marks the best mean after all seven systems finish three repeats. Select a cell for individual runs.</p></div>'+table(['Task',...agents.map(a=>D.agents[a].name)],rows,'matrix')+'</section>';
+ return '<section class="panel"><div class="pad"><h2>Results by task</h2><p class="hint">Mean of each completed run’s best score ± sample SD. Green marks the best mean after all systems in the comparison finish three repeats. Select a cell for individual runs.</p></div>'+table(['Task',...agents.map(a=>D.agents[a].name)],rows,'matrix')+'</section>';
 }
 function overview(rs){
  const live=rs.filter(r=>r.state==='running'),issues=rs.filter(r=>['failed','interrupted'].includes(r.state));
@@ -165,7 +165,7 @@ function runSources(r){
 
 function protocol(){
  return '<div class="panel pad"><h2>Matched evaluation protocol</h2><p>Each program task has three independent attempts per system, labeled 0, 1 and 2. The common limit is 100 scored submissions per attempt. Seed evaluations, repeated programs and invalid submissions each consume a slot. A child is a submitted program whose source differs from the starter. Unique children count distinct source hashes.</p><br><p>The main comparison uses Gemini 3.5 Flash-Lite, temperature 0.7, medium reasoning and up to 16,384 reply tokens per search call. Each program evaluation has up to 120 seconds, subject to the task’s own timeout. The outer search limit is six hours. Individual adapters can stop earlier. Frameworks keep their own proposal and selection rules. We report model calls and tokens separately because equal evaluation counts can require different amounts of inference.</p><br><p>The pilot allows eight evaluations and 30 minutes per run. The 2.5 and 3.8 model checks repeat those two tasks at the full evaluation allowance. The GEPA language diagnostic uses 50 evaluations with 20 items each. Earlier Claude results are displayed separately. The first autocorrelation prompt requests 600 steps, while its scorer accepts other lengths. Randomized programs can return different scores on replay. On C1 the SCiEL repeat 0 winner scored 1.61707 during search and 1.66965 and 1.64959 on two subsequent checks. We retain the observed search score. Scores from incomplete runs are excluded from means. Missing measurements appear as a dash.</p></div>'+
- '<div class="panel">'+table(['Framework','Role','Source revision','Campaign settings and differences'],Object.entries(D.agents).map(([id,a])=>[safe(a.name),safe(a.role),'<code>'+safe(a.commit)+'</code>',safe(L.local[id])]),'papers')+'</div>';
+ '<div class="panel">'+table(['Framework','Role','Source revision','Campaign settings and differences'],Object.entries(D.agents).filter(([id])=>!inFocus()||id!=='sciel').map(([id,a])=>[safe(a.name),safe(a.role),'<code>'+safe(a.commit)+'</code>',safe(L.local[id])]),'papers')+'</div>';
 }
 function render(){
  const all=stageRuns(),rs=filtered(),f=all.filter(done),live=all.filter(r=>r.state==='running'),ev=sum(all,'evaluated');
@@ -179,7 +179,7 @@ function render(){
  $('stages').innerHTML=button+Object.entries(D.stages).map(([k,v])=>'<button data-stage="'+k+'" class="'+(k===stage&&!inFocus()?'active':'')+'">'+safe(v)+(D.schedulers.includes(k)?' · active':'')+' <span>'+D.runs.filter(r=>r.stage===k&&done(r)).length+'/'+D.runs.filter(r=>r.stage===k).length+'</span></button>').join('');
  $('title').textContent=tab==='Overview'?'Baseline comparison':tab;
  $('model').innerHTML=modelPanel(all);
- $('info').textContent=uniq(all.map(r=>r.task)).length+' tasks   ·   '+uniq(all.map(r=>r.agent)).length+' systems   ·   '+uniq(all.map(r=>r.seed)).length+' repeat(s)   ·   '+all[0].limit+' evaluations per run'+(inFocus()?' · Exploratory selection after reviewing first-repeat results. Only these tasks are in the current launch.':'');
+ $('info').textContent=uniq(all.map(r=>r.task)).length+' tasks   ·   '+uniq(all.map(r=>r.agent)).length+' systems   ·   '+uniq(all.map(r=>r.seed)).length+' repeat(s)   ·   '+all[0].limit+' evaluations per run'+(inFocus()?' · Exploratory selection after reviewing first-repeat results. The current launch covers six baselines. Earlier SCiEL measurements remain under Main.':'');
  $('stats').innerHTML=[['Finished',f.length+' / '+all.length,inFocus()?'Selected tasks':'Full stage'],['Running',live.length,all.filter(r=>r.state==='planned').length+' planned'],['Evaluations',n(ev),'of '+n(sum(all,'limit'))+' slots'],['Valid scores',ev?(100*sum(all,'valid')/ev).toFixed(1)+'%':'—',n(sum(all,'valid'))+' valid'],['Model spend',money(sum(all,'cost')),n(sum(all,'calls'))+' recorded calls']].map(([k,v,note])=>'<div><small>'+k+'</small><b>'+v+'</b><small>'+note+'</small></div>').join('');
  const papers=tab==='Literature';
  for(const id of ['stages','stats','info','model'])$(id).style.display=papers?'none':'';
