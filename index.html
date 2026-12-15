@@ -25,7 +25,7 @@ a{color:var(--blue)}footer{padding-top:16px;padding-bottom:38px;font-size:12px}d
 <header><div><b><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path fill="#8ba8ff" d="M0 22 7 4h5L5 22zm8 0 7-18h5l-7 18z"/><path fill="#64e8c2" d="M16 22 21 9h5l-5 13z"/></svg>EMPIRA</b><span>Baseline lab</span><nav id="nav"></nav><span id="stamp" role="status"></span></div></header>
 <main>
 <div class="spaced"><div><div class="eyebrow">SCiEL · Research operations</div><h1 id="title">Baseline comparison</h1></div><div class="actions"><button id="refresh">↻ Refresh</button><button id="csv">↓ Export CSV</button></div></div>
-<div class="panel pad" id="campaign"></div><div class="row tags" id="stages"></div><p id="info"></p><div id="stats" class="stats"></div>
+<div class="panel pad" id="campaign"></div><div class="row tags" id="stages"></div><section id="model" class="panel pad"></section><p id="info"></p><div id="stats" class="stats"></div>
 <div class="actions" id="filters"><input id="query" type="search" placeholder="Search tasks or agents" aria-label="Search"><select id="agent" aria-label="Framework"></select><select id="status" aria-label="Status"></select><select id="seed" aria-label="Repeat"></select><button id="reset">Reset</button></div>
 <div id="body" aria-live="polite">Loading measurements…</div>
 </main>
@@ -91,6 +91,16 @@ function overview(rs){
  return '<section class="panel"><div class="spaced pad"><h2>In flight · '+live.length+'</h2><button data-tab="Runs">View ledger →</button></div>'+active+'</section>'+
  (issues.length?'<button class="bad" id="issues">Review '+issues.length+' failed or interrupted runs →</button>':'')+'<h2>Framework progress</h2><div class="grid">'+cards+'</div>'+matrix(rs);
 }
+const modelNames={'google/gemini-3.5-flash-lite':'Google Gemini 3.5 Flash-Lite','google/gemini-2.5-flash-lite':'Google Gemini 2.5 Flash-Lite','google/gemini-3.8-flash':'Google Gemini 3.8 Flash','anthropic/claude-haiku-5.5':'Anthropic Claude Haiku 5.5'};
+function modelPanel(rs){
+ const key=rs[0].stage,model=D.models[key],history=key==='history';
+ const heading='<strong>'+safe(modelNames[model]||model)+'</strong> · <code>'+safe(model)+'</code>';
+ if(history)return heading+'<p class="hint">Historical model recorded in the run files. Search settings and provider receipts are unavailable here.</p>';
+ const count=sum(rs,'responses'),matched=sum(rs,'matched'),seen=uniq(rs.map(r=>r.reported).filter(Boolean));
+ const evidence=count?n(matched)+' of '+n(count)+' successful search responses matched the configured model.':'No successful search receipts recorded yet.';
+ const config='OpenRouter · '+D.reasoning+' reasoning · Temperature '+D.temperature+' · Up to '+n(D.tokens)+' reply tokens per search call';
+ return '<div class="spaced">'+heading+'</div><p>'+safe(config)+'</p><p class="hint'+(count!==matched?' bad':'')+'">'+safe(evidence)+(seen.length?' Reported by provider · '+safe(seen.join(', ')):'')+'</p>';
+}
 function protocol(){
  return '<div class="panel pad"><h2>Matched evaluation protocol</h2><p>Each program task has three independent attempts per system, labeled 0, 1 and 2. The common limit is 100 scored submissions per attempt. Seed evaluations, repeated programs and invalid submissions each consume a slot. A child is a submitted program whose source differs from the starter. Unique children count distinct source hashes.</p><br><p>The main comparison uses Gemini 3.5 Flash-Lite, temperature 0.7, medium reasoning and up to 16,384 reply tokens per search call. Each program evaluation has up to 120 seconds, subject to the task’s own timeout. Each full search has six hours. Frameworks keep their own proposal and selection rules. We report model calls and tokens separately because equal evaluation counts can require different amounts of inference.</p><br><p>The pilot allows eight evaluations and 30 minutes per run. The 2.5 and 3.8 model checks repeat those two tasks at the full evaluation allowance. The GEPA language diagnostic uses 50 evaluations with 20 items each. Earlier Claude results are displayed separately. Scores from incomplete runs are excluded from means. Missing measurements appear as a dash.</p></div>'+
  '<div class="panel">'+table(['Framework','Role','Source revision'],Object.values(D.agents).map(a=>[safe(a.name),safe(a.role),'<code>'+safe(a.commit)+'</code>']))+'</div>';
@@ -104,7 +114,8 @@ function render(){
  $('nav').innerHTML=tabs.map(x=>'<button data-tab="'+x+'" class="'+(tab===x?'active':'')+'">'+x+'</button>').join('');
  $('stages').innerHTML=Object.entries(D.stages).map(([k,v])=>'<button data-stage="'+k+'" class="'+(k===stage?'active':'')+'">'+safe(v)+(D.schedulers.includes(k)?' · active':'')+' <span>'+D.runs.filter(r=>r.stage===k&&done(r)).length+'/'+D.runs.filter(r=>r.stage===k).length+'</span></button>').join('');
  $('title').textContent=tab==='Overview'?'Baseline comparison':tab;
- $('info').textContent=D.models[stage]+'   ·   '+uniq(all.map(r=>r.task)).length+' tasks   ·   '+uniq(all.map(r=>r.agent)).length+' systems   ·   '+uniq(all.map(r=>r.seed)).length+' repeat(s)   ·   '+all[0].limit+' evaluations per run';
+ $('model').innerHTML=modelPanel(all);
+ $('info').textContent=uniq(all.map(r=>r.task)).length+' tasks   ·   '+uniq(all.map(r=>r.agent)).length+' systems   ·   '+uniq(all.map(r=>r.seed)).length+' repeat(s)   ·   '+all[0].limit+' evaluations per run';
  $('stats').innerHTML=[['Finished',f.length+' / '+all.length,'Full stage'],['Running',live.length,all.filter(r=>r.state==='planned').length+' planned'],['Evaluations',n(ev),'of '+n(sum(all,'limit'))+' slots'],['Valid scores',ev?(100*sum(all,'valid')/ev).toFixed(1)+'%':'—',n(sum(all,'valid'))+' valid'],['Model spend',money(sum(all,'cost')),n(sum(all,'calls'))+' recorded calls']].map(([k,v,note])=>'<div><small>'+k+'</small><b>'+v+'</b><small>'+note+'</small></div>').join('');
  $('filters').style.display=tab==='Protocol'?'none':'flex';
  $('body').innerHTML=tab==='Protocol'?protocol():!rs.length?'<div class="panel pad">No runs match these filters.</div>':tab==='Runs'?runs(rs):tab==='Results'?matrix(rs):overview(rs);
@@ -125,7 +136,7 @@ function openRun(id){
  const r=D.runs.find(x=>x.id===id);if(!r)return;
  selected=id;$('runTitle').textContent=name(r)+' · Repeat '+r.seed;
  $('trace').innerHTML='<h3>'+safe(task(r).name)+'</h3><code>'+safe(r.id)+'</code> '+pill(r.state)+
- '<div class="grid">'+[['Best score',n(r.best)],['Starting score',n(task(r).seed)],['Reference',n(task(r).reference)],['Valid / evaluated',r.valid+' / '+r.evaluated],['Children / unique',n(r.children)+' / '+n(r.unique)],['Elapsed',dur(r.seconds)],['Calls',n(r.calls)],['Cost',money(r.cost)],['Input tokens',n(r.inputs)],['Output tokens',n(r.outputs)],['Reasoning tokens',n(r.reasoning)],['Goal',task(r).direction]].map(([k,v])=>'<div class="card"><small>'+k+'</small><b>'+safe(v)+'</b></div>').join('')+'</div><p>Started '+time(r.start)+' · Last activity '+time(r.last)+'</p><h3>Candidate scores and best so far</h3>'+plot(r)+
+ '<div class="panel pad">'+modelPanel([r])+'</div><div class="grid">'+[['Best score',n(r.best)],['Starting score',n(task(r).seed)],['Reference',n(task(r).reference)],['Valid / evaluated',r.valid+' / '+r.evaluated],['Children / unique',n(r.children)+' / '+n(r.unique)],['Elapsed',dur(r.seconds)],['Calls',n(r.calls)],['Cost',money(r.cost)],['Input tokens',n(r.inputs)],['Output tokens',n(r.outputs)],['Reasoning tokens',n(r.reasoning)],['Goal',task(r).direction]].map(([k,v])=>'<div class="card"><small>'+k+'</small><b>'+safe(v)+'</b></div>').join('')+'</div><p>Started '+time(r.start)+' · Last activity '+time(r.last)+'</p><h3>Candidate scores and best so far</h3>'+plot(r)+
  '<h3>Repeats</h3>'+repeatTable(stageRuns().filter(v=>v.task===r.task&&v.agent===r.agent));
  if(!$('detail').open)$('detail').showModal();
 }
