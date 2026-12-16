@@ -185,6 +185,22 @@ dialog .panel{margin-top:15px;border-radius:16px;background:var(--soft)}dialog .
   .tools{gap:3px}nav button{font-size:10.5px}
 }
 
+#explorer{padding:16px 18px;border:1px solid var(--line);border-radius:18px;margin:14px 0;background:var(--paper)}
+#explorer h3,#explorer summary{margin:0}
+#explorer button{font-size:12px;min-height:32px;padding:6px 11px}
+#explorer button[aria-pressed=true]{color:var(--accent);background:var(--tint);border-color:transparent}
+.step-controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px;margin:12px 0}
+.step-score{font-size:12px;color:var(--dim);gap:8px 14px;margin-bottom:12px}
+.step-score b{color:var(--ink);font-size:15px}
+#explorer .answer{margin:10px 0 0;border-top:1px solid var(--line)}
+#explorer .answer summary{padding-block:12px;color:var(--accent)}
+#explorer .answer[open] summary:before{content:'−'}
+#explorer pre{padding:13px;margin:8px 0 0;border-radius:12px;max-height:42vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.65 var(--mono);text-align:left;tab-size:4;background:var(--soft)}
+#explorer .load-output{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0;font-size:12px}
+#trace [data-dot]{cursor:pointer;stroke:transparent;stroke-width:6px}
+#trace [data-dot]:hover,#trace [data-dot].chosen{opacity:1;fill:var(--accent);stroke:var(--tint);stroke-width:3px;r:6px}
+#trace svg path{pointer-events:none}
+@media(max-width:620px){#explorer{padding:10px}#explorer button{padding:7px}#step-picker{font-size:12px;padding:6px}#explorer pre{font-size:11px}}
 </style></head>
 <body>
 <a class="skip" href="#main">Skip to results</a>
@@ -202,7 +218,7 @@ dialog .panel{margin-top:15px;border-radius:16px;background:var(--soft)}dialog .
 </header>
 <main class="shell" id="main">
   <div class="spaced heading">
-    <div><div class="row"><h1 id="title">Baseline comparison</h1><span id="activity"></span></div><p id="scope"></p></div>
+    <div><div class="row"><h1 id="title">Baseline comparison</h1><span id="activity"></span></div><p id="scope"></p><p id="output-help" hidden>Open a task in Runs to inspect evaluations and model replies. Keep this file private.</p></div>
     <div class="actions">
       <details id="picker"><summary id="choice"></summary><div id="stages" role="group" aria-label="Comparison"></div></details>
       <button id="csv"></button>
@@ -421,7 +437,8 @@ function render(){
  $('stages').innerHTML=button+Object.entries(D.stages).map(([k,v])=>'<button data-stage="'+k+'" class="'+(k===stage&&!inFocus()?'active':'')+'">'+safe(v)+(D.schedulers.includes(k)?' · active':'')+' <span>'+D.runs.filter(r=>r.stage===k&&done(r)).length+'/'+D.runs.filter(r=>r.stage===k).length+'</span></button>').join('');
  $('title').textContent=tab==='Overview'?'Baseline comparison':tab;
  $('scope').textContent=papers?'Published scores, experiment settings and original sources':uniq(all.map(r=>r.task)).length+' tasks · '+uniq(all.map(r=>r.agent)).length+' systems · '+uniq(all.map(r=>r.seed)).length+' repeat'+(uniq(all.map(r=>r.seed)).length===1?'':'s')+' · '+all[0].limit+' evaluations per run';
- $('activity').innerHTML=papers?'':$('snapshot')?pill('Snapshot'):stale?pill('Older snapshot'):live.length?'<span class="pill running">'+live.length+' running</span>':f.length===all.length?pill('Complete'):pill('Idle');
+ $('output-help').hidden=!archive||papers;
+ $('activity').innerHTML=papers?'':archive?pill('Private outputs'):$('snapshot')?pill('Snapshot'):stale?pill('Older snapshot'):live.length?'<span class="pill running">'+live.length+' running</span>':f.length===all.length?pill('Complete'):pill('Idle');
  $('info').textContent=inFocus()&&!papers?'Exploratory selection after reviewing first-repeat results. The current launch covers six baselines. Earlier SCiEL measurements remain under Main.':'';
  const model=D.models[stage],valid=sum(all,'valid'),percent=100*f.length/all.length;
  const config=stage==='history'?'Historical measurements':safe(D.reasoning)+' reasoning · Temperature '+D.temperature+' · '+n(D.tokens)+' max tokens';
@@ -447,15 +464,155 @@ function plot(r){
  const values=r.points.map(p=>p[1]),lo=Math.min(...values),hi=Math.max(...values),min=task(r).direction==='minimize';
  const x=i=>80+600*(i-1)/Math.max(1,r.limit-1),y=v=>hi===lo?95:166-142*(v-lo)/(hi-lo);
  let best=values[0],line='',dots='';
- for(const [i,v] of r.points){best=(min?Math.min:Math.max)(best,v);line+=(line?' H'+x(i)+' V':'M'+x(i)+' ')+y(best);dots+='<circle r="3" cx="'+x(i)+'" cy="'+y(v)+'" fill="var(--running)" opacity=".68"><title>Evaluation '+i+' · '+v+'</title></circle>'}
+ for(const [i,v] of r.points){best=(min?Math.min:Math.max)(best,v);line+=(line?' H'+x(i)+' V':'M'+x(i)+' ')+y(best);dots+='<circle data-dot="'+i+'" r="3" cx="'+x(i)+'" cy="'+y(v)+'" fill="var(--running)" opacity=".68"><title>Evaluation '+i+' · '+v+'</title></circle>'}
  return '<svg role="img" aria-label="Candidate scores and best so far" viewBox="0 0 710 200"><path d="M80 18V168H682" stroke="var(--line)" fill="none"/><text class="chart-label" x="8" y="25">'+n(hi)+'</text><text class="chart-label" x="8" y="166">'+n(lo)+'</text>'+dots+'<path d="'+line+'" stroke="var(--accent)" stroke-width="2.5" fill="none"/><text x="80" y="189" class="chart-label">1</text><text x="325" y="189" class="chart-label">Evaluation</text><text x="665" y="189" class="chart-label">'+r.limit+'</text></svg>';
 }
+// The public page contains metrics alone. Unpack only the currently open run in memory.
+let archive=$('local-outputs')?JSON.parse($('local-outputs').textContent):null;
+let viewer=null;
+async function unpack(encoded){
+ const bytes=Uint8Array.from(atob(encoded),s=>s.charCodeAt(0));
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+ return JSON.parse(await new Response(stream).text());
+}
+function responseText(c){
+ if(c.status!==200)return 'Provider returned status '+c.status+'. No model output was recorded.';
+ const pieces=[c.text,...c.tools.map(t=>'Tool · '+t.name+(t.output?'\n'+t.output:''))];
+ return pieces.filter(Boolean).join('\n\n')||'This call returned no visible text.';
+}
+function showResponse(c,i,open){
+ const meta=[time(c.at),c.tokens!=null?n(c.tokens)+' output tokens':'',c.cost!=null?money(c.cost):''].filter(Boolean);
+ const via=c.evidence?' · '+c.evidence:'';
+ const action=c.step?'<button data-step="'+Number(c.step)+'">See evaluation '+Number(c.step)+'</button>':
+  (c.possible||[]).map(i=>'<button data-step="'+Number(i)+'">Possible eval '+Number(i)+'</button>').join('');
+ return '<details class="answer" '+(open?'open':'')+'><summary>Model call '+Number(i)+safe(via)+'</summary>'+
+  '<div class="spaced"><small>Started '+safe(meta.join(' · '))+'</small>'+action+'</div>'+
+  '<pre dir="auto">'+safe(responseText(c))+'</pre></details>';
+}
+function plotStep(e){
+ const dot=e.target.closest('[data-dot]');
+ if(!viewer||!dot)return;
+ showStep('step',Number(dot.dataset.dot));
+}
+function showStep(mode,num){
+ const v=viewer;
+ if(!v||!v.steps.length)return;
+ const isCall=mode==='call',items=isCall?v.calls:v.steps;
+ if(!Number.isInteger(num)||num<1||num>items.length)return;
+ v.mode=mode;v.num=num;
+ const r=v.run,s=items[num-1];
+ const pos=(i)=>i===num?'selected':'';
+ const label=isCall?'Model call':'Evaluation';
+ const options=items.map((row,i)=>{
+  const text=isCall?(row.tools[0]?.name|| (row.status===200?'Reply':'HTTP '+row.status))+(row.step?' → eval '+row.step:''):
+   (row.score==null?'No valid score':n(row.score))+(row.improved?' ★':'');
+  return '<option value="'+(i+1)+'" '+pos(i+1)+'>'+label+' '+(i+1)+' · '+safe(text)+'</option>';
+ }).join('');
+ const controls='<div class="spaced step-head"><div class="row"><h3>Run explorer</h3><small>'+v.steps.length+' evaluations'+(v.private?' · '+v.calls.length+' calls':'')+'</small></div>'+
+  '<div class="row">'+(v.private?'<button data-switch="step" aria-pressed="'+!isCall+'">Evaluations</button><button data-switch="call" aria-pressed="'+isCall+'" '+(!v.calls.length?'disabled':'')+'>Model calls</button>':'')+'</div></div>'+
+  '<div class="step-controls"><button data-move="-1" aria-label="Previous '+label+'" '+(num<=1?'disabled':'')+'>←</button>'+
+  '<select id="step-picker" aria-label="'+label+'">'+options+'</select>'+
+  '<button data-move="1" aria-label="Next '+label+'" '+(num>=items.length?'disabled':'')+'>→</button>'+
+  '<button data-step="'+v.best+'" '+(!v.best?'disabled':'')+'>Best</button></div>';
+ const score=isCall?'':'<div class="row step-score">'+(s.score==null?'<b>No valid score</b>':'<b>Score '+n(s.score)+'</b>')+
+  (s.improved?'<span class="pill finished">'+(s.index===v.best?'Run best':s.index===1?'First score':'New best')+'</span>':'')+
+  '<span>Best so far '+n(s.high)+'</span>'+(s.seconds!=null?'<span>'+safe(s.seconds)+' s</span>':'')+
+  (s.at?'<span>'+safe(time(s.at))+'</span>':'')+'</div>';
+ let body='';
+ if(!v.private){
+  body='<p class="hint">'+safe(v.note||'This view contains scores only. Open your private empira-outputs.html or load it below to inspect the model replies and programs.')+'</p>'+
+  '<label class="load-output">Load local outputs <input type="file" id="open-outputs" accept=".html"></label><small>Read in this browser only. No file is uploaded.</small>';
+ }else if(isCall){
+  body=showResponse(s,num,true)+(s.step?'':s.possible?'<p class="hint">This proposal matches more than one evaluation. The recording does not identify which one used it.</p>':'<p class="hint">No unique link to an evaluation. A call can also plan, review, or request a tool.</p>');
+ }else{
+  if(s.error)body+='<pre class="bad">'+safe(s.error)+'</pre>';
+  const ids=s.matches||[];
+  if(ids.length){
+   body+='<small>Matched by program text or a replayed patch. Multiple calls can propose the same code.</small>';
+   body+=ids.map((i,k)=>showResponse(v.calls[i-1],i,k===0)).join('');
+  }else if(s.possible?.length){
+   body+='<p class="hint">The following proposals match multiple evaluations. Their exact assignment is unknown.</p>';
+   body+=s.possible.map(i=>showResponse(v.calls[i-1],i,false)).join('');
+  }else if(s.starter){
+   body+='<p class="hint">This is the supplied starting program.</p>';
+  }else{
+   body+='<p class="hint">No unique code or patch match. Check the call timeline for proposals and reviews. Parallel calls can overlap.</p>';
+   if(s.near)body+='<button data-call="'+s.near+'">Browse calls near this step</button>';
+  }
+  body+=s.code?'<details class="answer" '+(!ids.length&&!s.possible?.length?'open':'')+'><summary>Evaluated program</summary><pre>'+safe(s.code)+'</pre></details>':'<small>Verified program text unavailable for this evaluation.</small>';
+ }
+ $('explorer').innerHTML=controls+score+body;
+ $('step-picker').onchange=e=>showStep(mode,Number(e.target.value));
+ for(const dot of $('trace').querySelectorAll('[data-dot]'))dot.classList.toggle('chosen',Number(dot.dataset.dot)===(isCall?s.step:num));
+}
+async function explore(r){
+ const old=viewer?.run.id===r.id?viewer:null;
+ const v=viewer={run:r,steps:[],calls:[],mode:'step',private:false,best:0};
+ const el=$('explorer');
+ if(!r.evaluated){el.innerHTML='<p class="hint">No evaluations recorded yet.</p>';return}
+ const entry=archive?.[r.id];
+ if(entry&&entry.start===r.start){
+  el.textContent='Opening local outputs…';
+  try{
+   const data=await unpack(entry.data);
+   if(viewer!==v||!el.isConnected)return;
+   if(!Array.isArray(data.steps)||!Array.isArray(data.calls)||
+      !data.steps.every(s=>Number.isInteger(s.step)&&s.step>=1&&s.step<=r.limit&&
+        [...(s.matches||[]),...(s.possible||[])].every(i=>Number.isInteger(i)&&i>=1&&i<=data.calls.length))||
+      !data.calls.every(c=>(!c.possible||Array.isArray(c.possible))&&Array.isArray(c.tools)&&c.tools.every(t=>typeof t.name==='string')&&
+        (c.cost==null||Number.isFinite(c.cost))&&Number.isFinite(c.at)))throw Error();
+   v.calls=data.calls;v.steps=data.steps;v.private=true;
+  }catch{v.note='Cannot open these outputs. Try a current browser with gzip support.'}
+ }else if(archive)v.note='No matching private recording for this run and start time.';
+ if(viewer!==v||!el.isConnected)return;
+ const scores=new Map(r.points),local=new Map(v.steps.map(x=>[x.step,x]));
+ let high=null;
+ v.steps=Array.from({length:Math.max(r.evaluated,...scores.keys(),...local.keys())},(_,i)=>{
+  const index=i+1,step=local.get(index)||{},score=scores.get(index);
+  const improved=score!=null&&(high==null||(task(r).direction==='minimize'?score<high:score>high));
+  if(improved){high=score;v.best=index}
+  const near=v.calls.findLastIndex(c=>c.at<=step.at)+1;
+  return {...step,index,score,high,improved,near};
+ });
+ if(old?.mode==='call'&&old.num<=v.calls.length)showStep('call',old.num);
+ else showStep('step',old?.mode==='step'&&old.num<=v.steps.length?old.num:v.best||v.steps.length);
+}
+$('trace').addEventListener('click',plotStep);
+$('trace').addEventListener('click',e=>{
+ const b=e.target.closest('#explorer button');
+ if(!b||!viewer)return;
+ const d=b.dataset,v=viewer,current=(v.mode==='call'?v.calls:v.steps)[v.num-1];
+ if(d.move)showStep(v.mode,v.num+Number(d.move));
+ if(d.step)showStep('step',Number(d.step));
+ if(d.call)showStep('call',Number(d.call));
+ if(d.switch&&d.switch!==v.mode)showStep(d.switch,d.switch==='step'?current.step||v.best||1:current.matches?.[0]||current.possible?.[0]||current.near||1);
+});
+$('trace').addEventListener('change',async e=>{
+ if(e.target.id!=='open-outputs'||!e.target.files?.length)return;
+ const v=viewer;
+ try{
+  const html=await e.target.files[0].text();
+  const marker='<'+'script type="application/json" id="local-outputs">';
+  const start=html.indexOf(marker),end=html.indexOf('</'+'script>',start);
+  if(start<0||end<0)throw Error();
+  const loaded=JSON.parse(html.slice(start+marker.length,end));
+  if(!loaded[v.run.id]?.data||loaded[v.run.id].start!==v.run.start)throw Error();
+  archive=loaded;
+  $('activity').innerHTML=pill('Private outputs');
+  $('output-help').hidden=false;
+  if(viewer===v)await explore(v.run);
+ }catch{if(viewer===v){v.note='Choose an empira-outputs.html that includes this run and start time.';showStep('step',v.num)}}
+});
+
 function openRun(id){
  const r=D.runs.find(x=>x.id===id);if(!r)return;
  selected=id;$('runTitle').textContent=name(r)+' · Repeat '+r.seed;
  $('trace').innerHTML='<h3>'+safe(task(r).name)+'</h3><code>'+safe(r.id)+'</code> '+pill(r.state)+
- '<div class="panel pad">'+modelPanel([r])+'</div><div class="grid">'+[['Best score',n(r.best)],['Starting score',n(task(r).seed)],['Task reference',n(task(r).reference)],['Valid / evaluated',r.valid+' / '+r.evaluated],['Children / unique',n(r.children)+' / '+n(r.unique)],['Elapsed',dur(r.seconds)],['Resumes',n(r.resumes)],['Evaluations retained',n(r.retained)],['Calls',n(r.calls)],['Cost',money(r.cost)],['Input tokens',n(r.inputs)],['Output tokens',n(r.outputs)],['Reasoning tokens',n(r.reasoning)],['Goal',task(r).direction]].map(([k,v])=>'<div class="card"><small>'+k+'</small><b>'+safe(v)+'</b></div>').join('')+'</div><p>Started '+time(r.start)+' · Last activity '+time(r.last)+'</p><h3>Candidate scores and best so far</h3>'+plot(r)+
+ '<h3>Candidate scores and best so far</h3>'+plot(r)+'<section id="explorer" aria-label="Run explorer"></section>'+
+ '<div class="panel pad">'+modelPanel([r])+'</div><div class="grid">'+[['Best score',n(r.best)],['Starting score',n(task(r).seed)],['Task reference',n(task(r).reference)],['Valid / evaluated',r.valid+' / '+r.evaluated],['Children / unique',n(r.children)+' / '+n(r.unique)],['Elapsed',dur(r.seconds)],['Resumes',n(r.resumes)],['Evaluations retained',n(r.retained)],['Calls',n(r.calls)],['Cost',money(r.cost)],['Input tokens',n(r.inputs)],['Output tokens',n(r.outputs)],['Reasoning tokens',n(r.reasoning)],['Goal',task(r).direction]].map(([k,v])=>'<div class="card"><small>'+k+'</small><b>'+safe(v)+'</b></div>').join('')+'</div><p>Started '+time(r.start)+' · Last activity '+time(r.last)+'</p>'+
  '<h3>Repeats</h3>'+repeatTable(stageRuns().filter(v=>v.task===r.task&&v.agent===r.agent))+runSources(r);
+ if(selected!==viewer?.run.id)$('detail').scrollTop=0;
+ explore(r);
  if(!$('detail').open)$('detail').showModal();
 }
 function repeatTable(rs){return table(['Run','State','Evaluations','Best score','Elapsed','Cost'],rs.map(r=>[link(r,'Repeat '+r.seed),pill(r.state),r.evaluated+'/'+r.limit,n(r.best),dur(r.seconds),money(r.cost)]))}
