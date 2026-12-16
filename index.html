@@ -185,6 +185,9 @@ dialog .panel{margin-top:15px;border-radius:16px;background:var(--soft)}dialog .
   .tools{gap:3px}nav button{font-size:10.5px}
 }
 
+#view-replies{margin-top:12px;color:var(--accent);background:var(--tint);border-color:transparent}
+#view-replies[hidden]{display:none}
+#explorer .excerpt{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;max-height:40vh;overflow:auto;background:var(--soft);padding:14px;border-radius:12px;margin:10px 0;color:var(--ink);font-size:14px}
 #explorer{padding:16px 18px;border:1px solid var(--line);border-radius:18px;margin:14px 0;background:var(--paper)}
 #explorer h3,#explorer summary{margin:0}
 #explorer button{font-size:12px;min-height:32px;padding:6px 11px}
@@ -218,7 +221,7 @@ dialog .panel{margin-top:15px;border-radius:16px;background:var(--soft)}dialog .
 </header>
 <main class="shell" id="main">
   <div class="spaced heading">
-    <div><div class="row"><h1 id="title">Baseline comparison</h1><span id="activity"></span></div><p id="scope"></p><p id="output-help" hidden>Open a task in Runs to inspect evaluations and model replies. Keep this file private.</p></div>
+    <div><div class="row"><h1 id="title">Baseline comparison</h1><span id="activity"></span></div><p id="scope"></p><button id="view-replies" hidden>View model replies</button><p id="output-help" hidden>Open a task in Runs to inspect evaluations and model replies. Keep this file private.</p></div>
     <div class="actions">
       <details id="picker"><summary id="choice"></summary><div id="stages" role="group" aria-label="Comparison"></div></details>
       <button id="csv"></button>
@@ -279,7 +282,7 @@ function runs(rs){
  page=Math.min(page,Math.max(0,Math.ceil(rs.length/25)-1));
  return '<section class="panel"><div class="spaced pad"><h2>Run ledger · '+rs.length+'</h2><span class="hint">Select a run to see every evaluation</span></div>'+
  table(['Task','Framework','Repeat','State','Evaluated','Valid','Unique children','Best','Calls','Tokens in / out','Time','Cost'], sorted.slice(page*25,page*25+25).map(r=>[
- link(r,task(r).name),safe(name(r)),r.seed,pill(r.state),r.evaluated+' / '+r.limit,r.valid,n(r.unique),n(r.best),n(r.calls),n(r.inputs)+' / '+n(r.outputs),dur(r.seconds),money(r.cost)]))+
+ link(r,task(r).name)+(D.replies?.[r.id]?'<small>Model replies available</small>':''),safe(name(r)),r.seed,pill(r.state),r.evaluated+' / '+r.limit,r.valid,n(r.unique),n(r.best),n(r.calls),n(r.inputs)+' / '+n(r.outputs),dur(r.seconds),money(r.cost)]))+
  '<div class="spaced pad"><button id="prev" '+(!page?'disabled':'')+'>← Previous</button><span>Page '+(page+1)+' of '+Math.max(1,Math.ceil(rs.length/25))+'</span><button id="next" '+((page+1)*25>=rs.length?'disabled':'')+'>Next →</button></div></section>';
 }
 function matrix(rs){
@@ -437,6 +440,9 @@ function render(){
  $('stages').innerHTML=button+Object.entries(D.stages).map(([k,v])=>'<button data-stage="'+k+'" class="'+(k===stage&&!inFocus()?'active':'')+'">'+safe(v)+(D.schedulers.includes(k)?' · active':'')+' <span>'+D.runs.filter(r=>r.stage===k&&done(r)).length+'/'+D.runs.filter(r=>r.stage===k).length+'</span></button>').join('');
  $('title').textContent=tab==='Overview'?'Baseline comparison':tab;
  $('scope').textContent=papers?'Published scores, experiment settings and original sources':uniq(all.map(r=>r.task)).length+' tasks · '+uniq(all.map(r=>r.agent)).length+' systems · '+uniq(all.map(r=>r.seed)).length+' repeat'+(uniq(all.map(r=>r.seed)).length===1?'':'s')+' · '+all[0].limit+' evaluations per run';
+ const example=rs.find(r=>D.replies?.[r.id]&&r.agent==='openevolve')||rs.find(r=>D.replies?.[r.id]);
+ $('view-replies').hidden=papers||!example;
+ $('view-replies').onclick=()=>{if(example)openRun(example.id)};
  $('output-help').hidden=!archive||papers;
  $('activity').innerHTML=papers?'':archive?pill('Private outputs'):$('snapshot')?pill('Snapshot'):stale?pill('Older snapshot'):live.length?'<span class="pill running">'+live.length+' running</span>':f.length===all.length?pill('Complete'):pill('Idle');
  $('info').textContent=inFocus()&&!papers?'Exploratory selection after reviewing first-repeat results. The current launch covers six baselines. Earlier SCiEL measurements remain under Main.':'';
@@ -467,7 +473,15 @@ function plot(r){
  for(const [i,v] of r.points){best=(min?Math.min:Math.max)(best,v);line+=(line?' H'+x(i)+' V':'M'+x(i)+' ')+y(best);dots+='<circle data-dot="'+i+'" r="3" cx="'+x(i)+'" cy="'+y(v)+'" fill="var(--running)" opacity=".68"><title>Evaluation '+i+' · '+v+'</title></circle>'}
  return '<svg role="img" aria-label="Candidate scores and best so far" viewBox="0 0 710 200"><path d="M80 18V168H682" stroke="var(--line)" fill="none"/><text class="chart-label" x="8" y="25">'+n(hi)+'</text><text class="chart-label" x="8" y="166">'+n(lo)+'</text>'+dots+'<path d="'+line+'" stroke="var(--accent)" stroke-width="2.5" fill="none"/><text x="80" y="189" class="chart-label">1</text><text x="325" y="189" class="chart-label">Evaluation</text><text x="665" y="189" class="chart-label">'+r.limit+'</text></svg>';
 }
-// The public page contains metrics alone. Unpack only the currently open run in memory.
+// Fetch one public recording on demand. A private archive takes precedence in this tab.
+async function publicRecording(digest,r){
+ if(!/^[a-f0-9]{64}$/.test(digest))throw Error('Invalid reply file');
+ const res=await fetch('replies/'+digest+'.json',{credentials:'omit'});
+ if(!res.ok)throw Error('Recording unavailable');
+ const data=await res.json();
+ if(data.id!==r.id||data.start!==r.start||data.steps.length!==r.evaluated)throw Error('Wrong run');
+ return data;
+}
 let archive=$('local-outputs')?JSON.parse($('local-outputs').textContent):null;
 let viewer=null;
 async function unpack(encoded){
@@ -482,12 +496,15 @@ function responseText(c){
 }
 function showResponse(c,i,open){
  const meta=[time(c.at),c.tokens!=null?n(c.tokens)+' output tokens':'',c.cost!=null?money(c.cost):''].filter(Boolean);
+ const visible=viewer?.public;
+ const summary=visible&&c.summary?'<p class="hint">'+safe(c.summary)+(c.comment?' · Comment from proposed code':'')+'</p>' :'';
+ const display=visible&&c.status===200&&!c.text&&!c.tools.length?'No written explanation is available in the public excerpt.':responseText(c);
  const via=c.evidence?' · '+c.evidence:'';
  const action=c.step?'<button data-step="'+Number(c.step)+'">See evaluation '+Number(c.step)+'</button>':
   (c.possible||[]).map(i=>'<button data-step="'+Number(i)+'">Possible eval '+Number(i)+'</button>').join('');
  return '<details class="answer" '+(open?'open':'')+'><summary>Model call '+Number(i)+safe(via)+'</summary>'+
   '<div class="spaced"><small>Started '+safe(meta.join(' · '))+'</small>'+action+'</div>'+
-  '<pre dir="auto">'+safe(responseText(c))+'</pre></details>';
+  summary+(visible?'<p class="excerpt" dir="auto">'+safe(display)+'</p>':'<pre dir="auto">'+safe(display)+'</pre>')+'</details>';
 }
 function plotStep(e){
  const dot=e.target.closest('[data-dot]');
@@ -508,8 +525,8 @@ function showStep(mode,num){
    (row.score==null?'No valid score':n(row.score))+(row.improved?' ★':'');
   return '<option value="'+(i+1)+'" '+pos(i+1)+'>'+label+' '+(i+1)+' · '+safe(text)+'</option>';
  }).join('');
- const controls='<div class="spaced step-head"><div class="row"><h3>Run explorer</h3><small>'+v.steps.length+' evaluations'+(v.private?' · '+v.calls.length+' calls':'')+'</small></div>'+
-  '<div class="row">'+(v.private?'<button data-switch="step" aria-pressed="'+!isCall+'">Evaluations</button><button data-switch="call" aria-pressed="'+isCall+'" '+(!v.calls.length?'disabled':'')+'>Model calls</button>':'')+'</div></div>'+
+ const controls='<div class="spaced step-head"><div class="row"><h3>Run explorer</h3><small>'+v.steps.length+' evaluations'+(v.available?' · '+v.calls.length+' calls':'')+'</small></div>'+
+  '<div class="row">'+(v.available?'<button data-switch="step" aria-pressed="'+!isCall+'">Evaluations</button><button data-switch="call" aria-pressed="'+isCall+'" '+(!v.calls.length?'disabled':'')+'>Model calls</button>':'')+'</div></div>'+
   '<div class="step-controls"><button data-move="-1" aria-label="Previous '+label+'" '+(num<=1?'disabled':'')+'>←</button>'+
   '<select id="step-picker" aria-label="'+label+'">'+options+'</select>'+
   '<button data-move="1" aria-label="Next '+label+'" '+(num>=items.length?'disabled':'')+'>→</button>'+
@@ -519,7 +536,7 @@ function showStep(mode,num){
   '<span>Best so far '+n(s.high)+'</span>'+(s.seconds!=null?'<span>'+safe(s.seconds)+' s</span>':'')+
   (s.at?'<span>'+safe(time(s.at))+'</span>':'')+'</div>';
  let body='';
- if(!v.private){
+ if(!v.available){
   body='<p class="hint">'+safe(v.note||'This view contains scores only. Open your private empira-outputs.html or load it below to inspect the model replies and programs.')+'</p>'+
   '<label class="load-output">Load local outputs <input type="file" id="open-outputs" accept=".html"></label><small>Read in this browser only. No file is uploaded.</small>';
  }else if(isCall){
@@ -539,9 +556,11 @@ function showStep(mode,num){
    body+='<p class="hint">No unique code or patch match. Check the call timeline for proposals and reviews. Parallel calls can overlap.</p>';
    if(s.near)body+='<button data-call="'+s.near+'">Browse calls near this step</button>';
   }
-  body+=s.code?'<details class="answer" '+(!ids.length&&!s.possible?.length?'open':'')+'><summary>Evaluated program</summary><pre>'+safe(s.code)+'</pre></details>':'<small>Verified program text unavailable for this evaluation.</small>';
+  if(v.private)body+=s.code?'<details class="answer" '+(!ids.length&&!s.possible?.length?'open':'')+'><summary>Evaluated program</summary><pre>'+safe(s.code)+'</pre></details>':'<small>Verified program text unavailable for this evaluation.</small>';
  }
- $('explorer').innerHTML=controls+score+body;
+ const caption=v.public?'<small>Public excerpts from final model replies. Code and private logs are omitted.</small>':'';
+ const local=v.public?'<details><summary>Open private programs</summary><label class="load-output">Load local outputs <input type="file" id="open-outputs" accept=".html"></label><small>'+safe(v.note||'Read in this tab only.')+'</small></details>':'';
+ $('explorer').innerHTML=controls+score+caption+body+local;
  $('step-picker').onchange=e=>showStep(mode,Number(e.target.value));
  for(const dot of $('trace').querySelectorAll('[data-dot]'))dot.classList.toggle('chosen',Number(dot.dataset.dot)===(isCall?s.step:num));
 }
@@ -550,25 +569,25 @@ async function explore(r){
  const v=viewer={run:r,steps:[],calls:[],mode:'step',private:false,best:0};
  const el=$('explorer');
  if(!r.evaluated){el.innerHTML='<p class="hint">No evaluations recorded yet.</p>';return}
- const entry=archive?.[r.id];
- if(entry&&entry.start===r.start){
-  el.textContent='Opening local outputs…';
+ const entry=archive?.[r.id],local=entry&&entry.start===r.start,digest=D.replies?.[r.id];
+ if(local||digest){
+  el.textContent='Opening model replies…';
   try{
-   const data=await unpack(entry.data);
+   const data=local?await unpack(entry.data):await publicRecording(digest,r);
    if(viewer!==v||!el.isConnected)return;
    if(!Array.isArray(data.steps)||!Array.isArray(data.calls)||
       !data.steps.every(s=>Number.isInteger(s.step)&&s.step>=1&&s.step<=r.limit&&
         [...(s.matches||[]),...(s.possible||[])].every(i=>Number.isInteger(i)&&i>=1&&i<=data.calls.length))||
       !data.calls.every(c=>(!c.possible||Array.isArray(c.possible))&&Array.isArray(c.tools)&&c.tools.every(t=>typeof t.name==='string')&&
         (c.cost==null||Number.isFinite(c.cost))&&Number.isFinite(c.at)))throw Error();
-   v.calls=data.calls;v.steps=data.steps;v.private=true;
-  }catch{v.note='Cannot open these outputs. Try a current browser with gzip support.'}
+   v.calls=data.calls;v.steps=data.steps;v.private=!!local;v.public=!local;v.available=true;v.digest=digest;
+  }catch{v.note=local?'Cannot open these outputs. Try a current browser with gzip support.':'The reply file is unavailable. Refresh the page to retry.'}
  }else if(archive)v.note='No matching private recording for this run and start time.';
  if(viewer!==v||!el.isConnected)return;
- const scores=new Map(r.points),local=new Map(v.steps.map(x=>[x.step,x]));
+ const scores=new Map(r.points),byStep=new Map(v.steps.map(x=>[x.step,x]));
  let high=null;
- v.steps=Array.from({length:Math.max(r.evaluated,...scores.keys(),...local.keys())},(_,i)=>{
-  const index=i+1,step=local.get(index)||{},score=scores.get(index);
+ v.steps=Array.from({length:Math.max(r.evaluated,...scores.keys(),...byStep.keys())},(_,i)=>{
+  const index=i+1,step=byStep.get(index)||{},score=scores.get(index);
   const improved=score!=null&&(high==null||(task(r).direction==='minimize'?score<high:score>high));
   if(improved){high=score;v.best=index}
   const near=v.calls.findLastIndex(c=>c.at<=step.at)+1;
@@ -648,8 +667,15 @@ async function load(){
  try{
  const embedded=$('snapshot');if(embedded)$('refresh').hidden=true;
  const data=embedded?JSON.parse(embedded.textContent):await fetch('board.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json());
- if(!D)stage=data.runs.find(r=>r.state==='running')?.stage||data.schedulers[0]||stage;
- D=data;if(!D.stages[stage])stage=Object.keys(D.stages)[0];fill();if($('detail').open)openRun(selected);
+ const first=!D;
+ if(first)stage=data.runs.find(r=>r.state==='running')?.stage||data.schedulers[0]||stage;
+ D=data;if(!D.stages[stage])stage=Object.keys(D.stages)[0];fill();
+ const requested=first&&new URLSearchParams(location.search).get('run');
+ if(requested&&D.replies?.[requested])openRun(requested);
+ else if($('detail').open){
+  const current=D.runs.find(r=>r.id===selected);
+  if(!viewer?.public||current?.last!==viewer.run.last||viewer.digest!==D.replies?.[selected])openRun(selected);
+ }
  }catch(e){$('stamp').textContent='Refresh failed · '+e.message;if(!D)$('body').textContent='Open the standalone report or serve this folder with ./bench serve.'}
 }
 $('refresh').onclick=load;load();if(!$('snapshot'))setInterval(load,60000);
