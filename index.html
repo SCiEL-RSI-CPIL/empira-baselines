@@ -2,41 +2,231 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Empira · Baseline runs</title>
+<meta name="theme-color" content="#f5f5f6">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22a%22%20cx%3D%22.7%22%20cy%3D%22.9%22%20r%3D%221%22%3E%3Cstop%20stop-color%3D%22%23efaa43%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffe3ae%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2213%22%20fill%3D%22url%28%23a%29%22/%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%2210%22%20y%3D%2211%22%20width%3D%227%22%20height%3D%2214%22%20rx%3D%223.5%22%20transform%3D%22rotate%289%2013.5%2018%29%22/%3E%3Crect%20x%3D%2223%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%2213%22%20rx%3D%223.5%22%20transform%3D%22rotate%2812%2026.5%2020.5%29%22/%3E%3C/g%3E%3C/svg%3E">
+<script>try{if(localStorage.getItem('empira-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
 <style>
-:root{--ink:#172234;--dim:#52617a;--line:#dde2e9;--muted:#edf1f5;--blue:#234fc2;--mint:#06715c;--red:#a54524;--paper:#fff;--bg:#f5f7fa;--mono:ui-monospace,Consolas,monospace}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.5 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
-header{background:#101c30;color:white}main,header>div,footer{max-width:1480px;margin:auto;padding:0 clamp(14px,4vw,70px)}
-header>div,.row,nav,.actions,.spaced{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header>div{min-height:66px;gap:28px}header b{font-size:19px;letter-spacing:-1px}header span{color:#c0cce3}header svg{vertical-align:middle;margin-right:8px}
-button,input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:7px;background:var(--paper);padding:8px 12px;max-width:100%}button,select{cursor:pointer}button:hover,button.active{border-color:var(--blue);color:var(--blue)}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #f89b42}
-nav button{background:none;color:#c9d4e7;border-color:transparent;font-weight:550}nav button.active,nav button:hover{background:#283955;border-color:transparent;color:white}
-#stamp{margin-left:auto;font:12px var(--mono);padding:8px 0}#stamp.warn{color:#ffc490}
-.spaced{justify-content:space-between}main{padding-top:30px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,38px);letter-spacing:-1.4px;line-height:1.18}h2{font-size:18px;letter-spacing:-.4px}h3{font-size:15px}p,small,.hint,footer{color:var(--dim)}small{font-size:12px;display:block}.eyebrow{font:600 11px var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);margin-bottom:7px}
-.panel,.stats{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:18px 0;box-shadow:0 2px 3px #101c3004}
-.pad{padding:20px}.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.stats>div{padding:18px 20px;border-right:1px solid var(--line)}.stats b{font-size:26px;letter-spacing:-1px;display:block;margin:3px 0}
-.bar{height:6px;border-radius:4px;overflow:hidden;background:var(--muted);display:flex}.bar i{background:var(--blue)}.scroll{overflow:auto}table{border-collapse:separate;border-spacing:0;min-width:100%;text-align:right;white-space:nowrap;font-size:13px}td,th{padding:12px;border-top:1px solid var(--line)}th{color:var(--dim);font-size:12px;font-weight:600;background:#f8fafd}tr:hover td{background:#f7faff}td:first-child,th:first-child{text-align:left}th:first-child,td:first-child{padding-left:20px}tr>*:last-child{padding-right:20px}.matrix td:first-child,.matrix th:first-child{position:sticky;left:0;background:var(--paper);box-shadow:1px 0 var(--line);max-width:255px;white-space:normal}
-.matrix td{padding:6px}.matrix td:first-child{padding:10px 18px}.matrix button{min-width:103px;display:block;width:100%;font:12px var(--mono);background:#f3f6fa;border-color:transparent;color:var(--dim);padding:9px 5px}.matrix button:hover{border-color:var(--blue)}.matrix .win{background:#def6ec;color:var(--mint)}.matrix .live{background:#e1ebff;color:var(--blue)}
-.link{border:0;color:var(--blue);padding:0;text-align:left;background:none;font-weight:600}.link:hover{text-decoration:underline}.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--dim);background:var(--muted);border-radius:30px;padding:4px 10px;text-transform:capitalize}.pill:before{content:"";width:6px;height:6px;background:currentColor;border-radius:50%}.running{color:var(--blue);background:#e4edff}.finished{color:var(--mint);background:#def6ec}.interrupted,.failed,.bad{color:var(--red);background:#fff0e9}
-code{font:12px var(--mono);overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:12px;margin:15px 0}.card{background:var(--paper);border:1px solid var(--line);padding:16px;border-radius:10px}.card .bar{margin:13px 0 6px}.card p{margin-top:5px}.highlight{color:var(--blue);font-weight:650}.hint{font-size:13px;line-height:1.6}.tags{margin:12px 0;gap:6px}.tags button{background:transparent;border-color:transparent;color:var(--dim);font-weight:550}.tags .active{background:#e1eaff;color:var(--blue)}.tags span{margin-left:8px;font:12px var(--mono)}
-a{color:var(--blue)}footer{padding-top:16px;padding-bottom:38px;font-size:12px}dialog{width:min(820px,96vw);border:0;border-radius:14px;box-shadow:0 24px 120px #101c3033;padding:24px;color:var(--ink)}dialog::backdrop{background:#101c3066}dialog .grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}dialog .card{padding:12px}dialog b{font-size:17px}dialog svg{width:100%;display:block;background:#f6f9ff;margin:14px 0;border-radius:8px}.chart-label{font:12px var(--mono);fill:#53627b}
-@media(max-width:950px){header>div{gap:4px;padding-block:10px}nav{order:3;width:100%;gap:0}nav button{padding:7px 10px}.stats{grid-template-columns:repeat(3,1fr)}.stats>div{border-bottom:1px solid var(--line);padding:12px}.stats b{font-size:21px}.matrix td:first-child,.matrix th:first-child{position:static;min-width:157px}}
-@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.stats>div:last-child{grid-column:span 2}#stamp{font-size:11px;margin:0;width:100%}.pad{padding:14px}nav button{font-size:13px;padding:6px 8px}.tags button{padding:6px 7px}.actions{width:100%}.actions input{width:100%}dialog{padding:15px}main{padding-top:20px}}
-summary{cursor:pointer;font-weight:600;color:var(--blue)}.papers{white-space:normal;text-align:left;min-width:715px}.papers td{vertical-align:top;text-align:left;line-height:1.5}.papers th{text-align:left}.papers td:nth-child(3){width:40%}.papers small{display:block;margin-top:5px;font-size:12px;color:var(--dim);white-space:normal}.papers strong{font-family:var(--mono);color:var(--mint);white-space:nowrap}
-#paperFilters select{max-width:min(100%,380px)}#paperFilters input{flex:1;min-width:min(100%,210px)}.papers td:first-child{position:static}.papers td:last-child{min-width:138px}
+/* Empira Arena's light palette and controls, with SCiEL's dark surfaces. */
+:root{
+  color-scheme:light;--bg:#f5f5f6;--paper:#fff;--ink:#202024;--dim:#66666f;--line:#e5e5e8;
+  --rail:#eeeef0;--soft:#f8f8fa;--active:#252529;--on-active:#fff;
+  --blue:#345fa8;--accent:#7655ac;--tint:#eee7f8;--mint:#246b48;--green:#3aaf76;
+  --good:#e5f6ec;--red:#aa3740;--bad:#ffeaec;--amber:#925810;--warm:#fff0d6;
+  --sky:#e5efff;--running:#598cf0;--shadow:0 2px 4px #38342503,0 10px 30px #38342504;
+  --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+:root[data-theme=dark]{
+  color-scheme:dark;--bg:#09090b;--paper:#18181b;--ink:#f5f5f7;--dim:#aaaab4;--line:#303035;
+  --rail:#242429;--soft:#202024;--active:#f5f5f7;--on-active:#1c1c1e;
+  --blue:#95bdff;--accent:#c9adfa;--tint:#382d4c;--mint:#83dcb2;--green:#3dae7c;
+  --good:#143729;--red:#ff979e;--bad:#472028;--amber:#efbd78;--warm:#422f17;
+  --sky:#1b3052;--running:#609eff;--shadow:none;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;letter-spacing:-.015em;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+::selection{background:#e5daf7;color:#282138}
+.shell{width:min(100%,1432px);padding-inline:clamp(16px,3.2vw,48px);margin:auto}
+h1,h2,h3,p{margin:0}h1,h2,h3,b,strong{font-weight:600}
+h1{font-size:clamp(26px,2.7vw,36px);letter-spacing:-.042em;line-height:1.2}
+h2{font-size:18px;letter-spacing:-.028em}h3{font-size:15px;margin:14px 0 4px}
+p,small,.hint,footer{color:var(--dim)}p{line-height:1.6}small{font-size:12px;display:block}
+a,.link,.highlight{color:var(--blue)}a{text-underline-offset:3px}code{font:12px var(--mono);overflow-wrap:anywhere}
+button,input,select,summary{font:inherit;letter-spacing:inherit;color:inherit;font-weight:500;font-size:13px}
+button,input,select,#choice{padding:9px 14px;border:1px solid var(--line);border-radius:13px;background:var(--paper);min-height:40px;max-width:100%;min-width:0}
+button,summary,select{cursor:pointer}summary{list-style:none}summary::-webkit-details-marker{display:none}
+button,summary,.row,.spaced,.actions,.tools,.search,.pill,.label,.brand,nav{display:flex;align-items:center;gap:8px}
+button{justify-content:center}button:hover,summary:hover,select:hover{background-color:var(--soft);color:var(--ink)}
+button:active{transform:translateY(1px)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.icon{width:17px;height:17px;flex:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.spaced{justify-content:space-between}.row,.spaced,.actions{flex-wrap:wrap}
+.skip{position:fixed;top:-100px;background:var(--paper);padding:12px;z-index:10}.skip:focus{top:5px}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;padding-block:24px}
+.brand{justify-self:start;border:0;background:none;text-align:left;font-size:24px;line-height:1.1;font-weight:600;letter-spacing:-.9px;padding:0;gap:12px;white-space:nowrap}
+.brand:hover{background:none}.brand small{margin-top:5px;letter-spacing:1.65px;font-size:9px;font-weight:500}
+.brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:14px;background:radial-gradient(ellipse at 68% 90%,#f2aa42,transparent 85%),linear-gradient(145deg,#ffe2a8,#edbb76);box-shadow:inset 0 1px 1px #ffffffc7,0 3px 8px #6e53620c}
+nav{background:var(--rail);padding:5px;gap:4px;border-radius:19px;min-width:0;box-shadow:inset 0 1px 4px #39342208}
+nav button{font-size:13px;color:var(--dim);background:none;border:0;min-height:42px;padding:8px 16px;border-radius:14px}
+nav .active,#csv{background:var(--active);color:var(--on-active);border-color:transparent;box-shadow:0 2px 5px #20202412}
+#csv:hover{opacity:.87}.tools{justify-content:end}.square{padding:0;width:39px;min-height:39px;flex:none}
+#stamp{font-size:11px;text-align:right;color:var(--dim);line-height:1.45;margin-right:5px;white-space:pre-line}#stamp.warn{color:var(--amber)}
+.heading{margin:18px 0 22px;gap:16px}.heading .row{gap:13px}#scope{margin-top:6px;font-size:13px}
+.pill{display:inline-flex;gap:6px;font-size:12px;font-weight:500;border-radius:20px;padding:4px 10px;background:var(--rail);color:var(--dim)}
+.pill:before,.dot{content:"";display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;flex:none}
+.running,.finished{background:var(--good);color:var(--mint)}.running:before{background:var(--green)}
+.failed,.interrupted{background:var(--bad);color:var(--red)}.bad{color:var(--red)}
+#picker{position:relative;z-index:4}#choice{gap:10px;white-space:nowrap}
+#stages{position:absolute;right:0;top:calc(100% + 7px);border-radius:19px;border:1px solid var(--line);box-shadow:0 14px 50px #10102024;padding:6px;background:var(--paper);width:262px}
+#stages button{border:none;justify-content:space-between;width:100%}#stages span{font-size:12px;color:var(--dim)}
+#stages .active{background:var(--tint);color:var(--accent)}
+details[open]>summary>.chevron{transform:rotate(180deg)}.chevron{margin-left:auto}
+.panel,dialog{background:var(--paper);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
+.panel{margin-bottom:18px}.pad{padding:22px 24px}
+.stats{display:grid;grid-template-columns:1.65fr 1fr 1fr 1fr;padding-block:24px}
+.stat,.completion{padding-inline:clamp(18px,2.3vw,34px);display:flex;justify-content:center;flex-direction:column;min-width:0}
+.stat{border-left:1px solid var(--line)}.label{color:var(--dim);font-size:13px;font-weight:500}
+.tile{width:28px;height:28px;border-radius:10px;display:grid;place-items:center;color:var(--blue);background:var(--sky)}
+.tile.valid{background:var(--good);color:var(--mint)}.tile.spend{background:var(--warm);color:var(--amber)}
+.stats b{font-size:clamp(24px,2.1vw,32px);line-height:1.2;letter-spacing:-.04em;display:block;margin:6px 0 4px}
+.completion{flex-direction:row;align-items:center;justify-content:flex-start;gap:clamp(15px,1.7vw,24px)}
+.ring{display:grid;place-items:center;flex:none;width:clamp(84px,7vw,103px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--accent) 0 var(--pct),var(--rail) var(--pct) 100%)}
+.ring span{width:80%;height:80%;border-radius:50%;display:grid;place-items:center;background:var(--paper);font-size:20px;letter-spacing:-.04em;font-weight:600}
+.stats b em{color:var(--dim);font-size:70%;font-style:normal;font-weight:500}
+#model{border-top:1px solid var(--line)}
+#model summary{padding:13px 26px;gap:12px;flex-wrap:wrap}
+#model summary>.icon:first-child{color:var(--accent)}
+#model summary span{color:var(--dim);font-size:12px}
+#model .details{padding:0 26px 15px}.details p,.hint,.note{font-size:13px}
+.filters{margin:22px 0 16px;gap:9px}.filters select{max-width:min(100%,290px);padding-right:8px}
+.search{position:relative;flex:1}.search input{width:100%;font-weight:400;padding-left:38px}
+.search span{position:absolute;left:13px;display:flex;color:var(--dim)}input::placeholder{color:var(--dim)}
+#reset,#paperReset,.link,.text{background:transparent;border:none;padding:0;min-height:0}
+#reset,#paperReset{color:var(--dim);padding:9px}.link,.text{text-align:left;justify-content:flex-start}.link:hover,.text:hover,#reset:hover,#paperReset:hover{text-decoration:underline;color:var(--accent)}
+.split{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(345px,1fr);gap:18px;align-items:start}
+.split .panel{min-width:0}.count{font-size:12px;letter-spacing:0;background:var(--rail);border-radius:9px;padding:3px 8px;vertical-align:2px;margin-left:4px}
+.split h2+.text{font-size:13px;color:var(--accent)}.split .pad{padding-block:19px}
+.scroll{overflow:auto;overscroll-behavior-x:contain}
+table{width:100%;border-collapse:separate;border-spacing:0;text-align:right;white-space:nowrap;font-size:13px}
+th,td{padding:14px 17px;border-top:1px solid var(--line)}
+th{font-size:12px;color:var(--dim);font-weight:500;background:var(--soft);padding-block:11px}
+td:first-child,th:first-child{text-align:left;padding-left:24px}td:last-child,th:last-child{padding-right:24px}
+tbody tr:hover td{background:var(--soft)}
+td .link{color:var(--ink);font-size:13px;font-weight:600;white-space:normal;line-height:1.4;min-width:128px;max-width:320px}
+td small{font-size:11px;margin-top:4px}
+.dot{background:var(--agent,var(--green));margin-right:7px;vertical-align:1px}
+.bar{height:6px;border-radius:5px;overflow:hidden;background:var(--rail);display:flex}
+.bar i{background:var(--agent,var(--accent));border-radius:inherit}
+.flight td,.flight th{padding-inline:10px;text-align:left}.flight td{height:65px;padding-block:10px}
+.flight :is(td,th):first-child{padding-left:24px;width:39%}
+.flight :is(td,th):last-child{text-align:right;padding-right:24px}
+.flight td:nth-child(3){min-width:117px}.flight .bar{margin-top:7px;width:100%}
+.flight .link{overflow-wrap:anywhere}.flight .link:hover{color:var(--accent)}
+.framework{border-top:1px solid var(--line);padding:13px 22px;display:block;width:100%;text-align:left;border-radius:0;min-height:72px;border-inline:0;border-bottom:0}
+.framework .bar{margin:8px 0}.framework b{font-size:14px}.framework small{font-size:11px;font-weight:400}
+.framework .spaced{gap:3px}.framework .live-dot{font-size:11px;color:var(--mint);font-weight:500}
+#issues{margin-bottom:18px}
+.matrix td,.matrix th{text-align:center;padding:9px 5px}
+.matrix :is(td,th):first-child{text-align:left;white-space:normal;width:22%;min-width:174px;padding:14px 18px 14px 24px;position:sticky;left:0;z-index:1;background:var(--paper);border-right:1px solid var(--line)}
+.matrix th:first-child{background:var(--soft)}.matrix td:first-child{font-weight:500}
+.matrix :is(td,th):last-child{padding-right:18px}
+.matrix button{display:block;min-width:109px;width:100%;border:1px solid transparent;border-radius:14px;padding:10px 6px;font-weight:600;background:var(--soft)}
+.matrix button.live{background:var(--sky);color:var(--blue)}.matrix button.win{color:var(--mint);background:var(--good)}
+.matrix button:hover{border-color:var(--accent)}.matrix small{font-weight:400}
+.papers{white-space:normal;text-align:left;min-width:730px}
+.papers td,.papers th{vertical-align:top;text-align:left;line-height:1.55}
+.papers td:nth-child(3){width:39%}.papers small{font-size:12px}.papers strong{color:var(--mint);white-space:nowrap}
+.papers td:last-child{min-width:148px}
+#body p+p,.hint{margin-top:5px}.note{margin:16px 0}
+#body details summary,#trace details summary{color:var(--blue);margin:10px 0}#body details summary:before,#trace summary:before{content:'+'}
+#campaign{font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding:16px 0}
+#campaign summary{flex-wrap:wrap}#campaign summary:hover{background:none}
+#campaign strong{font-weight:500;color:var(--ink)}#campaign summary span{margin-left:8px}
+footer{padding-block:10px 30px;font-size:12px}
+dialog{width:min(900px,96vw);padding:0 25px 24px;overflow:auto;box-shadow:0 24px 120px #101c3033;color:var(--ink)}
+dialog::backdrop{background:#15151d66;backdrop-filter:blur(4px)}
+dialog>.spaced{background:var(--paper);position:sticky;top:0;padding:18px 0 12px;z-index:3}
+dialog .panel{margin-top:15px;border-radius:16px;background:var(--soft)}dialog .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:16px 0}
+.card{padding:13px 15px;border-radius:14px;background:var(--soft)}.card b{display:block;font-size:16px;overflow-wrap:anywhere}
+#trace>svg{width:100%;display:block;background:var(--soft);margin:16px 0;border-radius:16px}
+.chart-label{font:12px var(--mono);fill:var(--dim)}#trace>.pill{margin-left:6px}
+@media(max-width:1200px){
+  nav button{padding-inline:11px}header{gap:10px}.tools{gap:5px}.brand small{letter-spacing:1px}
+  .split{grid-template-columns:minmax(0,1.8fr) minmax(300px,1fr)}
+  .flight :is(td,th):first-child{padding-left:16px}.flight :is(td,th):last-child{padding-right:16px}
+}
+@media(max-width:1070px){
+  header{grid-template-columns:1fr auto;padding-block:17px;gap:17px}
+  nav{grid-column:1/-1;grid-row:2;width:fit-content;justify-self:center}
+  nav button{padding-inline:18px}.heading{margin-top:8px}
+  .split{display:block}.frameworks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .framework:nth-child(even){border-left:1px solid var(--line)}
+  .stat,.completion{padding-inline:16px}.stats{grid-template-columns:1.55fr repeat(3,1fr)}
+  .ring{width:75px}.stats small{font-size:11px}
+}
+@media(max-width:840px){
+  .stats{grid-template-columns:1.35fr 1fr;row-gap:20px;padding-block:19px}
+  .stats>:nth-child(odd){border-left:none}.stat,.completion{padding-inline:24px}
+  .heading{gap:13px}.heading>.actions{width:100%;justify-content:space-between}
+  #stages{left:0;right:auto}.filters .search{flex-basis:100%}
+  .filters select{flex:1}.filters select:first-of-type{max-width:none}
+  nav{width:100%}nav button{flex:1;padding-inline:8px}
+  .panel{border-radius:21px}#model summary{padding:13px 20px}
+  #model summary span{order:5;flex-basis:100%;line-height:1.6}#model summary{gap:5px 10px}
+}
+@media(max-width:620px){
+  header{gap:14px}.brand{font-size:21px;gap:8px}.brand small{font-size:8px;letter-spacing:.6px}.brand-mark{width:35px;height:35px;border-radius:12px}
+  .tools{flex-wrap:wrap;justify-content:end}.square{width:34px;min-height:34px}.tools #stamp{font-size:10px;margin:0 3px 0 0}
+  nav{gap:1px;border-radius:16px;padding:4px}nav button{gap:4px;flex-direction:column;font-size:11px;padding:7px 2px;border-radius:12px}
+  .heading{margin:5px 0 17px}.heading .row{gap:8px}h1{font-size:25px}
+  #scope{font-size:12px}#choice,#csv{font-size:12px;padding:8px 11px}
+  .stats{grid-template-columns:1fr 1fr;row-gap:17px}
+  .completion{gap:6px;position:relative;justify-content:flex-start}.ring{display:none}
+  .completion .label:before{content:"";width:19px;height:19px;border-radius:50%;background:radial-gradient(circle,var(--paper) 45%,transparent 47%),conic-gradient(var(--accent) var(--pct),var(--rail) var(--pct))}
+  .stat,.completion{padding-inline:15px}.label{font-size:12px;gap:6px;min-height:23px}
+  .tile{width:22px;height:22px;border-radius:8px}.tile .icon{width:15px}.stats b{font-size:23px}
+  .stats small{line-height:1.45}.filters{gap:6px;margin-block:16px 12px}
+  .filters select,.filters button{font-size:12px;padding-inline:7px}.filters select:first-of-type{flex:1.45}
+  #reset,#paperReset{padding:4px}.filters input{font-size:16px}
+  .pad,.split .pad{padding:17px}h2{font-size:16px}.split .pad{gap:6px}
+  .frameworks{display:block}.framework{padding:14px 17px}.framework:nth-child(even){border-left:none}
+  .flight,.flight tbody{display:block}.flight thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .flight tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 6px;padding:14px 17px;border-top:1px solid var(--line)}
+  .flight tr td:nth-child(n){display:block;border:0;width:auto;height:auto;padding:0;min-width:0}
+  .flight .link{min-width:0}.flight td:nth-child(even){text-align:right}
+  .flight td:last-child:before{content:"Best ";color:var(--dim);font-size:11px}
+  .matrix :is(td,th):first-child{min-width:140px;padding:10px 12px;font-size:12px}
+  .matrix button{min-width:104px}#campaign summary span{order:4;margin-left:0;width:100%}dialog{padding-inline:15px}
+}
+@media(max-width:420px){
+  .brand small{display:none}#stamp{max-width:92px}.heading .pill{font-size:11px;padding:3px 7px}
+  .heading h1{font-size:23px}#scope{max-width:320px}.stats small{font-size:10.5px}
+  #model summary{padding-inline:14px}#model summary strong{font-size:12px}
+  .tools{gap:3px}nav button{font-size:10.5px}
+}
+
 </style></head>
 <body>
-<header><div><b><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path fill="#8ba8ff" d="M0 22 7 4h5L5 22zm8 0 7-18h5l-7 18z"/><path fill="#64e8c2" d="M16 22 21 9h5l-5 13z"/></svg>EMPIRA</b><span>Baseline lab</span><nav id="nav"></nav><span id="stamp" role="status"></span></div></header>
-<main>
-<div class="spaced"><div><div class="eyebrow">SCiEL · Research operations</div><h1 id="title">Baseline comparison</h1></div><div class="actions"><button id="refresh">↻ Refresh</button><button id="csv">↓ Export CSV</button></div></div>
-<div class="panel pad" id="campaign"></div><div class="row tags" id="stages"></div><section id="model" class="panel pad"></section><p id="info"></p><div id="stats" class="stats"></div>
-<div class="actions" id="filters"><input id="query" type="search" placeholder="Search tasks or agents" aria-label="Search"><select id="agent" aria-label="Framework"></select><select id="status" aria-label="Status"></select><select id="seed" aria-label="Repeat"></select><button id="reset">Reset</button></div>
-<div class="actions" id="paperFilters" style="display:none">
-<input id="paperQuery" type="search" aria-label="Search studies" placeholder="Search papers, models and settings">
-<select id="paperAgent" aria-label="Published harness"></select><select id="paperTask" aria-label="Published problem"></select>
-<button id="paperReset">Reset</button></div>
-<div id="body" aria-live="polite">Loading measurements…</div>
+<a class="skip" href="#main">Skip to results</a>
+<header class="shell">
+  <button class="brand" data-tab="Overview" aria-label="Empira overview">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="28" height="28" fill="#fff"><rect x="9" y="10" width="9" height="17" rx="4.5" transform="rotate(9 13.5 18.5)"/><rect x="24" y="13" width="9" height="16" rx="4.5" transform="rotate(12 28.5 21)"/></svg></span>
+    <span>Empira<small>THE RSI RESEARCH ARENA</small></span>
+  </button>
+  <nav id="nav" aria-label="Dashboard"></nav>
+  <div class="tools">
+    <span role="status" id="stamp"></span>
+    <button class="square" id="refresh" title="Refresh results" aria-label="Refresh results"></button>
+    <button class="square" id="theme" title="Switch color theme" aria-label="Dark theme"></button>
+  </div>
+</header>
+<main class="shell" id="main">
+  <div class="spaced heading">
+    <div><div class="row"><h1 id="title">Baseline comparison</h1><span id="activity"></span></div><p id="scope"></p></div>
+    <div class="actions">
+      <details id="picker"><summary id="choice"></summary><div id="stages" role="group" aria-label="Comparison"></div></details>
+      <button id="csv"></button>
+    </div>
+  </div>
+  <section id="summary" class="panel" aria-label="Comparison summary">
+    <div id="stats" class="stats"></div>
+    <details id="model"></details>
+  </section>
+  <div class="actions filters" id="filters">
+    <label class="search"><span aria-hidden="true"></span><input id="query" type="search" placeholder="Search tasks or frameworks" aria-label="Search tasks or frameworks"></label>
+    <select id="agent" aria-label="Framework"></select><select id="status" aria-label="Status"></select><select id="seed" aria-label="Repeat"></select><button id="reset">Reset</button>
+  </div>
+  <div class="actions filters" id="paperFilters" style="display:none">
+    <label class="search"><span aria-hidden="true"></span><input id="paperQuery" type="search" aria-label="Search studies" placeholder="Search papers, models and settings"></label>
+    <select id="paperAgent" aria-label="Published harness"></select><select id="paperTask" aria-label="Published problem"></select>
+    <button id="paperReset">Reset</button>
+  </div>
+  <div id="body" aria-live="polite">Loading measurements…</div>
+  <p class="note" id="info"></p>
+  <details id="campaign"><summary></summary><div></div></details>
 </main>
-<footer class="spaced"><span>Imran Turganov · SCiEL-RSI-CPIL / Empira Baselines</span><span id="footer"></span></footer>
-<dialog id="detail"><div class="spaced"><h2 id="runTitle"></h2><button id="close">Close ×</button></div><div id="trace"></div></dialog>
+<footer class="shell spaced"><span>Imran Turganov · SCiEL-RSI-CPIL / Empira Baselines</span><span id="footer"></span></footer>
+<dialog id="detail" aria-labelledby="runTitle"><div class="spaced"><h2 id="runTitle"></h2><button id="close" aria-label="Close run details">Close ×</button></div><div id="trace"></div></dialog>
 <!--SNAPSHOT-->
 <script type="application/json" id="literature">{"sources":{"AdaEvolve":"https://arxiv.org/html/2602.20133v1","ShinkaEvolve":"https://arxiv.org/html/2509.19349v1","CodeEvolve":"https://arxiv.org/html/2510.14150v1","GEPA":"https://arxiv.org/html/2507.19457v1","LoongFlow":"https://arxiv.org/html/2512.24077v1","TurboEvolve":"https://arxiv.org/html/2604.18607v1","FrugalEvo":"https://arxiv.org/html/2610.03675v1","ExpEvolve":"https://arxiv.org/html/2610.29303v1","TTT-Discover":"https://arxiv.org/html/2601.16175v1","GEPA blog":"https://gepa.dev/blog/2026/02/18/introducing-optimize-anything/","OpenEvolve blog":"https://huggingface.co/blog/codelion/openevolve","OpenEvolve update":"https://huggingface.co/posts/codelion/220412236830841","Experiment log":"https://github.com/algorithmicsuperintelligence/openevolve/issues/156","MBZUAI":"https://mbzuai.ac.ae/news-events/news/how-sciel-learns-improve-its-own-scientific-search-achieving-early-version-rsi","AgentDiscover":"https://arxiv.org/html/2610.05334v1","AgenticEvolve":"https://arxiv.org/html/2610.31326v1","CORAL":"https://arxiv.org/html/2604.01658v1","AEvo":"https://arxiv.org/html/2605.13821v1","CORAL figure":"https://arxiv.org/pdf/2604.01658v1#page=1"},"tasks":{"Square · 26 circles":{"dir":"↑","id":"alphaevolve-circle-packing-in-unit-square","note":"Our evaluator checks containment and pairwise distances without a slack term. Precision, tolerance and stopping rules vary across papers."},"Rectangle · 21 circles":{"dir":"↑","related":"alphaevolve-circle-packing-in-unit-square"},"Heilbronn triangles · 11":{"dir":"↑"},"Heilbronn convex · 13":{"dir":"↑"},"Min/max distance · 3D":{"dir":"↑"},"Signal processing":{"dir":"↑"},"Telemetry":{"dir":"↑"},"Cloudcast":{"dir":"↓"},"EPLB":{"dir":"↑"},"PRISM":{"dir":"↑"},"LLM-SQL":{"dir":"↑"},"Transaction scheduling":{"dir":"↑"},"NS3":{"dir":"↑"},"Erdős minimum overlap":{"dir":"↓"},"First autocorrelation · C1":{"dir":"↓","id":"alphaevolve-first-autocorrelation-inequality","note":"The prompt asks for 600 heights. The evaluator checks nonnegative heights and allows variable lengths. Signed C1d and C2 are different objectives."},"Second autocorrelation · C2":{"dir":"↑","related":"alphaevolve-first-autocorrelation-inequality"},"Uncertainty inequality":{"dir":"↓"},"Hadamard · 29":{"dir":"↑"},"Square · LP radii":{"dir":"↑","related":"alphaevolve-circle-packing-in-unit-square"},"Sums and differences":{"dir":"↑"},"Kissing number · 11D":{"dir":"↑"},"Max/min distance · 16 in 2D":{"dir":"↓"},"Hermite":{"dir":"↓"},"Max/min distance · 14 in 3D":{"dir":"↓"},"Square · 32 circles":{"dir":"↑","related":"alphaevolve-circle-packing-in-unit-square"},"Hexagon packing":{"dir":"↓"},"INGV volcanic eruptions":{"dir":"↑"},"Stanford COVID vaccine":{"dir":"↑"},"Right whale redux":{"dir":"↑"},"Detecting insults":{"dir":"↑"},"Dogs vs cats redux":{"dir":"↑"},"Histopathologic cancer detection":{"dir":"↑"},"Plant pathology 2020":{"dir":"↑"},"Tabular playground Dec 2021":{"dir":"↑"},"Google QUEST":{"dir":"↑"},"Plant pathology 2021":{"dir":"↑"},"US patent phrase matching":{"dir":"↑"},"Aerial cactus identification":{"dir":"↑"},"NOMAD 2018 transparent conductors":{"dir":"↑"},"Denoising dirty documents":{"dir":"↑"},"Square · normalized":{"dir":"↑","related":"alphaevolve-circle-packing-in-unit-square"},"ALE-Bench · AHC039":{"dir":"↓"},"HotpotQA":{"dir":"↑"},"IFBench":{"dir":"↑"},"HoVer":{"dir":"↑"},"PUPA":{"dir":"↑"},"Signed autocorrelation · C1d":{"dir":"↓","related":"alphaevolve-first-autocorrelation-inequality"},"Ramsey multiplicity · K6":{"dir":"↓"},"Anthropic performance take-home · cycles":{"dir":"↓","id":"coral-anthropic-performance-take-home","note":"The campaign uses the CORAL grader. Compare cycle counts only after matching simulator versions, verification and search budgets."},"Signal processing · CORAL original":{"dir":"↑"},"Third autocorrelation":{"dir":"↓","related":"alphaevolve-first-autocorrelation-inequality"},"Signal processing · corrected":{"dir":"↑"},"AtCoder AHC025 · absolute":{"dir":"↓"},"AtCoder AHC006":{"dir":"↑"},"AtCoder AHC012":{"dir":"↑"},"AtCoder AHC015":{"dir":"↑"},"AtCoder AHC041":{"dir":"↑"},"Online bin packing · L2 hidden":{"dir":"↓","related":"eoh-online-bin-packing"},"Online bin packing · L2 OR1":{"dir":"↓","related":"eoh-online-bin-packing"},"Online bin packing · L2 fresh":{"dir":"↓","related":"eoh-online-bin-packing"},"Dynamic job shop · hidden":{"dir":"↓"},"Dynamic job shop · fresh":{"dir":"↓"},"Frontier-CS · mean":{"dir":"↑"},"Frontier-CS · median":{"dir":"↑"}},"groups":[{"agent":"openevolve","source":"AdaEvolve","where":"§4.1 · Tables 1–2, Best","model":"GPT-5","budget":"100 iterations × 3 trials","settings":"Comparative rerun with shared evaluator. Per-harness tuning unspecified. Table 1 lists a Min/max best below its mean. The entry is transcribed as printed.","stat":"Best of 3 runs","scores":{"Square · 26 circles":"2.541","Rectangle · 21 circles":"2.276","Heilbronn triangles · 11":"0.028","Heilbronn convex · 13":"0.027","Min/max distance · 3D":"0.2243","Signal processing":"0.622","Telemetry":"0.952","Cloudcast":"729.8","EPLB":"0.1272","PRISM":"26.23","LLM-SQL":"0.716","Transaction scheduling":"4329","NS3":"97.3"}},{"agent":"gepa","source":"AdaEvolve","where":"§4.1 · Tables 1–2, Best","model":"GPT-5","budget":"100 iterations × 3 trials","settings":"Comparative rerun with shared evaluator. Per-harness tuning unspecified. The NS3 row has inconsistent summary statistics in the paper.","stat":"Best of 3 runs","scores":{"Square · 26 circles":"2.628","Rectangle · 21 circles":"2.354","Heilbronn triangles · 11":"0.032","Heilbronn convex · 13":"0.027","Min/max distance · 3D":"0.2392","Signal processing":"0.705","Telemetry":"0.948","Cloudcast":"645.7","EPLB":"0.1445","PRISM":"26.23","LLM-SQL":"0.713","Transaction scheduling":"3984","NS3":"101.8"}},{"agent":"shinka","source":"AdaEvolve","where":"§4.1 · Tables 1–2, Best","model":"GPT-5","budget":"100 iterations × 3 trials","settings":"Comparative rerun with shared evaluator. Per-harness tuning unspecified.","stat":"Best of 3 runs","scores":{"Square · 26 circles":"2.541","Rectangle · 21 circles":"2.358","Heilbronn triangles · 11":"0.034","Heilbronn convex · 13":"0.026","Min/max distance · 3D":"0.2398","Signal processing":"0.533","Telemetry":"0.952","Cloudcast":"812.7","EPLB":"0.1272","PRISM":"26.26","LLM-SQL":"0.713","Transaction scheduling":"4329","NS3":"106.1"}},{"agent":"adaevolve","source":"AdaEvolve","where":"§4.1 · Tables 1–2, Best","model":"GPT-5","budget":"100 iterations × 3 trials","settings":"Adaptive exploration and UCB allocation. The square example in §4.6.2 starts with two islands. §§3.2–3.4 specify exploration 0.1–0.7, UCB coefficient √2, ring migration, spawn threshold 0.02 and meta-guidance threshold 0.12.","stat":"Best of 3 runs","scores":{"Square · 26 circles":"2.636","Rectangle · 21 circles":"2.361","Heilbronn triangles · 11":"0.036","Heilbronn convex · 13":"0.029","Min/max distance · 3D":"0.2404","Signal processing":"0.718","Telemetry":"0.952","Cloudcast":"640.5","EPLB":"0.1453","PRISM":"26.37","LLM-SQL":"0.775","Transaction scheduling":"4348","NS3":"131.8"}},{"agent":"openevolve","source":"AdaEvolve","where":"§4.1 · Tables 1–2, Best","model":"Gemini 3 Pro","budget":"100 iterations × 3 trials","settings":"Comparative rerun with shared evaluator. Per-harness tuning unspecified.","stat":"Best of 3 runs","scores":{"Square · 26 circles":"2.541","Rectangle · 21 circles":"2.366","Heilbronn triangles · 11":"0.035","Heilbronn convex · 13":"0.028","Min/max distance · 3D":"0.2398","Signal processing":"0.565","Telemetry":"0.960","Cloudcast":"667.1","EPLB":"0.1272","PRISM":"26.24","LLM-SQL":"0.736","Transaction scheduling":"4274","NS3":"125.6"}},{"agent":"gepa","source":"AdaEvolve","where":"§4.1 · Tables 1–2, Best","model":"Gemini 3 Pro","budget":"100 iterations × 3 trials","settings":"Comparative rerun with shared evaluator. Per-harness tuning unspecified.","stat":"Best of 3 runs","scores":{"Square · 26 circles":"2.621","Rectangle · 21 circles":"2.232","Heilbronn triangles · 11":"0.033","Heilbronn convex · 13":"0.027","Min/max distance · 3D":"0.2178","Signal processing":"0.680","Telemetry":"0.855","Cloudcast":"667.1","EPLB":"0.1272","PRISM":"26.19","LLM-SQL":"0.713","Transaction scheduling":"4167","NS3":"104.0"}},{"agent":"shinka","source":"AdaEvolve","where":"§4.1 · Tables 1–2, Best","model":"Gemini 3 Pro","budget":"100 iterations × 3 trials","settings":"Comparative rerun with shared evaluator. Per-harness tuning unspecified.","stat":"Best of 3 runs","scores":{"Square · 26 circles":"2.636","Rectangle · 21 circles":"2.366","Heilbronn triangles · 11":"0.036","Heilbronn convex · 13":"0.029","Min/max distance · 3D":"0.2398","Signal processing":"0.505","Telemetry":"0.933","Cloudcast":"892.3","EPLB":"0.1272","PRISM":"26.26","LLM-SQL":"0.721","Transaction scheduling":"4255","NS3":"92.2"}},{"agent":"adaevolve","source":"AdaEvolve","where":"§4.1 · Tables 1–2, Best","model":"Gemini 3 Pro","budget":"100 iterations × 3 trials","settings":"Adaptive exploration and UCB allocation. The square example in §4.6.2 starts with two islands. §§3.2–3.4 specify exploration 0.1–0.7, UCB coefficient √2, ring migration, spawn threshold 0.02 and meta-guidance threshold 0.12.","stat":"Best of 3 runs","scores":{"Square · 26 circles":"2.63598308","Rectangle · 21 circles":"2.36583237","Heilbronn triangles · 11":"0.036","Heilbronn convex · 13":"0.029","Min/max distance · 3D":"0.2404","Signal processing":"0.603","Telemetry":"0.960","Cloudcast":"637.1","EPLB":"0.1453","PRISM":"26.26","LLM-SQL":"0.752","Transaction scheduling":"4310","NS3":"131.8"}},{"agent":"gepa","source":"GEPA blog","where":"Example 6 and optimizer snippet","model":"GPT-5 reflection","budget":"150 metric calls maximum","settings":"Single-task optimize_anything, objective frontier, evaluation cache and co-evolved refiner. The figure shows call 89.","stat":"Reported threshold","scores":{"Square · 26 circles":"2.63598+"}},{"agent":"gepa","source":"AdaEvolve","where":"§4.2 after Table 1","model":"Unspecified","budget":"150 LLM calls","settings":"Extended study. No backbone specified for this result.","stat":"Extended run","scores":{"Square · 26 circles":"2.63598"}},{"agent":"openevolve","source":"OpenEvolve blog","where":"Example 1 · phases 1 and 2","model":"Unspecified","budget":"Two phases, counts unspecified","settings":"Population 60 → 70, islands 4 → 5, exploitation 0.7 → 0.6. The second phase revised the system prompt.","stat":"Reported solution","scores":{"Square · 26 circles":"2.634"}},{"agent":"openevolve","source":"OpenEvolve update","where":"Announcement and issue #156","model":"Unspecified","budget":"100 + 100 + 250 steps","settings":"Contributor run. Stage 1 then two stage 2 segments. Configuration details are limited.","stat":"Contributor result","scores":{"Square · 26 circles":"2.635977"},"extra":"Experiment log"},{"agent":"openevolve","source":"TTT-Discover","where":"§4 and Table 2","model":"gpt-oss-120b","budget":"25,600 samples","settings":"Tinker client with shared context limits. The authors report truncation on long prompts.","stat":"Reported result","scores":{"Erdős minimum overlap":"0.380965","First autocorrelation · C1":"1.50719","Second autocorrelation · C2":"0.9449"}},{"agent":"openevolve","source":"TurboEvolve","where":"Table 1 and §§4.2–4.3","model":"Gemini 2.5 Flash","budget":"800 evaluations × 3 seeds","settings":"OpenEvolve defaults. Failed evaluations consume budget.","stat":"Best of 3 runs","scores":{"First autocorrelation · C1":"1.509724","Second autocorrelation · C2":"0.936306","Uncertainty inequality":"0.354191","Square · 26 circles":"2.635983","Erdős minimum overlap":"0.381420"}},{"agent":"openevolve","source":"TurboEvolve","where":"Table 1 and §§4.2–4.3","model":"Gemini 3 Flash Preview","budget":"800 evaluations × 3 seeds","settings":"OpenEvolve defaults. Failed evaluations consume budget.","stat":"Best of 3 runs","scores":{"First autocorrelation · C1":"1.506604","Second autocorrelation · C2":"0.915405","Uncertainty inequality":"0.329480","Square · 26 circles":"2.635983","Erdős minimum overlap":"0.380910"}},{"agent":"shinka","source":"ExpEvolve","where":"Table 1 · §§5.1, I.1–I.3","model":"DeepSeek V4 Flash","budget":"200 programs × 3 seeds","settings":"Five starting copies, 199 generations, five islands, archive 40, weighted parents. Migration and summaries every 10 generations. C1 uses variable steps. Linprog recovers radii from centers. Up to 8 CPUs on C1, C2, kissing and distance ratio.","stat":"Best of 3 runs","scores":{"Hadamard · 29":"0.8066","Square · 26 circles":"2.61408","Square · LP radii":"2.54142","Sums and differences":"1.10954","Heilbronn triangles · 11":"0.0324","Erdős minimum overlap":"0.3824","Kissing number · 11D":"566","Second autocorrelation · C2":"0.8825","First autocorrelation · C1":"1.5203","Max/min distance · 16 in 2D":"13.0000","Hermite":"0.35429"}},{"agent":"openevolve","source":"FrugalEvo","where":"§3.1 · Table 1, Best","model":"GPT-5.6 Terra","budget":"$2 API spend per trial × 3 trials","settings":"Cost-limited comparison. Baselines use one model each. The two-model pair in the header applies to FrugalEvo.","stat":"Best of 3 runs","scores":{"Square · 26 circles":"2.635983","Signal processing":"0.58045","Heilbronn convex · 13":"0.02553","Heilbronn triangles · 11":"0.03653","Max/min distance · 14 in 3D":"4.165783"}},{"agent":"openevolve","source":"FrugalEvo","where":"§3.1 · Table 2, Best","model":"GPT-5.6 Terra","budget":"$1 API spend per trial × 3 trials","settings":"Cost-limited comparison. Baselines use one model each. The two-model pair in the header applies to FrugalEvo.","stat":"Best of 3 runs","scores":{"EPLB":"0.1457","PRISM":"26.2560","LLM-SQL":"0.7175","Cloudcast":"618.103","Transaction scheduling":"4237.29"}},{"agent":"openevolve","source":"FrugalEvo","where":"§3.1 · Table 1, Best","model":"GLM-5.3","budget":"$1 API spend per trial × 3 trials","settings":"Cost-limited comparison. Baselines use one model each. The two-model pair in the header applies to FrugalEvo.","stat":"Best of 3 runs","scores":{"Square · 26 circles":"2.598002","Signal processing":"0.74245","Heilbronn convex · 13":"0.03077","Heilbronn triangles · 11":"0.03598","Max/min distance · 14 in 3D":"4.165783"}},{"agent":"openevolve","source":"FrugalEvo","where":"§3.1 · Table 2, Best","model":"GLM-5.3","budget":"$0.5 API spend per trial × 3 trials","settings":"Cost-limited comparison. Baselines use one model each. The two-model pair in the header applies to FrugalEvo.","stat":"Best of 3 runs","scores":{"EPLB":"0.1468","PRISM":"26.2560","LLM-SQL":"0.7296","Cloudcast":"627.100","Transaction scheduling":"4291.85"}},{"agent":"shinka","source":"FrugalEvo","where":"§3.1 · Table 1, Best","model":"GPT-5.6 Terra","budget":"$2 API spend per trial × 3 trials","settings":"Cost-limited comparison. Baselines use one model each. The two-model pair in the header applies to FrugalEvo.","stat":"Best of 3 runs","scores":{"Square · 26 circles":"2.631285","Signal processing":"0.59012","Heilbronn convex · 13":"0.02769","Heilbronn triangles · 11":"0.03061","Max/min distance · 14 in 3D":"4.165783"}},{"agent":"shinka","source":"FrugalEvo","where":"§3.1 · Table 2, Best","model":"GPT-5.6 Terra","budget":"$1 API spend per trial × 3 trials","settings":"Cost-limited comparison. Baselines use one model each. The two-model pair in the header applies to FrugalEvo.","stat":"Best of 3 runs","scores":{"EPLB":"0.1460","PRISM":"26.2332","LLM-SQL":"0.7271","Cloudcast":"618.093","Transaction scheduling":"4149.38"}},{"agent":"shinka","source":"FrugalEvo","where":"§3.1 · Table 1, Best","model":"GLM-5.3","budget":"$1 API spend per trial × 3 trials","settings":"Cost-limited comparison. Baselines use one model each. The two-model pair in the header applies to FrugalEvo.","stat":"Best of 3 runs","scores":{"Square · 26 circles":"2.615012","Signal processing":"0.71555","Heilbronn convex · 13":"0.02758","Heilbronn triangles · 11":"0.03168","Max/min distance · 14 in 3D":"4.165783"}},{"agent":"shinka","source":"FrugalEvo","where":"§3.1 · Table 2, Best","model":"GLM-5.3","budget":"$0.5 API spend per trial × 3 trials","settings":"Cost-limited comparison. Baselines use one model each. The two-model pair in the header applies to FrugalEvo.","stat":"Best of 3 runs","scores":{"EPLB":"0.1469","PRISM":"26.2560","LLM-SQL":"0.7307","Cloudcast":"705.094","Transaction scheduling":"4115.23"}},{"agent":"adaevolve","source":"FrugalEvo","where":"§3.1 · Table 1, Best","model":"GPT-5.6 Terra","budget":"$2 API spend per trial × 3 trials","settings":"Cost-limited comparison. Baselines use one model each. The two-model pair in the header applies to FrugalEvo.","stat":"Best of 3 runs","scores":{"Square · 26 circles":"2.634305","Signal processing":"0.73677","Heilbronn convex · 13":"0.02470","Heilbronn triangles · 11":"0.03273","Max/min distance · 14 in 3D":"4.165783"}},{"agent":"adaevolve","source":"FrugalEvo","where":"§3.1 · Table 2, Best","model":"GPT-5.6 Terra","budget":"$1 API spend per trial × 3 trials","settings":"Cost-limited comparison. Baselines use one model each. The two-model pair in the header applies to FrugalEvo.","stat":"Best of 3 runs","scores":{"EPLB":"0.1297","PRISM":"26.0818","LLM-SQL":"0.7193","Cloudcast":"618.098","Transaction scheduling":"3984.06"}},{"agent":"adaevolve","source":"FrugalEvo","where":"§3.1 · Table 1, Best","model":"GLM-5.3","budget":"$1 API spend per trial × 3 trials","settings":"Cost-limited comparison. Baselines use one model each. The two-model pair in the header applies to FrugalEvo.","stat":"Best of 3 runs","scores":{"Square · 26 circles":"2.628041","Signal processing":"0.68281","Heilbronn convex · 13":"0.03024","Heilbronn triangles · 11":"0.03456","Max/min distance · 14 in 3D":"4.165783"}},{"agent":"adaevolve","source":"FrugalEvo","where":"§3.1 · Table 2, Best","model":"GLM-5.3","budget":"$0.5 API spend per trial × 3 trials","settings":"Cost-limited comparison. Baselines use one model each. The two-model pair in the header applies to FrugalEvo.","stat":"Best of 3 runs","scores":{"EPLB":"0.1298","PRISM":"26.2560","LLM-SQL":"0.7321","Cloudcast":"627.132","Transaction scheduling":"4255.32"}},{"agent":"codeevolve","source":"CodeEvolve","where":"§§5.1–5.3 · Table 1","model":"Gemini 2.5 Flash 80% + Pro 20%","budget":"100 epochs · 5 GB · 360 s","settings":"8 vCPUs, 5 islands, initial 6, maximum 40. Exploration 0.3, T 0.7, top-p 0.95, Flash meta model. Where enabled, 3 inspirations and top 10% ring migration every 40 epochs. Limits per candidate.","stat":"Paper best","scores":{"Second autocorrelation · C2":"0.93768"}},{"agent":"codeevolve","source":"CodeEvolve","where":"§§5.1–5.3 · Table 1","model":"Gemini 2.5 Flash 80% + Pro 20%","budget":"200 epochs · 5 GB · 360 s","settings":"8 vCPUs, 5 islands, initial 6, maximum 40. Exploration 0.3, T 0.7, top-p 0.95, Flash meta model. Where enabled, 3 inspirations and top 10% ring migration every 40 epochs. Limits per candidate.","stat":"Paper best","scores":{"Max/min distance · 16 in 2D":"12.88923","Max/min distance · 14 in 3D":"4.16578"}},{"agent":"codeevolve","source":"CodeEvolve","where":"§§5.1–5.3 · Table 1","model":"Gemini 2.5 Flash 80% + Pro 20%","budget":"100 epochs · 1 GB · 180 s","settings":"8 vCPUs, 5 islands, initial 6, maximum 40. Exploration 0.3, T 0.7, top-p 0.95, Flash meta model. Where enabled, 3 inspirations and top 10% ring migration every 40 epochs. Limits per candidate.","stat":"Paper best","scores":{"Square · 26 circles":"2.63596","Square · 32 circles":"2.93957"}},{"agent":"codeevolve","source":"CodeEvolve","where":"§§5.1–5.3 · Table 1","model":"Gemini 2.5 Flash 80% + Pro 20%","budget":"150 epochs · 1 GB · 360 s","settings":"8 vCPUs, 5 islands, initial 6, maximum 40. Exploration 0.3, T 0.7, top-p 0.95, Flash meta model. Where enabled, 3 inspirations and top 10% ring migration every 40 epochs. Limits per candidate.","stat":"Paper best","scores":{"Rectangle · 21 circles":"2.36583"}},{"agent":"loongflow","source":"LoongFlow","where":"§5.2.1 · Table 1","model":"DeepSeek R1","budget":"Unspecified","settings":"General Agent with plan, execute and summarize phases. Table 1 omits island counts and budgets. The efficiency studies use separate protocols.","stat":"Paper best","scores":{"Second autocorrelation · C2":"0.9027","Square · 26 circles":"2.6359","Rectangle · 21 circles":"2.3658322","Hexagon packing":"3.92","Max/min distance · 16 in 2D":"12.88924","Uncertainty inequality":"0.352099104421","Erdős minimum overlap":"0.380913"}},{"agent":"loongflow","source":"LoongFlow","where":"§5.2.2 · Table 2","model":"Gemini 3.0 Flash","budget":"Unspecified","settings":"MLE-Bench with the MLAgent workflow. Numeric scores and trial counts unspecified.","stat":"Medal","scores":{"INGV volcanic eruptions":"Gold","Stanford COVID vaccine":"Gold","Right whale redux":"Gold","Detecting insults":"Gold","Dogs vs cats redux":"Gold","Histopathologic cancer detection":"Gold","Plant pathology 2020":"Gold","Tabular playground Dec 2021":"Gold","Google QUEST":"Gold","Plant pathology 2021":"Gold","US patent phrase matching":"Gold"}},{"agent":"loongflow","source":"LoongFlow","where":"§5.2.2 · Table 2","model":"Claude Opus 4.5","budget":"Unspecified","settings":"MLE-Bench with the MLAgent workflow. Numeric scores and trial counts unspecified.","stat":"Medal","scores":{"Aerial cactus identification":"Gold","NOMAD 2018 transparent conductors":"Gold"}},{"agent":"loongflow","source":"LoongFlow","where":"§5.2.2 · Table 2","model":"Gemini 3","budget":"Unspecified","settings":"MLE-Bench with the MLAgent workflow. Numeric scores and trial counts unspecified.","stat":"Medal","scores":{"Denoising dirty documents":"Gold"}},{"agent":"loongflow","source":"LoongFlow","where":"§5.3.1 · Table 3","model":"DeepSeek R1-0528","budget":"24 hours × 3 runs","settings":"Target 0.99. The best trial used 484 evaluations. Separate normalized metric.","stat":"Best of 3 runs","scores":{"Square · normalized":"0.998"}},{"agent":"loongflow","source":"LoongFlow","where":"§5.3.2 · Table 4","model":"Gemini 3 Pro","budget":"100 iterations × 3 runs","settings":"Normalized threshold study. Iterations can involve multiple evaluations.","stat":"Best of 3 runs","scores":{"Square · normalized":"1.000"}},{"agent":"openevolve","source":"LoongFlow","where":"§5.3.1 · Table 3","model":"DeepSeek R1-0528","budget":"24 hours × 3 runs","settings":"Target 0.99. The best trial used 783 evaluations. Separate normalized metric.","stat":"Best of 3 runs","scores":{"Square · normalized":"0.994"}},{"agent":"openevolve","source":"LoongFlow","where":"§5.3.2 · Table 4","model":"Gemini 3 Pro","budget":"100 iterations × 3 runs","settings":"Normalized threshold study. Iterations can involve multiple evaluations.","stat":"Reported upper limit","scores":{"Square · normalized":"\u003c0.998"}},{"agent":"shinka","source":"LoongFlow","where":"§5.3.1 · Table 3","model":"DeepSeek R1-0528","budget":"24 hours × 3 runs","settings":"Target 0.99. The best trial used 454 evaluations. Separate normalized metric.","stat":"Best of 3 runs","scores":{"Square · normalized":"0.952"}},{"agent":"shinka","source":"LoongFlow","where":"§5.3.2 · Table 4","model":"Gemini 3 Pro","budget":"100 iterations × 3 runs","settings":"Normalized threshold study. Iterations can involve multiple evaluations.","stat":"Reported upper limit","scores":{"Square · normalized":"\u003c0.999"}},{"agent":"shinka","source":"ShinkaEvolve","where":"§4.1 · Appendix B.1, Table 1","model":"Sonnet 4, o4-mini, GPT-4.1 / mini / nano","budget":"150 generations · 5 parallel jobs","settings":"UCB1, 2 islands, archive 40, migration 0, elite fraction 0.3. Diff/full/crossover 45/45/10%. T 0, 0.5 or 1, up to 16,384 tokens. GPT-5 nano meta and novelty, text-embedding-3-small threshold 0.95. Feasibility slack 1e−6.","stat":"Relaxed solution","scores":{"Square · 26 circles":"2.635983099011548"}},{"agent":"shinka","source":"ShinkaEvolve","where":"Appendix B.1 · exact adjustment","model":"Sonnet 4, o4-mini, GPT-4.1 / mini / nano","budget":"150 generations · 5 parallel jobs","settings":"Postprocessing of the relaxed 150-generation result. Each of the 26 radii was reduced by 1e−8.","stat":"Adjusted solution","scores":{"Square · 26 circles":"2.6359828390115476"}},{"agent":"shinka","source":"ShinkaEvolve","where":"Appendix B.1 · exact verification","model":"Unspecified for rerun","budget":"More samples, count unspecified","settings":"Separate run using the exact AlphaEvolve verifier. The relaxed run budget does not apply here.","stat":"Exact rerun","scores":{"Square · 26 circles":"2.63597770931127"}},{"agent":"shinka","source":"ShinkaEvolve","where":"§4.3 · Figure 7 and Table 3","model":"Gemini 2.5 Pro / Flash, Sonnet 4, o4-mini, GPT-5 / mini","budget":"50 generations · one job","settings":"ALE-Agent seed, two islands, UCB1. Public test fitness then leaderboard evaluation.","stat":"Leaderboard rank","scores":{"ALE-Bench · AHC039":"2"}},{"agent":"gepa","source":"GEPA","where":"§§4.2–4.3 · Table 1 and Appendix C","model":"Qwen3-8B","budget":"Matched to MIPROv2 rollouts per benchmark","settings":"Prompt search with Pareto sampling and batch size 3. Merge disabled. Test metrics on the paper scale. Inference context 16,384. T 0.6, top-p 0.95, top-k 20.","stat":"GEPA test","scores":{"HotpotQA":"62.33","IFBench":"38.61","HoVer":"52.33","PUPA":"91.85"}},{"agent":"gepa","source":"GEPA","where":"§§4.2–4.3 · Table 1 and Appendix C","model":"Qwen3-8B","budget":"Matched to MIPROv2 rollouts per benchmark","settings":"Prompt search with Pareto sampling and batch size 3. Up to five merges. Test metrics on the paper scale. Inference context 16,384. T 0.6, top-p 0.95, top-k 20.","stat":"GEPA+Merge test","scores":{"HotpotQA":"64.33","IFBench":"28.23","HoVer":"51.67","PUPA":"86.26"}},{"agent":"gepa","source":"GEPA","where":"§§4.2–4.3 · Table 1 and Appendix C","model":"GPT-4.1 mini","budget":"Matched to MIPROv2 rollouts per benchmark","settings":"Prompt search with Pareto sampling and batch size 3. Merge disabled. Test metrics on the paper scale. Inference context 16,384. April 14, 2025 snapshot at T 1.","stat":"GEPA test","scores":{"HotpotQA":"69.00","IFBench":"52.72","HoVer":"51.67","PUPA":"94.47"}},{"agent":"gepa","source":"GEPA","where":"§§4.2–4.3 · Table 1 and Appendix C","model":"GPT-4.1 mini","budget":"Matched to MIPROv2 rollouts per benchmark","settings":"Prompt search with Pareto sampling and batch size 3. Up to five merges. Test metrics on the paper scale. Inference context 16,384. April 14, 2025 snapshot at T 1.","stat":"GEPA+Merge test","scores":{"HotpotQA":"65.67","IFBench":"55.95","HoVer":"56.67","PUPA":"96.46"}},{"agent":"sciel","source":"MBZUAI","where":"C1d construction","model":"Unspecified","budget":"Unspecified","settings":"800 cells with signed values and an exact checker. Our C1 task requires nonnegative heights.","stat":"Reported bound","scores":{"Signed autocorrelation · C1d":"1.4578549"}},{"agent":"sciel","source":"MBZUAI","where":"Ramsey multiplicity","model":"Unspecified","budget":"Two independent runs","settings":"The same construction appeared twice. The article describes an independent count and subsequent improvements by others.","stat":"Reported bound","scores":{"Ramsey multiplicity · K6":"0.7422042116"}},{"agent":"openevolve","source":"AgentDiscover","where":"Table 4 · protocol and Appendix D","model":"Claude Opus 5","budget":"Up to $118 in model spend · 1 run","settings":"SkyDiscover defaults, low reasoning, web access off. Best correct kernel at the largest reported budget.","stat":"Minimum cycles","scores":{"Anthropic performance take-home · cycles":"1174"}},{"agent":"openevolve","source":"CORAL","where":"§4.1 · Table 1","model":"Claude Opus 4.6","budget":"3 hours or 100 iterations, whichever is longer","settings":"Single-agent comparison with shared seeds and evaluators. Original signal evaluator.","stat":"Best in budget","scores":{"Square · 26 circles":"2.6293","Signal processing · CORAL original":"0.6420","Erdős minimum overlap":"0.38188","Max/min distance · 16 in 2D":"12.92","Max/min distance · 14 in 3D":"4.21","Third autocorrelation":"1.4731","EPLB":"0.127","PRISM":"26.26","LLM-SQL":"0.716","Transaction scheduling":"3774","Cloudcast":"627.2"}},{"agent":"openevolve","source":"AgentDiscover","where":"Table 3 · Appendix C","model":"Claude Opus 4.6","budget":"100 candidates","settings":"Corrected evaluator. Kept separate from the original CORAL measurement.","stat":"Corrected result","scores":{"Signal processing · corrected":"0.7286"}},{"agent":"openevolve","source":"AgentDiscover","where":"Table E.2","model":"Claude Opus 5","budget":"Contest-specific spend within $120–200","settings":"SkyDiscover defaults. Official tests and absolute objective.","stat":"Absolute score","scores":{"AtCoder AHC025 · absolute":"95926386"}},{"agent":"shinka","source":"AgentDiscover","where":"Table 4 · protocol and Appendix D","model":"Claude Opus 5","budget":"Up to $118 in model spend · 1 run","settings":"SkyDiscover defaults, low reasoning, web access off. Best correct kernel at the largest reported budget.","stat":"Minimum cycles","scores":{"Anthropic performance take-home · cycles":"1156"}},{"agent":"shinka","source":"CORAL","where":"§4.1 · Table 1","model":"Claude Opus 4.6","budget":"3 hours or 100 iterations, whichever is longer","settings":"Single-agent comparison with shared seeds and evaluators. Original signal evaluator.","stat":"Best in budget","scores":{"Square · 26 circles":"2.6001","Signal processing · CORAL original":"0.8171","Erdős minimum overlap":"0.38156","Max/min distance · 16 in 2D":"12.89","Max/min distance · 14 in 3D":"4.46","Third autocorrelation":"1.4812","EPLB":"0.129","PRISM":"26.26","LLM-SQL":"0.724","Transaction scheduling":"3802","Cloudcast":"627.8"}},{"agent":"shinka","source":"AgentDiscover","where":"Table 3 · Appendix C","model":"Claude Opus 4.6","budget":"100 candidates","settings":"Corrected evaluator. Kept separate from the original CORAL measurement.","stat":"Corrected result","scores":{"Signal processing · corrected":"0.7635"}},{"agent":"shinka","source":"AgentDiscover","where":"Table E.2","model":"Claude Opus 5","budget":"Contest-specific spend within $120–200","settings":"SkyDiscover defaults. Official tests and absolute objective.","stat":"Absolute score","scores":{"AtCoder AHC025 · absolute":"31925711"}},{"agent":"openevolve","source":"AgentDiscover","where":"Table 2","model":"Claude Opus 5","budget":"Contest-specific spend within $120–200","settings":"SkyDiscover defaults. Official system tests.","stat":"Contest score","scores":{"AtCoder AHC006":"2238362","AtCoder AHC012":"99090668","AtCoder AHC015":"144369058","AtCoder AHC041":"76321331"}},{"agent":"openevolve","source":"AEvo","where":"Table 1 · experiment settings","model":"Claude Opus 4.7","budget":"Up to 100 rounds × 3 trials","settings":"Up to 128k context, T 1 and high reasoning where supported. First reached at rounds 80, 99 and 99 for square, C2 and kernel respectively.","stat":"Best of 3 runs","scores":{"Square · 26 circles":"2.6303","Second autocorrelation · C2":"0.9186","Anthropic performance take-home · cycles":"2411"}},{"agent":"openevolve","source":"AEvo","where":"Table 1 · experiment settings","model":"GPT-5.4","budget":"Up to 100 rounds × 3 trials","settings":"Up to 128k context, T 1 and high reasoning where supported. First reached at rounds 19, 74 and 100 for square, C2 and kernel respectively.","stat":"Best of 3 runs","scores":{"Square · 26 circles":"2.6341","Second autocorrelation · C2":"0.9118","Anthropic performance take-home · cycles":"2464"}},{"agent":"openevolve","source":"AgenticEvolve","where":"Tables I and S2 · §S1-B","model":"DeepSeek V4.1 Flash","budget":"180 iterations × 5 trials","settings":"High reasoning, up to 384,000 tokens. T 1 where honored. Three islands, migration every 10. Bin packing uses percent excess over L2. Our task uses L1. Job shop measures tardiness relative to R1.","stat":"Mean, best unspecified","scores":{"Online bin packing · L2 hidden":"5.74","Online bin packing · L2 OR1":"5.12","Online bin packing · L2 fresh":"5.85","Dynamic job shop · hidden":"0.911","Dynamic job shop · fresh":"0.923"}},{"agent":"openevolve","source":"AgenticEvolve","where":"Tables I and S2 · §S1-B","model":"GLM 5.3 Flash","budget":"180 iterations × 5 trials","settings":"High reasoning, up to 131,072 tokens. T 1 where honored. Three islands, migration every 10. Bin packing uses percent excess over L2. Our task uses L1. Job shop measures tardiness relative to R1.","stat":"Mean, best unspecified","scores":{"Online bin packing · L2 hidden":"5.54","Online bin packing · L2 OR1":"4.95","Online bin packing · L2 fresh":"5.72","Dynamic job shop · hidden":"0.931","Dynamic job shop · fresh":"0.944"}},{"agent":"openevolve","source":"AgenticEvolve","where":"Tables I and S2 · §S1-B","model":"Qwen 3.8 Flash","budget":"180 iterations × 5 trials","settings":"Medium reasoning, up to 131,072 tokens. T 1 where honored. Three islands, migration every 10. Bin packing uses percent excess over L2. Our task uses L1. Job shop measures tardiness relative to R1.","stat":"Mean, best unspecified","scores":{"Online bin packing · L2 hidden":"6.13","Online bin packing · L2 OR1":"5.50","Online bin packing · L2 fresh":"6.25","Dynamic job shop · hidden":"0.978","Dynamic job shop · fresh":"0.999"}},{"agent":"openevolve","source":"CORAL figure","where":"Opening figure · kernel comparison","model":"Claude Opus 4.6","budget":"363 evaluations reported","settings":"The original performance take-home, starting from 147,734 cycles. 12 of the 363 attempts improved the best result.","stat":"Minimum cycles","scores":{"Anthropic performance take-home · cycles":"2740"}},{"agent":"adaevolve","source":"AdaEvolve","where":"§§4.1, 4.4 · Table 3","model":"GPT-5","budget":"50 model calls per problem","settings":"Aggregate across 172 Frontier-CS problems. Individual task records were unavailable in this table. §§3.2–3.4 specify exploration 0.1–0.7, UCB coefficient √2, ring migration, spawn threshold 0.02 and meta-guidance threshold 0.12.","stat":"Suite statistic","scores":{"Frontier-CS · mean":"61.33","Frontier-CS · median":"75.15"}},{"agent":"gepa","source":"AdaEvolve","where":"§§4.1, 4.4 · Table 3","model":"GPT-5","budget":"50 model calls per problem","settings":"Aggregate across 172 Frontier-CS problems. Individual task records were unavailable in this table.","stat":"Suite statistic","scores":{"Frontier-CS · mean":"43.04","Frontier-CS · median":"33.68"}},{"agent":"shinka","source":"AdaEvolve","where":"§§4.1, 4.4 · Table 3","model":"GPT-5","budget":"50 model calls per problem","settings":"Aggregate across 172 Frontier-CS problems. Individual task records were unavailable in this table.","stat":"Suite statistic","scores":{"Frontier-CS · mean":"47.79","Frontier-CS · median":"46.22"}},{"agent":"openevolve","source":"AdaEvolve","where":"§§4.1, 4.4 · Table 3","model":"GPT-5","budget":"50 model calls per problem","settings":"Aggregate across 172 Frontier-CS problems. Individual task records were unavailable in this table.","stat":"Suite statistic","scores":{"Frontier-CS · mean":"50.75","Frontier-CS · median":"56.37"}}],"local":{"shinka":"2 islands, archive 40, migration 10% every 10 generations, 4 proposal and evaluation slots each. One search and meta model. Embedding novelty is disabled. The paper’s circle run uses a model pool, embeddings and zero migration.","gepa":"Programs use sequential optimize_anything with cached evaluations and no explicit co-evolving refiner. Language uses 50 training and 30 validation items, batches of 3, and 20 separate evaluation items. The adapter has a 285-minute stop and idle limits.","codeevolve":"4 islands each evaluate the starter. At 100 slots this leaves up to 96 children. Initial population 2, exploration 0.2, 3 inspirations, migration every 6 nominal epochs, rate 10%. MAP-Elites off. No shared engine seed across islands. The paper uses 5 islands and a model mixture.","loongflow":"General Agent with one island, population 90, Chat and ReAct with switch threshold 0.500001. Each plan can trigger several evaluations. No migration in this preset. The paper’s MLE-Bench medals use a different workflow. Up to three rounds of 1, 2 and 3 candidates in Chat mode.","adaevolve":"SkyDiscover with 2 starting islands, population 20, UCB selection, decay 0.9 and adaptive intensity 0.15–0.5. Ring migration every 15 iterations. A failed patch can consume inference without consuming a scored slot. The island spawn threshold is 0.015 and meta-guidance threshold is 0.12.","openevolve":"5 islands, population 1,000, archive 100, migration interval 50 and exploration ratio 0.2. One model with the standard database. The author’s two-stage example changes both population and island count. Four parallel evaluation slots, 10% migration, exploitation 0.7.","sciel":"SCiEL 0.16.0 BASE, 4 host evaluator slots, one starter and up to 99 additional evaluations including confirmations. Fitness is transformed for search. The dashboard reports the native task score. No cross-task transfer is assumed."}}</script>
 <script>
@@ -46,7 +236,7 @@ const states=['running','failed','interrupted','finished','planned'],tabs=['Over
 const n=x=>x==null?'—':Number(x).toLocaleString('en-US',{maximumSignificantDigits:7}), money=x=>x==null?'—':'$'+x.toFixed(4);
 const sum=(rs,k)=>rs.reduce((s,r)=>s+(r[k]||0),0),uniq=x=>[...new Set(x)],time=t=>t?new Date(t*1000).toISOString().slice(0,19).replace('T',' ')+' UTC':'—';
 const dur=t=>t==null?'—':t>3600?(t/3600).toFixed(1)+' h':t>60?Math.round(t/60)+' min':Math.round(t)+' s';
-const pill=s=>'<span class="pill '+s+'">'+s+'</span>', bar=(a,b)=>'<div class="bar"><i style="width:'+Math.min(100,100*a/(b||1))+'%"></i></div>';
+const pill=s=>'<span class="pill '+safe(s.toLowerCase().replaceAll(' ','-'))+'">'+safe(s)+'</span>', bar=(a,b)=>'<span class="bar"><i style="width:'+Math.min(100,100*a/(b||1))+'%"></i></span>';
 const name=r=>D.agents[r.agent].name, task=r=>D.tasks[r.task], done=r=>r.state==='finished'&&r.best!=null;
 const table=(heads,rows,cls='')=>'<div class="scroll"><table class="'+cls+'"><thead><tr>'+heads.map(x=>'<th>'+safe(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 function sample(rs){
@@ -90,15 +280,65 @@ function matrix(rs){
  })]});
  return '<section class="panel"><div class="pad"><h2>Results by task</h2><p class="hint">Mean of each completed run’s best score ± sample SD. Green marks the best mean after all systems in the comparison finish three repeats. Select a cell for individual runs.</p></div>'+table(['Task',...agents.map(a=>D.agents[a].name)],rows,'matrix')+'</section>';
 }
+const icons={
+ Overview:'M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z',
+ Runs:'M2 12h5l3-8 4 16 3-8h5',
+ Results:'M4 19V9m8 10V4m8 15v-6',
+ Literature:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+ Protocol:'M6 3h9l4 4v14H5V3z M14 3v5h5 M9 12h6m-6 4h5',
+ refresh:'M20 5v6h-6 M20 11a8 8 0 1 0-1.4 6',
+ moon:'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10z',
+ sun:'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6',
+ export:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+ chevron:'M6 9l6 6 6-6',arrow:'M4 12h16m-6-6 6 6-6 6',
+ layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+ valid:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6',
+ spend:'M12 2v20m5-15c-1-3-10-3-10 1 0 5 10 3 10 8 0 4-9 4-10 1',
+ model:'M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z'
+};
+const icon=k=>'<svg aria-hidden="true" class="icon '+k+'" viewBox="0 0 24 24"><path d="'+icons[k]+'"/></svg>';
+const palette={shinka:'#8f6cc8',gepa:'#5186db',codeevolve:'#35a37c',loongflow:'#e6a443',adaevolve:'#db7284',openevolve:'#47a6bc',sciel:'#967556'};
+const color=a=>palette[a]||'var(--accent)';
+const dollars=x=>x.toLocaleString('en-US',{style:'currency',currency:'USD'});
+const shortTask=r=>({
+ 'alphaevolve-circle-packing-in-unit-square':'Circle packing',
+ 'science-cosmology-pantheon-plus-expansion-fit':'Pantheon+ cosmology'
+})[r.task]||task(r).name;
+function theme(dark){
+ document.documentElement.dataset.theme=dark?'dark':'light';
+ $('theme').innerHTML=icon(dark?'sun':'moon');
+ $('theme').setAttribute('aria-pressed',String(dark));
+ document.querySelector('meta[name="theme-color"]').content=dark?'#09090b':'#f5f5f6';
+}
+theme(document.documentElement.dataset.theme==='dark');
+$('theme').onclick=()=>{
+ theme(document.documentElement.dataset.theme!=='dark');
+ try{localStorage.setItem('empira-theme',document.documentElement.dataset.theme)}catch{}
+};
+$('refresh').innerHTML=icon('refresh');
+$('csv').innerHTML=icon('export')+'Export CSV';
+for(const el of document.querySelectorAll('.search span'))el.innerHTML=icon('search');
+document.addEventListener('click',e=>{if(!$('picker').contains(e.target))$('picker').open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('picker').open){$('picker').open=false;$('choice').focus()}});
 function overview(rs){
  const live=rs.filter(r=>r.state==='running'),issues=rs.filter(r=>['failed','interrupted'].includes(r.state));
  const labels=Object.keys(D.agents).filter(a=>rs.some(r=>r.agent===a));
  const cards=labels.map(a=>{
- const all=rs.filter(r=>r.agent===a),f=all.filter(done),better=f.filter(r=>task(r).seed!=null&&(r.best-task(r).seed)*(task(r).direction==='minimize'?-1:1)>0);
- return '<div class="card"><div class="spaced"><h3>'+safe(D.agents[a].name)+'</h3>'+pill(all.some(r=>r.state==='running')?'running':all.every(done)?'finished':all.some(r=>['failed','interrupted'].includes(r.state))?'interrupted':'planned')+'</div>'+bar(f.length,all.length)+'<small>'+f.length+' / '+all.length+' complete · '+sum(all,'valid')+' valid evaluations</small><p>'+better.length+' improved on start · '+money(sum(all,'cost'))+'</p></div>'}).join('');
- const active=live.length?table(['Current task','Framework','Repeat','Progress','Best','Latest activity'],live.map(r=>[link(r,task(r).name),safe(name(r)),r.seed,r.evaluated+' / '+r.limit,n(r.best),time(r.last||r.start)])):'<p class="pad">'+(stage==='history'?'Historical measurements are separate from the Gemini comparison.':D.schedulers.includes(stage)?'Scheduler active. No candidates in flight at the last update.':'No scheduler activity recorded for this stage at the last update.')+'</p>';
- return '<section class="panel"><div class="spaced pad"><h2>In flight · '+live.length+'</h2><button data-tab="Runs">View ledger →</button></div>'+active+'</section>'+
- (issues.length?'<button class="bad" id="issues">Review '+issues.length+' failed or interrupted runs →</button>':'')+'<h2>Framework progress</h2><div class="grid">'+cards+'</div>'+matrix(rs);
+  const all=rs.filter(r=>r.agent===a),f=all.filter(done),better=f.filter(r=>task(r).seed!=null&&(r.best-task(r).seed)*(task(r).direction==='minimize'?-1:1)>0);
+  const active=all.filter(r=>r.state==='running').length;
+  return '<button class="framework" data-framework="'+safe(a)+'" style="--agent:'+color(a)+'">'+
+    '<span class="spaced"><b><i class="dot"></i>'+safe(D.agents[a].name)+'</b><span>'+f.length+' / '+all.length+' finished</span></span>'+
+    bar(f.length,all.length)+'<small class="spaced"><span>'+n(sum(all,'valid'))+' valid · '+better.length+' improved</span><span>'+(active?'<span class="live-dot">'+active+' running</span> · ':'')+dollars(sum(all,'cost'))+'</span></small></button>'
+ }).join('');
+ const active=live.length?table(['Current task','Framework','Evaluations','Best score'],live.map(r=>[
+   '<span title="'+safe(task(r).name)+'">'+link(r,shortTask(r))+'</span><small>Repeat '+r.seed+' · '+time(r.last||r.start).slice(11)+'</small>',
+   '<i class="dot" style="--agent:'+color(r.agent)+'"></i>'+safe(name(r)),
+   '<div style="--agent:'+color(r.agent)+'">'+r.evaluated+' / '+r.limit+bar(r.evaluated,r.limit)+'</div>',n(r.best)]),'flight'):
+   '<p class="pad">'+(stage==='history'?'Historical measurements are separate from the Gemini comparison.':rs.every(done)?'Every run in this selection has finished.':D.schedulers.includes(stage)?'No active runs match this view.':'No scheduler activity recorded for this stage at the last update.')+'</p>';
+ return (issues.length?'<button class="bad" id="issues">Review '+issues.length+' failed or interrupted runs '+icon('arrow')+'</button>':'')+
+  '<div class="split"><section class="panel"><div class="spaced pad"><h2>In flight <span class="count">'+live.length+'</span></h2><button class="text" data-tab="Runs">View runs '+icon('arrow')+'</button></div>'+active+'</section>'+
+  '<section class="panel"><div class="spaced pad"><h2>Framework progress</h2><small>'+labels.length+' systems</small></div><div class="frameworks">'+cards+'</div></section></div>'+matrix(rs);
 }
 const modelNames={'google/gemini-3.5-flash-lite':'Google Gemini 3.5 Flash-Lite','google/gemini-2.5-flash-lite':'Google Gemini 2.5 Flash-Lite','google/gemini-3.8-flash':'Google Gemini 3.8 Flash','anthropic/claude-haiku-5.5':'Anthropic Claude Haiku 5.5'};
 function modelPanel(rs){
@@ -172,23 +412,34 @@ function render(){
  const campaign=D.runs.filter(r=>r.stage!=='history'),active=campaign.filter(r=>r.state==='running');
  const activeStages=uniq([...D.schedulers,...active.map(r=>r.stage)]).map(k=>D.stages[k]);
  const event=D.submission?'Last launch check · '+time(D.submission.at)+' · '+D.submission.message:'No submission record available.';
- $('campaign').innerHTML='<div class="spaced"><strong>Gemini campaign · '+campaign.filter(done).length+' of '+campaign.length+' finished</strong><span>'+active.length+' running · '+money(sum(campaign,'cost'))+' across displayed attempts</span></div><p class="hint">'+safe(activeStages.length?'Active stages · '+activeStages.join(', '):event)+'</p>';
- $('nav').innerHTML=tabs.map(x=>'<button data-tab="'+x+'" class="'+(tab===x?'active':'')+'">'+x+'</button>').join('');
- const subset=focusRuns();
+ const papers=tab==='Literature',subset=focusRuns(),stale=Date.now()/1000-D.generated>600;
+ $('campaign').querySelector('summary').innerHTML='<strong>Gemini campaign · '+campaign.filter(done).length+' of '+campaign.length+' finished</strong><span>'+active.length+' running · '+money(sum(campaign,'cost'))+' across all stages</span>'+icon('chevron');
+ $('campaign').querySelector('div').textContent=activeStages.length?'Active stages · '+activeStages.join(', '):event;
+ $('nav').innerHTML=tabs.map(x=>'<button data-tab="'+x+'" '+(tab===x?'class="active" aria-current="page"':'')+'>'+icon(x)+x+'</button>').join('');
+ $('choice').innerHTML=icon('layers')+safe(inFocus()?'Selected tasks':D.stages[stage])+icon('chevron');
  const button=subset.length?'<button data-focus class="'+(inFocus()?'active':'')+'">Selected tasks <span>'+subset.filter(done).length+'/'+subset.length+'</span></button>':'';
  $('stages').innerHTML=button+Object.entries(D.stages).map(([k,v])=>'<button data-stage="'+k+'" class="'+(k===stage&&!inFocus()?'active':'')+'">'+safe(v)+(D.schedulers.includes(k)?' · active':'')+' <span>'+D.runs.filter(r=>r.stage===k&&done(r)).length+'/'+D.runs.filter(r=>r.stage===k).length+'</span></button>').join('');
  $('title').textContent=tab==='Overview'?'Baseline comparison':tab;
- $('model').innerHTML=modelPanel(all);
- $('info').textContent=uniq(all.map(r=>r.task)).length+' tasks   ·   '+uniq(all.map(r=>r.agent)).length+' systems   ·   '+uniq(all.map(r=>r.seed)).length+' repeat(s)   ·   '+all[0].limit+' evaluations per run'+(inFocus()?' · Exploratory selection after reviewing first-repeat results. The current launch covers six baselines. Earlier SCiEL measurements remain under Main.':'');
- $('stats').innerHTML=[['Finished',f.length+' / '+all.length,inFocus()?'Selected tasks':'Full stage'],['Running',live.length,all.filter(r=>r.state==='planned').length+' planned'],['Evaluations',n(ev),'of '+n(sum(all,'limit'))+' slots'],['Valid scores',ev?(100*sum(all,'valid')/ev).toFixed(1)+'%':'—',n(sum(all,'valid'))+' valid'],['Model spend',money(sum(all,'cost')),n(sum(all,'calls'))+' recorded calls']].map(([k,v,note])=>'<div><small>'+k+'</small><b>'+v+'</b><small>'+note+'</small></div>').join('');
- const papers=tab==='Literature';
- for(const id of ['stages','stats','info','model'])$(id).style.display=papers?'none':'';
+ $('scope').textContent=papers?'Published scores, experiment settings and original sources':uniq(all.map(r=>r.task)).length+' tasks · '+uniq(all.map(r=>r.agent)).length+' systems · '+uniq(all.map(r=>r.seed)).length+' repeat'+(uniq(all.map(r=>r.seed)).length===1?'':'s')+' · '+all[0].limit+' evaluations per run';
+ $('activity').innerHTML=papers?'':$('snapshot')?pill('Snapshot'):stale?pill('Older snapshot'):live.length?'<span class="pill running">'+live.length+' running</span>':f.length===all.length?pill('Complete'):pill('Idle');
+ $('info').textContent=inFocus()&&!papers?'Exploratory selection after reviewing first-repeat results. The current launch covers six baselines. Earlier SCiEL measurements remain under Main.':'';
+ const model=D.models[stage],valid=sum(all,'valid'),percent=100*f.length/all.length;
+ const config=stage==='history'?'Historical measurements':safe(D.reasoning)+' reasoning · Temperature '+D.temperature+' · '+n(D.tokens)+' max tokens';
+ $('model').innerHTML='<summary>'+icon('model')+'<strong>'+safe(modelNames[model]||model)+'</strong><span>'+config+'</span>'+icon('chevron')+'</summary><div class="details">'+modelPanel(all)+'</div>';
+ const planned=all.filter(r=>r.state==='planned').length,issues=all.length-f.length-live.length-planned;
+ const stat=(glyph,label,value,note)=>'<div class="stat"><span class="label"><span class="tile '+glyph+'">'+icon(glyph)+'</span>'+label+'</span><b>'+value+'</b><small>'+note+'</small></div>';
+ $('stats').innerHTML='<div class="completion" style="--pct:'+percent+'%"><div class="ring"><span>'+Math.floor(percent)+'%</span></div><div><span class="label">Runs finished</span><b>'+f.length+' <em>/ '+all.length+'</em></b><small>'+live.length+' running · '+planned+' planned'+(issues?' · '+issues+' to review':'')+'</small></div></div>'+
+  stat('Runs','Evaluations',n(ev),'of '+n(sum(all,'limit'))+' slots')+
+  stat('valid','Valid scores',ev?(100*valid/ev).toFixed(1)+'%':'—',n(valid)+' valid evaluations')+
+  stat('spend','Model spend',dollars(sum(all,'cost')),n(sum(all,'calls'))+' recorded calls');
+ for(const id of ['picker','summary','campaign'])$(id).hidden=papers;
+ $('info').hidden=!$('info').textContent;
  $('paperFilters').style.display=papers?'flex':'none';
  $('filters').style.display=papers||tab==='Protocol'?'none':'flex';
  $('body').innerHTML=papers?literature():tab==='Protocol'?protocol():!rs.length?'<div class="panel pad">No runs match these filters.</div>':tab==='Runs'?runs(rs):tab==='Results'?matrix(rs):overview(rs);
- const stale=Date.now()/1000-D.generated>600;
  $('stamp').className=stale?'warn':'';
- $('stamp').textContent=(stale?'Older snapshot · ':$('snapshot')?'Saved · ':'Updated · ')+time(D.generated);
+ $('stamp').textContent=(stale?'Older snapshot':$('snapshot')?'Saved':'Updated')+'\n'+time(D.generated).slice(11);
+ $('stamp').title=time(D.generated);
  $('footer').textContent=$('snapshot')?'Offline snapshot':'Checks for published updates every minute';
 }
 function plot(r){
@@ -196,8 +447,8 @@ function plot(r){
  const values=r.points.map(p=>p[1]),lo=Math.min(...values),hi=Math.max(...values),min=task(r).direction==='minimize';
  const x=i=>80+600*(i-1)/Math.max(1,r.limit-1),y=v=>hi===lo?95:166-142*(v-lo)/(hi-lo);
  let best=values[0],line='',dots='';
- for(const [i,v] of r.points){best=(min?Math.min:Math.max)(best,v);line+=(line?' H'+x(i)+' V':'M'+x(i)+' ')+y(best);dots+='<circle r="3" cx="'+x(i)+'" cy="'+y(v)+'" fill="#7298dd"><title>Evaluation '+i+' · '+v+'</title></circle>'}
- return '<svg role="img" aria-label="Candidate scores and best so far" viewBox="0 0 710 200"><path d="M80 18V168H682" stroke="#c2ccde" fill="none"/><text class="chart-label" x="8" y="25">'+n(hi)+'</text><text class="chart-label" x="8" y="166">'+n(lo)+'</text>'+dots+'<path d="'+line+'" stroke="#244ec2" stroke-width="2.5" fill="none"/><text x="80" y="189" class="chart-label">1</text><text x="325" y="189" class="chart-label">Evaluation</text><text x="665" y="189" class="chart-label">'+r.limit+'</text></svg>';
+ for(const [i,v] of r.points){best=(min?Math.min:Math.max)(best,v);line+=(line?' H'+x(i)+' V':'M'+x(i)+' ')+y(best);dots+='<circle r="3" cx="'+x(i)+'" cy="'+y(v)+'" fill="var(--running)" opacity=".68"><title>Evaluation '+i+' · '+v+'</title></circle>'}
+ return '<svg role="img" aria-label="Candidate scores and best so far" viewBox="0 0 710 200"><path d="M80 18V168H682" stroke="var(--line)" fill="none"/><text class="chart-label" x="8" y="25">'+n(hi)+'</text><text class="chart-label" x="8" y="166">'+n(lo)+'</text>'+dots+'<path d="'+line+'" stroke="var(--accent)" stroke-width="2.5" fill="none"/><text x="80" y="189" class="chart-label">1</text><text x="325" y="189" class="chart-label">Evaluation</text><text x="665" y="189" class="chart-label">'+r.limit+'</text></svg>';
 }
 function openRun(id){
  const r=D.runs.find(x=>x.id===id);if(!r)return;
@@ -218,6 +469,8 @@ function reset(){for(const id of ['query','agent','status','seed'])$(id).value='
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||!D)return;const d=b.dataset;
  if(d.tab){tab=d.tab;page=0;render()}
+ if(d.framework){tab='Runs';$('agent').value=d.framework;page=0;render()}
+ if(b.hasAttribute('data-focus')||d.stage)$('picker').open=false;
  if(b.hasAttribute('data-focus')){focused=true;stage='g35-main';reset()}
  if(d.stage){focused=false;stage=d.stage;reset()}
  if(d.id)openRun(d.id);
