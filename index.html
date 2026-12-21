@@ -289,7 +289,7 @@ function matrix(rs){
  const agents=Object.keys(D.agents).filter(a=>rs.some(r=>r.agent===a));
  const rows=uniq(rs.map(r=>r.task)).map(id=>{
  const t=D.tasks[id],cells=agents.map(a=>rs.filter(r=>r.task===id&&r.agent===a)),stats=cells.map(sample);
- const eligible=cells.every((c,i)=>stats[i]&&c.length===stats[i].count&&c.length===3)&&agents.length===(inFocus()?6:7);
+ const eligible=cells.every((c,i)=>stats[i]&&c.length===stats[i].count&&c.length===3)&&agents.length===(inFocus()||stage==='g35-sample'?6:7);
  const best=eligible?(t.direction==='minimize'?Math.min:Math.max)(...stats.map(x=>x.mean)):null;
  return [safe(t.name)+'<small>'+(t.direction==='minimize'?'↓ Min':'↑ Max')+' · Start '+n(t.seed)+' · Task ref '+n(t.reference)+'</small>',...cells.map((c,i)=>{
  if(!c.length)return '—';
@@ -445,7 +445,7 @@ function render(){
  $('view-replies').onclick=()=>{if(example)openRun(example.id)};
  $('output-help').hidden=!archive||papers;
  $('activity').innerHTML=papers?'':archive?pill('Private outputs'):$('snapshot')?pill('Snapshot'):stale?pill('Older snapshot'):live.length?'<span class="pill running">'+live.length+' running</span>':f.length===all.length?pill('Complete'):pill('Idle');
- $('info').textContent=inFocus()&&!papers?'Exploratory selection after reviewing first-repeat results. The current launch covers six baselines. Earlier SCiEL measurements remain under Main.':'';
+ $('info').textContent=stage==='g35-sample'&&!papers?'243 new tasks selected for coverage, including eight Kaggle tasks. Six systems, three repeats and 100 evaluation slots per run.':inFocus()&&!papers?'Exploratory selection after reviewing first-repeat results. The current launch covers six baselines. Earlier SCiEL measurements remain under Main.':'';
  const model=D.models[stage],valid=sum(all,'valid'),percent=100*f.length/all.length;
  const config=stage==='history'?'Historical measurements':safe(D.reasoning)+' reasoning · Temperature '+D.temperature+' · '+n(D.tokens)+' max tokens';
  $('model').innerHTML='<summary>'+icon('model')+'<strong>'+safe(modelNames[model]||model)+'</strong><span>'+config+'</span>'+icon('chevron')+'</summary><div class="details">'+modelPanel(all)+'</div>';
